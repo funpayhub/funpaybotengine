@@ -33,10 +33,22 @@ class RunnerConfig:
     """
 
     discover_sales: bool = True
-    """Whether to discover new sales or not."""
+    """
+    Whether to fetch info about sales mentioned in new messages.
+
+    If ``False``, sale events are created without order info, and "reopened" and
+    "partially refunded" messages are not recognized as sale events, because it is impossible
+    to distinguish sales from purchases by these messages alone.
+    """
 
     discover_purchases: bool = True
-    """Whether to discover new purchases or not."""
+    """
+    Whether to fetch info about purchases mentioned in new messages.
+
+    If ``False``, purchase events are created without order info, and "reopened" and
+    "partially refunded" messages are not recognized as purchase events, because it is impossible
+    to distinguish sales from purchases by these messages alone.
+    """
 
     keep_unread: bool = False
     """

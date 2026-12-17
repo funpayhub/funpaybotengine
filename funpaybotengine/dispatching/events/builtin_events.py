@@ -30,13 +30,14 @@ __all__ = [
     'ReviewReplyDeleted',
 ]
 
-
+import warnings
 from typing import Any
 
 from pydantic import PrivateAttr
 
 from funpaybotengine.types.chat import PrivateChatPreview
 from funpaybotengine.types.orders import OrderPreview
+from funpaybotengine.types.new_api import OrderInfo
 from funpaybotengine.types.reviews import Review
 from funpaybotengine.types.messages import Message
 from funpaybotengine.types.pages.order_page import OrderPage
@@ -68,26 +69,55 @@ class NewMessage(RunnerEvent[Message], event_name='new_message'):
 
 
 class OrderEvent(NewMessage, event_name='__order_event__'):
+    _order_info: OrderInfo | None = PrivateAttr(default=None)
     _order_preview: OrderPreview | None = PrivateAttr(default=None)
 
+    async def get_order_info(self, update: bool = False) -> OrderInfo:
+        """
+        Get info about the related order.
+
+        Usually it is already fetched by the runner, so no request is made.
+
+        :param update: Whether to fetch order info again, even if it is already fetched.
+        """
+        if self._order_info is None or update:
+            order_id = self.object.meta.order_id or ''
+            response = await self.get_bound_bot().new_api_get_orders(order_id)
+            self._order_info = response.data[order_id]
+
+        return self._order_info
+
     async def get_order_preview(self, update: bool = False) -> OrderPreview:
+        """
+        Get preview of the related order from sales / purchases page.
+
+        Makes a request on the first call. Prefer ``get_order_info``.
+
+        :param update: Whether to fetch order preview again, even if it is already fetched.
+        """
+        warnings.warn(
+            '`OrderEvent.get_order_preview` is deprecated.'
+            ' Use `OrderEvent.get_order_info` instead.',
+            DeprecationWarning,
+            stacklevel=2,
+        )
+        if self._order_preview is None or update:
+            self._order_preview = await self._fetch_order_preview()
+
+        return self._order_preview
+
+    async def _fetch_order_preview(self) -> OrderPreview:
         raise NotImplementedError
 
 
 class SaleEvent(OrderEvent, event_name='__sale_event__'):
-    async def get_order_preview(self, update: bool = False) -> OrderPreview:
-        if self._order_preview is not None and not update:
-            return self._order_preview
-
+    async def _fetch_order_preview(self) -> OrderPreview:
         orders = await self.get_bound_bot().get_sales(order_id_filter=self.object.meta.order_id)
         return orders.orders[0]
 
 
 class PurchaseEvent(OrderEvent, event_name='__purchase_event__'):
-    async def get_order_preview(self, update: bool = False) -> OrderPreview:
-        if self._order_preview is not None and not update:
-            return self._order_preview
-
+    async def _fetch_order_preview(self) -> OrderPreview:
         orders = await self.get_bound_bot().get_purchases(
             order_id_filter=self.object.meta.order_id,
         )

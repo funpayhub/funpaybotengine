@@ -3,9 +3,10 @@ from __future__ import annotations
 import pytest
 from funpaybotengine import Bot
 from funpaybotengine.types import OrderType, UserBadge
+from funpaybotengine.runner.config import RunnerConfig
 from funpaybotengine.types.messages import Message, MessageMeta, MessageType
 from funpaybotengine.dispatching.events import builtin_events as e
-from funpaybotengine.runner.event_collector import MsgUpdate
+from funpaybotengine.runner.event_collector import EventCollector, resolve_order_type
 
 
 @pytest.fixture(scope='module')
@@ -48,12 +49,8 @@ def bot() -> Bot:
         [MessageMeta(type=MessageType.ORDER_REOPENED), OrderType.UNKNOWN],
     ),
 )
-def test_order_relation(
-    bot: Bot, message: Message, meta: MessageMeta, related_type: OrderType
-) -> None:
-    message.meta = meta
-    upd = MsgUpdate(e.NewMessage(object=message, tag='').as_(bot))
-    assert upd.related_type is related_type
+def test_order_relation(bot: Bot, meta: MessageMeta, related_type: OrderType) -> None:
+    assert resolve_order_type(meta, bot.userid) is related_type
 
 
 @pytest.mark.parametrize(
@@ -71,5 +68,5 @@ def test_review_relation(
     bot: Bot, message: Message, meta: MessageMeta, event_type: type[e.ReviewEvent]
 ) -> None:
     message.meta = meta
-    upd = MsgUpdate(e.NewMessage(object=message, tag='').as_(bot))
-    assert type(upd.event) is event_type
+    event = EventCollector(bot, RunnerConfig()).make_event(message, {})
+    assert type(event) is event_type

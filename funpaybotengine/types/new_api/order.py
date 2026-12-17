@@ -24,6 +24,7 @@ from pydantic import BeforeValidator, PlainSerializer
 from funpayparsers.types import OrderStatus, SubcategoryType
 
 from funpaybotengine.types.base import FunPayObject
+from funpaybotengine.types.enums import OrderType
 
 
 def _deserialize_date(val: str | None | datetime) -> datetime | None:
@@ -176,7 +177,11 @@ class OrderInfo(FunPayObject):
             else OrderStatus.UNKNOWN
         )
 
+    @property
+    def order_type(self) -> OrderType:
+        return OrderType.SALE if self.role == 'seller' else OrderType.PURCHASE
 
-class GetOrdersAPIResponse:
+
+class GetOrdersAPIResponse(FunPayObject):
     status: str
     data: dict[str, OrderInfo]

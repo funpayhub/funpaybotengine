@@ -111,6 +111,9 @@ class FunPayMethod(BaseModel, Generic[MethodR], ABC):
     Defaults to ``10.0``.
     """
 
+    send_data_as_json: ClassVar[bool] = False
+    """Whether to send ``data`` as a JSON body instead of a URL-encoded form."""
+
     model_to_build: ClassVar[Type[BaseModel] | None] = None
 
     @classmethod

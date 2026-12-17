@@ -2,10 +2,10 @@ from __future__ import annotations
 
 import time
 from typing import TYPE_CHECKING, Any, Type, TypeVar, ParamSpec
-from dataclasses import field, dataclass
 from functools import wraps
-from collections import ChainMap, defaultdict
-from collections.abc import Callable, Awaitable, Generator
+from collections.abc import Callable, Iterable, Awaitable
+
+from pydantic import ValidationError
 
 from funpaybotengine.types import Message, PrivateChatPreview
 from funpaybotengine.utils import random_runner_tag
@@ -21,17 +21,26 @@ from funpaybotengine.types.requests.runner import (
     ChatBookmarksRequestObject,
     OrdersCountersRequestObject,
 )
-from funpaybotengine.exceptions.session_exceptions import UnexpectedHTTPStatusError
+from funpaybotengine.exceptions.session_exceptions import (
+    NotFoundError,
+    BadRequestError,
+    UnexpectedHTTPStatusError,
+)
 
 
 if TYPE_CHECKING:
     from funpaybotengine.client.bot import Bot
     from funpaybotengine.storage.base import Storage
-    from funpaybotengine.types.orders import OrderPreview
+    from funpaybotengine.types.new_api import OrderInfo
     from funpaybotengine.types.updates import RunnerResponse
+    from funpaybotengine.types.messages import MessageMeta
 
 
-_ORDER_RELATED: dict[MessageType, tuple[Type[be.OrderEvent], Type[be.OrderEvent]]] = {
+MAX_ORDERS_PER_REQUEST = 10
+
+
+# {message type: (sale event, purchase event)}
+_ORDER_EVENTS: dict[MessageType, tuple[Type[be.OrderEvent], Type[be.OrderEvent]]] = {
     MessageType.NEW_ORDER: (be.NewSale, be.NewPurchase),
     MessageType.ORDER_CLOSED: (be.SaleClosed, be.PurchaseClosed),
     MessageType.ORDER_CLOSED_BY_ADMIN: (be.SaleClosedByAdmin, be.PurchaseClosedByAdmin),
@@ -40,7 +49,7 @@ _ORDER_RELATED: dict[MessageType, tuple[Type[be.OrderEvent], Type[be.OrderEvent]
     MessageType.ORDER_REOPENED: (be.SaleReopened, be.PurchaseReopened),
 }
 
-_REVIEW_RELATED: dict[MessageType, Type[be.ReviewEvent]] = {
+_REVIEW_EVENTS: dict[MessageType, Type[be.ReviewEvent]] = {
     MessageType.NEW_FEEDBACK: be.NewReview,
     MessageType.NEW_FEEDBACK_REPLY: be.NewReviewReply,
     MessageType.FEEDBACK_CHANGED: be.ReviewChanged,
@@ -48,8 +57,6 @@ _REVIEW_RELATED: dict[MessageType, Type[be.ReviewEvent]] = {
     MessageType.FEEDBACK_DELETED: be.ReviewDeleted,
     MessageType.FEEDBACK_REPLY_DELETED: be.ReviewReplyDeleted,
 }
-
-_RELATED = _REVIEW_RELATED | _ORDER_RELATED
 
 
 debug = logger.debug
@@ -84,78 +91,18 @@ def attempts(amount: int = 0) -> Callable[[_CALL[_P, _R]], _CALL[_P, _R]]:
     return decorator
 
 
-@dataclass
-class MsgUpdate:
-    event: be.NewMessage
-    related_type: OrderType | None = field(init=False, default=None)
+def resolve_order_type(meta: MessageMeta, userid: int) -> OrderType:
+    """
+    Determine whether an order is a sale or a purchase using message meta only.
 
-    def __post_init__(self) -> None:
-        meta = self.event.message.meta
-        if meta.type not in _RELATED:
-            return
-
-        if meta.type in _REVIEW_RELATED:
-            self.event = _REVIEW_RELATED[meta.type](
-                object=self.event.message, tag=self.event.tag
-            ).as_(self.event.bot)
-            return
-
-        bot = self.event.get_bound_bot()
-        if meta.buyer_id:
-            self.related_type = (
-                OrderType.PURCHASE if meta.buyer_id == bot.userid else OrderType.SALE
-            )
-        elif meta.seller_id:
-            self.related_type = (
-                OrderType.SALE if meta.seller_id == bot.userid else OrderType.PURCHASE
-            )
-        else:
-            self.related_type = OrderType.UNKNOWN
-
-
-@dataclass
-class ChatUpdate:
-    event: be.ChatChanged
-    messages: list[MsgUpdate] = field(default_factory=list)
-
-    def add_message(self, event: be.NewMessage) -> None:
-        self.messages.append(MsgUpdate(event))
-
-    @property
-    def id(self) -> tuple[int, str]:
-        return self.event.object.id, self.event.object.username
-
-
-class EventsPack:
-    def __init__(self, timestamp: int | float) -> None:
-        self.timestamp = timestamp
-        self.updates: list[ChatUpdate] = []
-
-    def add_chat(self, event: be.ChatChanged) -> None:
-        self.updates.append(ChatUpdate(event))
-
-    def sales_related(self) -> Generator[MsgUpdate, None, None]:
-        return (
-            m for upd in self.updates for m in upd.messages if m.related_type is OrderType.SALE
-        )
-
-    def purchases_related(self) -> Generator[MsgUpdate, None, None]:
-        return (
-            m for upd in self.updates for m in upd.messages if m.related_type is OrderType.PURCHASE
-        )
-
-    def unknown_related(self) -> Generator[MsgUpdate, None, None]:
-        return (
-            m for upd in self.updates for m in upd.messages if m.related_type is OrderType.UNKNOWN
-        )
-
-    def flat(self) -> list[RunnerEvent[Any]]:
-        result: list[RunnerEvent[Any]] = []
-        for upd in self.updates:
-            result.append(upd.event)
-            for msg in upd.messages:
-                result.append(msg.event)
-        return result
+    "Order reopened" and "order partially refunded" messages mention neither a buyer
+    nor a seller, so ``OrderType.UNKNOWN`` is returned for them.
+    """
+    if meta.buyer_id:
+        return OrderType.PURCHASE if meta.buyer_id == userid else OrderType.SALE
+    if meta.seller_id:
+        return OrderType.SALE if meta.seller_id == userid else OrderType.PURCHASE
+    return OrderType.UNKNOWN
 
 
 class EventCollector:
@@ -171,7 +118,6 @@ class EventCollector:
         self.config = config
         self.chats_upd_ts: int | float = time.time()
 
-        self.storage = self.bot.storage
         self.session_storage = session_storage or InMemoryStorage()
 
     @attempts()
@@ -183,14 +129,6 @@ class EventCollector:
             if not result.orders_counters or not result.orders_counters.data:
                 raise BotUnauthenticatedError()
             return result
-
-    @attempts()
-    async def _get_sales(self, order_id: str | None = None) -> tuple[OrderPreview, ...]:
-        return (await self.bot.get_sales(order_id_filter=order_id)).orders
-
-    @attempts()
-    async def _get_purchases(self, order_id: str | None = None) -> tuple[OrderPreview, ...]:
-        return (await self.bot.get_purchases(order_id_filter=order_id)).orders
 
     @attempts()
     async def _get_node(self, objs: list[NodeRequestObject]) -> RunnerResponse:
@@ -235,126 +173,118 @@ class EventCollector:
             debug('Chat %d/%s initialized. Last msg: %d.', i.id, i.username, i.last_message_id)
         await self.session_storage.save_chat_previews(*chat_previews)
 
-    async def get_chat_changed_events(self) -> EventsPack | None:
-        debug('Fetching chat previews...')
-        resp = await self._get_chat_bookmarks()
-        if not resp.chat_bookmarks or not resp.chat_bookmarks.data:
-            debug('No chats fetched.')
-            return None
-        chats = resp.chat_bookmarks.data.chat_previews
-        tag = resp.chat_bookmarks.tag
-
-        debug('Fetched %d chats.', len(chats))
-        cached_chats = await self.session_storage.get_chat_previews(*(i.id for i in chats))
-        debug('Fetched %d cached chats.', len(cached_chats))
-
-        result = EventsPack(resp.timestamp)
-        for old, new in zip(reversed(cached_chats), reversed(chats)):
-            if old and old.last_message_id == new.last_message_id:
-                debug("Chat %d/%s hasn't changed.", new.id, new.username)
-                continue
-
-            c_last = old.last_message_id if old else -1
-            debug('New chat %d/%s: %d->%d.', new.id, new.username, c_last, new.last_message_id)
-            result.add_chat(be.ChatChanged(old=old, object=new, tag=tag).as_(self.bot))
-
-        debug('Total chats changed: %r', len(result.updates))
-        debug('Changed chats: %r.', ', '.join(str(i.id) for i in result.updates))
-        return result
-
-    async def get_new_message_events(self, pack: EventsPack) -> EventsPack:
-        ids = [i.event.object.id for i in pack.updates]
-        debug('Getting new messages for chats %s', ', '.join(str(i) for i in ids))
-        chat_histories = await self.get_chat_histories(ids)
-
-        for upd in pack.updates:
-            debug('Processing chat %r...', upd.event.chat_preview.id)
-            from_ = upd.event.old.last_message_id if upd.event.old else 0
-            to = upd.event.object.last_message_id
-            debug('IDs range for chat %r: %r-%r', upd.event.chat_preview.id, from_, to)
-
-            for m in chat_histories[upd.event.chat_preview.id]:
-                if from_:
-                    if not (from_ < m.id <= to):
-                        debug('Msg %d@%d/%s: out of IDs range (%d, %d).', m.id, *upd.id, from_, to)
-                        continue
-                    debug('Msg %d@%d/%s: inside IDs range (%d, %d).', m.id, *upd.id, from_, to)
-
-                elif m.timestamp >= self.chats_upd_ts and m.id <= to:
-                    debug('Msg %d@%d/%s: ts %d >= %d).', m.id, *upd.id, m.ts, self.chats_upd_ts)
-                else:
-                    continue
-                upd.add_message(be.NewMessage(object=m, tag=None).as_(self.bot))
-        return pack
-
-    async def resolve_order(
-        self, upd: MsgUpdate, orders: dict[OrderType, dict[str, OrderPreview]], discover: OrderType
-    ) -> None:
-        if (order_id := upd.event.object.meta.order_id) is None:
-            raise ValueError()
-
-        if order_id in orders[OrderType.PURCHASE]:
-            upd.related_type = OrderType.PURCHASE
-        elif order_id in orders[OrderType.SALE]:
-            upd.related_type = OrderType.SALE
-        elif (order := (await self.storage.get_order_preview(order_id))) is not None:
-            upd.related_type = order.type
-            orders[upd.related_type][order_id] = order
-
-        if upd.related_type is OrderType.UNKNOWN:
-            if discover is OrderType.SALE and self.config.discover_sales:
-                order_tuple = await self._get_sales(order_id=upd.event.object.meta.order_id)
-            elif discover is OrderType.PURCHASE and self.config.discover_purchases:
-                order_tuple = await self._get_purchases(order_id=upd.event.object.meta.order_id)
-            else:
-                return
-
-            if not order_tuple:
-                return
-
-            upd.related_type = discover
-            orders[discover][order_id] = order_tuple[0]
-
-        cls = _ORDER_RELATED[upd.event.message.meta.type][
-            0 if upd.related_type is OrderType.SALE else 1
-        ]
-        e = cls(object=upd.event.object, tag=upd.event.tag).as_(self.bot)
-        e._order_preview = ChainMap(*orders.values()).get(order_id)
-        upd.event = e
-
-    async def gen_order_events(self, pack: EventsPack) -> EventsPack:
-        orders: dict[OrderType, dict[str, OrderPreview]] = defaultdict(dict)
-
-        if self.config.discover_sales:
-            orders[OrderType.SALE] = {i.id: i for i in await self._get_sales()}
-
-        for upd in list(pack.sales_related()) + list(pack.unknown_related()):
-            await self.resolve_order(upd, orders, OrderType.SALE)
-
-        for upd in list(pack.purchases_related()) + list(pack.unknown_related()):
-            await self.resolve_order(upd, orders, OrderType.PURCHASE)
-
-        return pack
-
     async def get_events(self) -> list[RunnerEvent[Any]]:
         debug('Getting events...')
 
-        r = await self.get_chat_changed_events()
-        if not r:
+        response = await self._get_chat_bookmarks()
+        if not response.chat_bookmarks or not response.chat_bookmarks.data:
+            debug('No chats fetched.')
             return []
 
-        r = await self.get_new_message_events(r)
-        r = await self.gen_order_events(r)
-        result = r.flat()
-
-        await self.session_storage.save_chat_previews(*(i.event.chat_preview for i in r.updates))
-        await self.storage.save_order_previews(
-            *(
-                e._order_preview
-                for e in result
-                if isinstance(e, be.OrderEvent) and e._order_preview is not None
-            )
+        chats = await self.get_changed_chats(
+            response.chat_bookmarks.data.chat_previews, response.chat_bookmarks.tag
         )
+        messages = await self.get_new_messages(chats)
+        orders = await self.get_orders(m for chat in messages.values() for m in chat)
 
-        self.chats_upd_ts = r.timestamp
+        events: list[RunnerEvent[Any]] = []
+        for chat in chats:
+            events.append(chat)
+            events.extend(self.make_event(m, orders) for m in messages[chat.chat_preview.id])
+
+        # State is saved only after everything is collected: if any of the requests above fails,
+        # the same updates will be collected again on the next call.
+        await self.session_storage.save_chat_previews(*(chat.chat_preview for chat in chats))
+        self.chats_upd_ts = response.timestamp
+        return events
+
+    async def get_changed_chats(
+        self, chats: list[PrivateChatPreview], tag: str
+    ) -> list[be.ChatChanged]:
+        cached_chats = await self.session_storage.get_chat_previews(*(i.id for i in chats))
+        debug('Fetched %d chats (%d cached).', len(chats), len(cached_chats))
+
+        result = []
+        for old, new in zip(reversed(cached_chats), reversed(chats)):
+            if old and old.last_message_id == new.last_message_id:
+                continue
+
+            c_last = old.last_message_id if old else -1
+            debug('Chat %d/%s changed: %d->%d.', new.id, new.username, c_last, new.last_message_id)
+            result.append(be.ChatChanged(old=old, object=new, tag=tag).as_(self.bot))
+
+        debug('Total chats changed: %d.', len(result))
         return result
+
+    async def get_new_messages(self, chats: list[be.ChatChanged]) -> dict[int, list[Message]]:
+        histories = await self.get_chat_histories([i.chat_preview.id for i in chats])
+        result = {}
+        for chat in chats:
+            chat_id = chat.chat_preview.id
+            result[chat_id] = [m for m in histories[chat_id] if self._is_new(m, chat)]
+            debug('Chat %d: new messages: %s.', chat_id, [m.id for m in result[chat_id]])
+        return result
+
+    def _is_new(self, message: Message, chat: be.ChatChanged) -> bool:
+        if message.id > chat.chat_preview.last_message_id:
+            return False  # will be collected on the next call
+        if chat.old and chat.old.last_message_id:
+            return message.id > chat.old.last_message_id
+        return message.ts >= self.chats_upd_ts
+
+    async def get_orders(self, messages: Iterable[Message]) -> dict[str, OrderInfo]:
+        """
+        Fetch info about orders mentioned in order related messages.
+
+        Orders whose type is known from messages and is disabled in config are not requested.
+        Doesn't make any requests if there is nothing to fetch.
+        """
+        enabled = set()
+        if self.config.discover_sales:
+            enabled.add(OrderType.SALE)
+        if self.config.discover_purchases:
+            enabled.add(OrderType.PURCHASE)
+        if not enabled:
+            return {}
+
+        types: dict[str, OrderType] = {}
+        for m in messages:
+            if m.meta.type not in _ORDER_EVENTS or not m.meta.order_id:
+                continue
+            # Several messages may mention the same order, and only some of them reveal its type.
+            if types.get(m.meta.order_id, OrderType.UNKNOWN) is OrderType.UNKNOWN:
+                types[m.meta.order_id] = resolve_order_type(m.meta, self.bot.userid)
+
+        to_fetch = [k for k, v in types.items() if v is OrderType.UNKNOWN or v in enabled]
+        result: dict[str, OrderInfo] = {}
+        for i in range(0, len(to_fetch), MAX_ORDERS_PER_REQUEST):
+            batch = to_fetch[i : i + MAX_ORDERS_PER_REQUEST]
+            debug('Fetching orders %s.', batch)
+            try:
+                result |= (await self.bot.new_api_get_orders(*batch)).data
+            except (BadRequestError, NotFoundError, ValidationError):
+                # Retrying won't help, and raising would block all further events.
+                logger.error('Unable to fetch orders %s.', batch, exc_info=True)
+
+        return {k: v for k, v in result.items() if v.order_type in enabled}
+
+    def make_event(self, message: Message, orders: dict[str, OrderInfo]) -> be.NewMessage:
+        meta = message.meta
+
+        if meta.type in _REVIEW_EVENTS:
+            return _REVIEW_EVENTS[meta.type](object=message, tag=None).as_(self.bot)
+
+        if meta.type in _ORDER_EVENTS:
+            order = orders.get(meta.order_id or '')
+            order_type = resolve_order_type(meta, self.bot.userid)
+            if order_type is OrderType.UNKNOWN and order is not None:
+                order_type = order.order_type
+
+            if order_type is not OrderType.UNKNOWN:
+                sale_cls, purchase_cls = _ORDER_EVENTS[meta.type]
+                cls = sale_cls if order_type is OrderType.SALE else purchase_cls
+                event = cls(object=message, tag=None).as_(self.bot)
+                event._order_info = order
+                return event
+
+        return be.NewMessage(object=message, tag=None).as_(self.bot)

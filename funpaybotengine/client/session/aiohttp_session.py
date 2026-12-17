@@ -116,12 +116,19 @@ class AioHttpSession(BaseSession):
                     headers=self._default_headers | await method.get_headers(bot),
                 )
             elif method.method == HTTPMethod.POST:
+                kwargs = {
+                    'json' if method.send_data_as_json else 'data': await method.get_data(bot)
+                    | (
+                        {'csrf_token': csrf_token}
+                        if csrf_token and not method.send_data_as_json
+                        else {}
+                    )
+                }
                 response = await session.post(
                     url,
-                    data=await method.get_data(bot)
-                    | ({'csrf_token': csrf_token} if csrf_token else {}),
                     timeout=timeout_obj,
                     headers=self._default_headers | await method.get_headers(bot),
+                    **kwargs,
                 )
             else:
                 raise ValueError(f'Unsupported HTTP method {method.method.name}.')
