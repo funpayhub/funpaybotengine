@@ -13,6 +13,7 @@ from collections.abc import Callable, Sequence
 
 from typing_extensions import Self
 
+from funpaybotengine.methods.new_api import GetOrders
 from funpaybotengine.types import (
     Message,
     Currency,
@@ -31,6 +32,7 @@ from funpaybotengine.types import (
     TransactionPreviewsBatch,
     CurrentlyViewingOfferInfo,
 )
+from funpaybotengine.types.new_api import GetOrdersAPIResponse
 from funpaybotengine.utils import (
     random_runner_tag,
     check_message_text,
@@ -925,6 +927,10 @@ class Bot:
 
     async def check_banned(self) -> bool:
         return (await CheckBanned().execute(self)).response_obj
+
+    # ------- New API -------
+    async def new_api_get_orders(self, *order_ids: str) -> GetOrdersAPIResponse:
+        return (await GetOrders(order_ids=order_ids).execute(self)).response_obj
 
     async def make_request(
         self,
