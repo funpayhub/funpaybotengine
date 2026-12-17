@@ -8,8 +8,9 @@ from typing import TYPE_CHECKING, Any
 
 from funpaybotengine.types.calc import CalcResult
 from funpaybotengine.methods.base import FunPayMethod
-from funpaybotengine.client.session import HTTPMethod
 from funpaybotengine.types.new_api import GetOrdersAPIResponse
+from funpaybotengine.client.session import HTTPMethod
+
 
 if TYPE_CHECKING:
     from funpaybotengine.client import RawResponse

@@ -13,7 +13,6 @@ from collections.abc import Callable, Sequence
 
 from typing_extensions import Self
 
-from funpaybotengine.methods.new_api import GetOrders
 from funpaybotengine.types import (
     Message,
     Currency,
@@ -32,7 +31,6 @@ from funpaybotengine.types import (
     TransactionPreviewsBatch,
     CurrentlyViewingOfferInfo,
 )
-from funpaybotengine.types.new_api import GetOrdersAPIResponse
 from funpaybotengine.utils import (
     random_runner_tag,
     check_message_text,
@@ -99,6 +97,7 @@ from funpaybotengine.types.pages import (
 )
 from funpaybotengine.storage.base import Storage
 from funpaybotengine.runner.config import RunnerConfig
+from funpaybotengine.types.new_api import GetOrdersAPIResponse
 from funpaybotengine.types.requests import (
     Action,
     RequestNodeInfo,
@@ -111,6 +110,7 @@ from funpaybotengine.types.requests import (
     ChatBookmarksRequestObject,
     OrdersCountersRequestObject,
 )
+from funpaybotengine.methods.new_api import GetOrders
 from funpaybotengine.storage.inmemory import InMemoryStorage
 from funpaybotengine.client.session.base import Response
 from funpaybotengine.client.default_hooks import force_locale_hook
