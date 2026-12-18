@@ -15,3 +15,12 @@ from .order import (
     GetOrdersAPIResponse as GetOrdersAPIResponse,
     OrderInfoCounterparty as OrderInfoCounterparty,
 )
+from .account import (
+    Account as Account,
+    AccountBan as AccountBan,
+    AccountDeal as AccountDeal,
+    AccountAvatar as AccountAvatar,
+    AccountBalance as AccountBalance,
+    AccountSession as AccountSession,
+    GetAccountAPIResponse as GetAccountAPIResponse,
+)

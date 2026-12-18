@@ -26,29 +26,7 @@ from funpayparsers.types import OrderStatus, SubcategoryType
 from funpaybotengine.types.base import FunPayObject
 from funpaybotengine.types.enums import OrderType
 
-
-def _deserialize_date(val: str | None | datetime) -> datetime | None:
-    if val is None:
-        return None
-
-    if isinstance(val, datetime):
-        return val
-
-    if not isinstance(val, str):
-        raise ValueError(f'Unexpected type {type(val).__name__!r}.')
-
-    try:
-        # Python 3.10 doesn't support Z postfix.
-        return datetime.fromisoformat(val.replace('Z', '+00:00'))
-    except Exception:
-        raise ValueError(f'Unable to parse string {val!r}.')
-
-
-def _serialize_datetime(val: datetime | None) -> str | None:
-    if val is None:
-        return None
-
-    return val.isoformat(timespec='seconds')
+from ._utils import deserialize_date, serialize_datetime
 
 
 class OrderInfoGame(FunPayObject):
@@ -131,31 +109,31 @@ class OrderInfo(FunPayObject):
     currency: str
     amount: float
     created_at: Annotated[
-        datetime, BeforeValidator(_deserialize_date), PlainSerializer(_serialize_datetime)
+        datetime, BeforeValidator(deserialize_date), PlainSerializer(serialize_datetime)
     ]
 
     paid_at: Annotated[
         datetime | None,
-        BeforeValidator(_deserialize_date),
-        PlainSerializer(_serialize_datetime),
+        BeforeValidator(deserialize_date),
+        PlainSerializer(serialize_datetime),
     ] = None
 
     closed_at: Annotated[
         datetime | None,
-        BeforeValidator(_deserialize_date),
-        PlainSerializer(_serialize_datetime),
+        BeforeValidator(deserialize_date),
+        PlainSerializer(serialize_datetime),
     ] = None
 
     refunded_at: Annotated[
         datetime | None,
-        BeforeValidator(_deserialize_date),
-        PlainSerializer(_serialize_datetime),
+        BeforeValidator(deserialize_date),
+        PlainSerializer(serialize_datetime),
     ] = None
 
     partially_refunded_at: Annotated[
         datetime | None,
-        BeforeValidator(_deserialize_date),
-        PlainSerializer(_serialize_datetime),
+        BeforeValidator(deserialize_date),
+        PlainSerializer(serialize_datetime),
     ] = None
 
     # todo: find status code for partially refunded, if exists.

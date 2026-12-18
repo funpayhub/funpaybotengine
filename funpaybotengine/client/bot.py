@@ -97,7 +97,7 @@ from funpaybotengine.types.pages import (
 )
 from funpaybotengine.storage.base import Storage
 from funpaybotengine.runner.config import RunnerConfig
-from funpaybotengine.types.new_api import GetOrdersAPIResponse
+from funpaybotengine.types.new_api import GetOrdersAPIResponse, GetAccountAPIResponse
 from funpaybotengine.types.requests import (
     Action,
     RequestNodeInfo,
@@ -110,7 +110,7 @@ from funpaybotengine.types.requests import (
     ChatBookmarksRequestObject,
     OrdersCountersRequestObject,
 )
-from funpaybotengine.methods.new_api import GetOrders
+from funpaybotengine.methods.new_api import GetOrders, GetAccount
 from funpaybotengine.storage.inmemory import InMemoryStorage
 from funpaybotengine.client.session.base import Response
 from funpaybotengine.client.default_hooks import force_locale_hook
@@ -931,6 +931,9 @@ class Bot:
     # ------- New API -------
     async def new_api_get_orders(self, *order_ids: str) -> GetOrdersAPIResponse:
         return (await GetOrders(order_ids=order_ids).execute(self)).response_obj
+
+    async def new_api_get_account(self) -> GetAccountAPIResponse:
+        return (await GetAccount().execute(self)).response_obj
 
     async def make_request(
         self,
