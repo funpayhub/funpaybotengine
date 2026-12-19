@@ -141,6 +141,7 @@ class OrderInfo(FunPayObject):
     role: Literal['buyer', 'seller']
     chat: OrderInfoChat
     review: OrderInfoReview | None = None
+    description: str
     type_data: OrderInfoTypeData
 
     @property
