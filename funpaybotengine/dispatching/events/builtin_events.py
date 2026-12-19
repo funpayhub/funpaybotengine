@@ -5,6 +5,7 @@ __all__ = [
     'NewEventsPack',
     'ChatChanged',
     'NewMessage',
+    'OrderRelatedEvent',
     'OrderEvent',
     'NewSale',
     'SaleStatusChanged',
@@ -68,9 +69,8 @@ class NewMessage(RunnerEvent[Message], event_name='new_message'):
         return super().context_injection() | {'message': self.message}
 
 
-class OrderEvent(NewMessage, event_name='__order_event__'):
+class OrderRelatedEvent(NewMessage, event_name='__order_related_event__'):
     _order_info: OrderInfo | None = PrivateAttr(default=None)
-    _order_preview: OrderPreview | None = PrivateAttr(default=None)
 
     async def get_order_info(self, update: bool = False) -> OrderInfo:
         """
@@ -86,6 +86,10 @@ class OrderEvent(NewMessage, event_name='__order_event__'):
             self._order_info = response.data[order_id]
 
         return self._order_info
+
+
+class OrderEvent(OrderRelatedEvent, event_name='__order_event__'):
+    _order_preview: OrderPreview | None = PrivateAttr(default=None)
 
     async def get_order_preview(self, update: bool = False) -> OrderPreview:
         """
@@ -168,7 +172,7 @@ class PurchasePartiallyRefunded(PurchaseRefunded, event_name='purchase_partially
 class PurchaseReopened(PurchaseStatusChanged, event_name='purchase_reopened'): ...
 
 
-class ReviewEvent(NewMessage, event_name='__review_event__'):
+class ReviewEvent(OrderRelatedEvent, event_name='__review_event__'):
     _order_page: OrderPage | None = PrivateAttr(default=None)
 
     async def get_order_page(self, update: bool = False) -> OrderPage:

@@ -40,6 +40,7 @@ def order_data(order_id: str, role: str) -> dict[str, Any]:
         'role': role,
         'chat': {'node_name': 'users-1-2'},
         'review': None,
+        'description': '',
         'type_data': {'amount': '1', 'player': ''},
     }
 
@@ -141,7 +142,6 @@ def bot() -> FakeBot:
     [
         [],
         [message(11, MessageType.NON_SYSTEM)],
-        [message(11, MessageType.NEW_FEEDBACK, 'S1', buyer_id=OTHER)],
     ],
 )
 def test_no_order_messages_no_requests(bot: FakeBot, messages: list[Message]) -> None:
@@ -174,6 +174,32 @@ def test_orders_are_resolved_with_single_request(bot: FakeBot) -> None:
 
     assert [i.order_uid for i in asyncio.run(infos())] == ['S1', 'P1', 'S2', 'P2', 'S1']
     assert len(bot.order_requests) == 1
+
+
+def test_review_orders_are_resolved_with_order_messages(bot: FakeBot) -> None:
+    events = collect(
+        bot,
+        new_sale(11, 'S1'),
+        message(12, MessageType.NEW_FEEDBACK, 'S1', buyer_id=OTHER),
+        message(13, MessageType.NEW_FEEDBACK_REPLY, 'P1', seller_id=OTHER),
+    )
+
+    assert [type(i) for i in events[1:]] == [e.NewSale, e.NewReview, e.NewReviewReply]
+    assert bot.order_requests == [('S1', 'P1')]
+    assert [i._order_info.order_uid for i in events[1:]] == ['S1', 'S1', 'P1']
+
+
+def test_review_of_disabled_type_is_not_requested(bot: FakeBot) -> None:
+    events = collect(
+        bot,
+        message(11, MessageType.NEW_FEEDBACK, 'P1', buyer_id=ME),
+        message(12, MessageType.FEEDBACK_CHANGED, 'S1', buyer_id=OTHER),
+        discover_purchases=False,
+    )
+
+    assert bot.order_requests == [('S1',)]
+    assert [type(i) for i in events[1:]] == [e.NewReview, e.ReviewChanged]
+    assert events[1]._order_info is None
 
 
 def test_orders_are_requested_in_batches(bot: FakeBot) -> None:

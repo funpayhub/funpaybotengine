@@ -58,6 +58,8 @@ _REVIEW_EVENTS: dict[MessageType, Type[be.ReviewEvent]] = {
     MessageType.FEEDBACK_REPLY_DELETED: be.ReviewReplyDeleted,
 }
 
+_ORDER_RELATED = _ORDER_EVENTS.keys() | _REVIEW_EVENTS.keys()
+
 
 debug = logger.debug
 
@@ -234,7 +236,7 @@ class EventCollector:
 
     async def get_orders(self, messages: Iterable[Message]) -> dict[str, OrderInfo]:
         """
-        Fetch info about orders mentioned in order related messages.
+        Fetch info about orders mentioned in order and review messages.
 
         Orders whose type is known from messages and is disabled in config are not requested.
         Doesn't make any requests if there is nothing to fetch.
@@ -249,7 +251,7 @@ class EventCollector:
 
         types: dict[str, OrderType] = {}
         for m in messages:
-            if m.meta.type not in _ORDER_EVENTS or not m.meta.order_id:
+            if m.meta.type not in _ORDER_RELATED or not m.meta.order_id:
                 continue
             # Several messages may mention the same order, and only some of them reveal its type.
             if types.get(m.meta.order_id, OrderType.UNKNOWN) is OrderType.UNKNOWN:
@@ -272,7 +274,9 @@ class EventCollector:
         meta = message.meta
 
         if meta.type in _REVIEW_EVENTS:
-            return _REVIEW_EVENTS[meta.type](object=message, tag=None).as_(self.bot)
+            review_event = _REVIEW_EVENTS[meta.type](object=message, tag=None).as_(self.bot)
+            review_event._order_info = orders.get(meta.order_id or '')
+            return review_event
 
         if meta.type in _ORDER_EVENTS:
             order = orders.get(meta.order_id or '')
