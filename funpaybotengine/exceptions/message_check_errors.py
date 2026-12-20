@@ -23,7 +23,8 @@ class MessageTextError(FunPayBotEngineError, ValueError):
 
 class MessageTextTooLongError(MessageTextError):
     def __str__(self) -> str:
-        return f'Message text is too long ({len(self.message_text)} > {self.max_text_length}).'
+        length = len(self.message_text.encode('utf-16-le')) // 2
+        return f'Message text is too long ({length} > {self.max_text_length}).'
 
 
 class MessageWordTooLongError(MessageTextError):
@@ -35,4 +36,6 @@ class MessageWordTooLongError(MessageTextError):
 
 class TooManyLinesError(MessageTextError):
     def __str__(self) -> str:
-        return f'Too many lines ({len(self.message_text.splitlines())}).'
+        return (
+            f'Too many lines ({self.message_text.count(chr(10)) + 1} > {self.max_lines_amount}).'
+        )

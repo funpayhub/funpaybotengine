@@ -8,6 +8,7 @@ import asyncio
 from typing import TYPE_CHECKING, Any, Literal, TypeVar, Protocol, overload
 from io import BytesIO
 from asyncio import Lock, Event
+from difflib import SequenceMatcher
 from contextlib import suppress
 from collections.abc import Callable, Sequence
 
@@ -35,8 +36,10 @@ from funpaybotengine.utils import (
     random_runner_tag,
     check_message_text,
     enforce_message_text_whitespaces,
+    simulate_message_text_formatting,
 )
 from funpaybotengine.runner import Runner
+from funpaybotengine.loggers import bot_logger as logger
 from funpaybotengine.methods import (
     Logout,
     Refund,
@@ -124,6 +127,15 @@ if TYPE_CHECKING:
 
 F = TypeVar('F', bound=Callable[..., Any])
 R = TypeVar('R')
+
+SENT_MESSAGE_IDS_WINDOW = 100
+"""
+How far (by ID) a message of this account may be from its newest one to be a candidate
+for the message ``Bot.send_message`` has just sent.
+
+Message IDs are shared by all FunPay chats: messages sent at the same moment get (almost)
+consecutive IDs, messages sent a few seconds apart differ by hundreds.
+"""
 
 
 class LocaleMismatchHookProto(Protocol):
@@ -381,21 +393,26 @@ class Bot:
         or an existing image ID (``int``).
 
         .. note::
-            By default, FunPay trims the message text and replaces multiple consecutive spaces
-            or line breaks with a single space or line break.
+            FunPay trims the message text, trims spaces and tabs around line breaks
+            and replaces 3 or more consecutive line breaks with 2.
 
-            If ``enforce_whitespaces`` is ``True`` (default: ``True``),
-            this method preserves the exact number of spaces and line breaks by appending
-            an invisible tag ``[a][/a]`` after each one (except the last), preventing FunPay
-            from collapsing them.
+            If ``enforce_whitespaces`` is ``True`` (default: ``True``), this method keeps these
+            whitespaces by inserting an empty tag ``[a][/a]`` (which FunPay removes) where
+            they would be removed
+            (see :func:`~funpaybotengine.utils.enforce_message_text_whitespaces`).
 
         :param chat_id: Target chat ID.
         :param text: Text content of the message.
         :param image: Image to send: file path, file-like object, or existing image ID.
-        :param enforce_whitespaces: whether to preserve the exact number of spaces and line breaks
+        :param enforce_whitespaces: whether to keep the whitespaces FunPay would remove
             or not. Defaults to ``True``.
 
-        :returns: The resulting message object.
+        :returns: The sent message.
+
+            FunPay doesn't say which message was created, so it is the newest message of this
+            account with the text most similar to the sent one, or the newest image of this
+            account for an image. If another session (e.g. a browser) sent the same text
+            or an image to the chat at the same moment, it may be that session's message.
         """
 
         if not (isinstance(text, str) or isinstance(image, str | BytesIO | int)):
@@ -439,8 +456,29 @@ class Bot:
             ).response_obj
 
             if not keep_chat_unread:
-                msg = result.nodes[0].data.messages[-1]  # type: ignore[union-attr,index] # ->
+                messages = result.nodes[0].data.messages  # type: ignore[union-attr,index] # ->
                 # -> it has data
+                own = [m for m in messages if m.sender_id == self.userid]
+                newest_id = own[-1].id if own else 0
+                own = [m for m in own if newest_id - m.id <= SENT_MESSAGE_IDS_WINDOW]
+                if image is not None:
+                    candidates = [m for m in own if m.image_url is not None]
+                else:
+                    expected = simulate_message_text_formatting(text or '')
+                    candidates = sorted(  # sorted() is stable: the newest is the last on a tie
+                        (m for m in own if m.text is not None),
+                        key=lambda m: SequenceMatcher(None, expected, m.text or '').ratio(),
+                    )
+
+                if candidates:
+                    msg = candidates[-1]
+                else:
+                    msg = messages[-1]
+                    logger.warning(
+                        'Unable to find the sent message in chat %s, taking message %d.',
+                        chat_id,
+                        msg.id,
+                    )
                 await self.storage.mark_message_as_sent_by_bot(message_id=msg.id)
                 return msg
         return None
