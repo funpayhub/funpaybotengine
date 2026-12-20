@@ -6,6 +6,7 @@ __all__ = ['Router']
 from typing import Any
 from collections.abc import Callable
 
+from eventry.asyncio import MiddlewareStorage
 from eventry.asyncio.config import Context, FromContext, RouterConfig
 from eventry.asyncio.router import Router as BaseRouter
 
@@ -20,6 +21,9 @@ class Router(BaseRouter[Callable[..., Any]]):
             outer_mdw_args=(FromContext('next_call'), Context),
             inner_mdw_args=(FromContext('next_call'), Context),
         )
+
+        self.middleware['router.outer'] = MiddlewareStorage()
+        self.middleware['router.inner'] = MiddlewareStorage()
 
         self.on_chat_changed = self._fpbe_mgr(events.ChatChanged)
         self.on_new_message = self._fpbe_mgr(events.NewMessage, True)
@@ -56,3 +60,11 @@ class Router(BaseRouter[Callable[..., Any]]):
             (lambda e: isinstance(e, event)) if instance_check else event.__event_name__,
         )
         return self.add_handler_manager(manager)
+
+    @property
+    def outer_middleware(self) -> MiddlewareStorage:
+        return self.middleware['router.outer']
+
+    @property
+    def inner_middleware(self) -> MiddlewareStorage:
+        return self.middleware['router.inner']
