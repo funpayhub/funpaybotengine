@@ -8,7 +8,7 @@ from collections.abc import Callable, Iterable, Awaitable
 from pydantic import ValidationError
 
 from funpaybotengine.types import Message, PrivateChatPreview
-from funpaybotengine.utils import random_runner_tag
+from funpaybotengine.utils import tag
 from funpaybotengine.loggers import runner_logger as logger
 from funpaybotengine.exceptions import UnauthorizedError, BotUnauthenticatedError
 from funpaybotengine.dispatching import RunnerEvent
@@ -124,13 +124,12 @@ class EventCollector:
 
     @attempts()
     async def _get_chat_bookmarks(self) -> RunnerResponse:
-        async with self.bot._messages_lock:
-            result = await self.bot.runner_request(
-                objects_to_request=[ChatBookmarksRequestObject(), OrdersCountersRequestObject()],
-            )
-            if not result.orders_counters or not result.orders_counters.data:
-                raise BotUnauthenticatedError()
-            return result
+        result = await self.bot.runner_request(
+            objects_to_request=[ChatBookmarksRequestObject(), OrdersCountersRequestObject()],
+        )
+        if not result.orders_counters or not result.orders_counters.data:
+            raise BotUnauthenticatedError()
+        return result
 
     @attempts()
     async def _get_node(self, objs: list[NodeRequestObject]) -> RunnerResponse:
@@ -148,7 +147,7 @@ class EventCollector:
                 messages |= {i: await self._get_chat_history(i)}
             return messages
 
-        objs = [NodeRequestObject(chat_id=i, runner_tag=random_runner_tag()) for i in chat_ids]
+        objs = [NodeRequestObject(chat_id=i, runner_tag=tag()) for i in chat_ids]
         for i in range(0, len(objs), 10):
             result = await self._get_node(objs[i : i + 10])
             if not result.nodes:
@@ -191,8 +190,15 @@ class EventCollector:
 
         events: list[RunnerEvent[Any]] = []
         for chat in chats:
+            chat_messages = messages[chat.chat_preview.id]
+            if self.config.skip_bot_messages and chat_messages:
+                chat_messages = [
+                    m for m in chat_messages if not await self.bot.is_message_sent_by_bot(m)
+                ]
+                if not chat_messages:
+                    continue
             events.append(chat)
-            events.extend(self.make_event(m, orders) for m in messages[chat.chat_preview.id])
+            events.extend(self.make_event(m, orders) for m in chat_messages)
 
         # State is saved only after everything is collected: if any of the requests above fails,
         # the same updates will be collected again on the next call.

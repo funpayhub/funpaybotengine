@@ -1,7 +1,12 @@
 from __future__ import annotations
 
 
-__all__ = ('MessageTextTooLongError', 'MessageWordTooLongError', 'TooManyLinesError')
+__all__ = (
+    'MessageTextTooLongError',
+    'MessageWordTooLongError',
+    'TooManyLinesError',
+    'EmptyMessageError',
+)
 
 
 from funpaybotengine.exceptions.base import FunPayBotEngineError
@@ -39,3 +44,8 @@ class TooManyLinesError(MessageTextError):
         return (
             f'Too many lines ({self.message_text.count(chr(10)) + 1} > {self.max_lines_amount}).'
         )
+
+
+class EmptyMessageError(MessageTextError):
+    def __str__(self) -> str:
+        return 'Message text is empty.'

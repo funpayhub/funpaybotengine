@@ -62,6 +62,14 @@ class RunnerConfig:
     ``429 Too Many Requests`` errors.
     """
 
+    skip_bot_messages: bool = True
+    """
+    Whether to skip new messages sent by ``Bot.send_message`` (see ``Bot.is_message_sent_by_bot``).
+
+    If ``True`` (default), there are no ``NewMessage`` events for them, and no ``ChatChanged``
+    event for a chat whose only new messages they are.
+    """
+
     on_unauthenticated_error_policy: Literal['ignore', 'event', 'stop'] = 'ignore'
     """
     What to do when an `BotUnauthenticatedError` occurred during fetching updates process?

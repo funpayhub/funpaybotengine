@@ -6,6 +6,7 @@ __all__ = ('Bot',)
 import time
 import asyncio
 from typing import TYPE_CHECKING, Any, Literal, TypeVar, Protocol, overload
+from dataclasses import dataclass
 from io import BytesIO
 from asyncio import Lock, Event
 from difflib import SequenceMatcher
@@ -33,10 +34,10 @@ from funpaybotengine.types import (
     CurrentlyViewingOfferInfo,
 )
 from funpaybotengine.utils import (
-    random_runner_tag,
+    tag,
+    simulate_text,
     check_message_text,
     enforce_message_text_whitespaces,
-    simulate_message_text_formatting,
 )
 from funpaybotengine.runner import Runner
 from funpaybotengine.loggers import bot_logger as logger
@@ -117,6 +118,11 @@ from funpaybotengine.methods.new_api import GetOrders, GetAccount
 from funpaybotengine.storage.inmemory import InMemoryStorage
 from funpaybotengine.client.session.base import Response
 from funpaybotengine.client.default_hooks import force_locale_hook
+from funpaybotengine.exceptions.runner_exceptions import RunnerRequestError
+from funpaybotengine.exceptions.session_exceptions import (
+    FunPayServerError,
+    UnexpectedHTTPStatusError,
+)
 from funpaybotengine.client.session.aiohttp_session import AioHttpSession
 
 
@@ -136,6 +142,24 @@ for the message ``Bot.send_message`` has just sent.
 Message IDs are shared by all FunPay chats: messages sent at the same moment get (almost)
 consecutive IDs, messages sent a few seconds apart differ by hundreds.
 """
+
+PENDING_SEND_TTL = 60
+"""
+For how long (in seconds) a sent message whose ID is unknown (sent with ``keep_chat_unread``,
+or an error happened after sending) is still recognized by ``Bot.is_message_sent_by_bot``.
+"""
+
+
+@dataclass
+class _PendingSend:
+    """A message ``Bot.send_message`` is sending, so it is recognized before it is marked."""
+
+    chat_id: int | str
+    text: str | None
+    """The text as FunPay stores it, ``None`` for an image."""
+
+    expires_at: float | None = None
+    """``time.monotonic()`` after which it is forgotten, ``None`` while it is being sent."""
 
 
 class LocaleMismatchHookProto(Protocol):
@@ -180,7 +204,7 @@ class Bot:
         self._on_locale_mismatch_hook: LocaleMismatchHookProto = force_locale_hook
         self.update_categories: bool = update_categories
 
-        self._messages_lock = Lock()
+        self._pending_sends: list[_PendingSend] = []
 
         self._listening_lock = Lock()
         self._stop_event = Event()
@@ -401,6 +425,12 @@ class Bot:
             they would be removed
             (see :func:`~funpaybotengine.utils.enforce_message_text_whitespaces`).
 
+        .. warning::
+            FunPay doesn't say which message was created, so it is the newest message of this
+            account with the text most similar to the sent one, or the newest image of this
+            account for an image. If another session (e.g. a browser) sent the same text
+            or an image to the chat at the same moment, it may be that session's message.
+
         :param chat_id: Target chat ID.
         :param text: Text content of the message.
         :param image: Image to send: file path, file-like object, or existing image ID.
@@ -408,80 +438,101 @@ class Bot:
             or not. Defaults to ``True``.
 
         :returns: The sent message.
-
-            FunPay doesn't say which message was created, so it is the newest message of this
-            account with the text most similar to the sent one, or the newest image of this
-            account for an image. If another session (e.g. a browser) sent the same text
-            or an image to the chat at the same moment, it may be that session's message.
         """
 
         if not (isinstance(text, str) or isinstance(image, str | BytesIO | int)):
-            raise ValueError(
-                'Invalid message text or image input: '
-                f"either provide message text ('text') (got {text=}), "
-                "or provide image ID / path to image / image file stream ('image') "
-                f'(got {image=}).',
-            )
+            raise ValueError('Valid image or text must be provided.')
 
-        if text and image:
-            raise ValueError(
-                "Invalid arguments: you must provide either 'text' or 'image', not both "
-                f'(got {text=!r} and {image=!r}).',
-            )
+        if text is not None and image is not None:
+            raise ValueError('Image or text must be provided, not both.')
 
-        if image is not None:
-            image = (
-                image
-                if isinstance(image, int)
-                else (await UploadImage(file=image).execute(self)).response_obj
-            )
+        if image is not None and not isinstance(image, int):
+            image = (await UploadImage(file=image).execute(self)).response_obj
+
         elif text is not None:
-            if enforce_whitespaces:
-                text = enforce_message_text_whitespaces(text)
+            text = enforce_message_text_whitespaces(text) if enforce_whitespaces else text
             check_message_text(text)
 
         msg_data = SendingMessageData(chat_id=chat_id, message_text=text or '', image_id=image)
-        objects: Literal[False] | list[Any] = (
-            False
-            if keep_chat_unread
-            else [NodeRequestObject(chat_id=chat_id, runner_tag=random_runner_tag())]
-        )
+        action = SendMessageAction(message_data=msg_data)
+        obj = False if keep_chat_unread else [NodeRequestObject(chat_id=chat_id, runner_tag=tag())]
+        pending = _PendingSend(chat_id, simulate_text(text or '') if image is None else None)
+        self._pending_sends.append(pending)
 
-        async with self._messages_lock:
-            result = (
-                await RunnerRequest(
-                    objects_to_request=objects,
-                    action=SendMessageAction(message_data=msg_data),
-                ).execute(self)
-            ).response_obj
+        try:
+            r = await RunnerRequest(objects_to_request=obj, action=action).execute(self)
+            result = r.response_obj
+        except BaseException as e:
+            if isinstance(e, RunnerRequestError | UnexpectedHTTPStatusError) and not isinstance(
+                e, FunPayServerError
+            ):
+                with suppress(ValueError):
+                    self._pending_sends.remove(pending)
+            else:
+                pending.expires_at = time.monotonic() + PENDING_SEND_TTL
+            raise
 
-            if not keep_chat_unread:
-                messages = result.nodes[0].data.messages  # type: ignore[union-attr,index] # ->
-                # -> it has data
-                own = [m for m in messages if m.sender_id == self.userid]
-                newest_id = own[-1].id if own else 0
-                own = [m for m in own if newest_id - m.id <= SENT_MESSAGE_IDS_WINDOW]
-                if image is not None:
-                    candidates = [m for m in own if m.image_url is not None]
-                else:
-                    expected = simulate_message_text_formatting(text or '')
-                    candidates = sorted(  # sorted() is stable: the newest is the last on a tie
-                        (m for m in own if m.text is not None),
-                        key=lambda m: SequenceMatcher(None, expected, m.text or '').ratio(),
-                    )
+        if keep_chat_unread:
+            pending.expires_at = time.monotonic() + PENDING_SEND_TTL
+            return None
 
-                if candidates:
-                    msg = candidates[-1]
-                else:
-                    msg = messages[-1]
-                    logger.warning(
-                        'Unable to find the sent message in chat %s, taking message %d.',
-                        chat_id,
-                        msg.id,
-                    )
-                await self.storage.mark_message_as_sent_by_bot(message_id=msg.id)
-                return msg
-        return None
+        messages = result.nodes[0].data.messages  # type: ignore[union-attr,index] # -> it has data
+        own = [m for m in messages if m.sender_id == self.userid]
+        newest_id = own[-1].id if own else 0
+        own = [m for m in own if newest_id - m.id <= SENT_MESSAGE_IDS_WINDOW]
+        if pending.text is None:
+            candidates = [m for m in own if m.image_url is not None]
+        else:
+            expected = pending.text
+            candidates = sorted(  # sorted() is stable: the newest is the last on a tie
+                (m for m in own if m.text is not None),
+                key=lambda m: SequenceMatcher(None, expected, m.text or '').ratio(),
+            )
+
+        if candidates:
+            msg = candidates[-1]
+        else:
+            msg = messages[-1]
+            logger.warning(
+                "Can't find the sent message in chat %s, taking message %d.", chat_id, msg.id
+            )
+        await self.storage.mark_message_as_sent_by_bot(message_id=msg.id)
+        with suppress(ValueError):
+            self._pending_sends.remove(pending)
+        return msg
+
+    async def is_message_sent_by_bot(self, message: Message) -> bool:
+        """
+        Whether the message was sent by :meth:`send_message`.
+
+        The runner may see a message before :meth:`send_message` gets the response with it.
+        Such a message is recognized by its chat and its text as FunPay stores it (or by being
+        an image) and marked as sent by the bot. If another session sent the same text
+        (or an image) to the chat at the same moment, it may be recognized instead.
+
+        :param message: A message of any chat.
+        """
+        if await self.storage.is_message_sent_by_bot(message.id):
+            return True
+        if message.sender_id != self.userid:
+            return False
+
+        now = time.monotonic()
+        self._pending_sends = [
+            i for i in self._pending_sends if i.expires_at is None or i.expires_at > now
+        ]
+        for pending in self._pending_sends:
+            same_chat = str(pending.chat_id) in (str(message.chat_id), message.chat_name)
+            same_content = (
+                message.image_url is not None
+                if pending.text is None
+                else message.text == pending.text
+            )
+            if same_chat and same_content:
+                self._pending_sends.remove(pending)
+                await self.storage.mark_message_as_sent_by_bot(message_id=message.id)
+                return True
+        return False
 
     async def refund(self, order_id: str) -> bool:
         return (await Refund(order_id=order_id).execute(self)).response_obj

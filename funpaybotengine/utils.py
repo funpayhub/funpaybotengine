@@ -2,10 +2,10 @@ from __future__ import annotations
 
 
 __all__ = (
-    'random_runner_tag',
+    'tag',
     'check_message_text',
     'enforce_message_text_whitespaces',
-    'simulate_message_text_formatting',
+    'simulate_text',
 )
 
 import re
@@ -14,12 +14,13 @@ import string
 import unicodedata
 
 from funpaybotengine.exceptions import (
+    EmptyMessageError,
     TooManyLinesError,
     MessageTextTooLongError,
 )
 
 
-def random_runner_tag() -> str:
+def tag() -> str:
     """
     Generate a random lowercase string tag used to identify the first request
     in a pagination sequence.
@@ -41,6 +42,9 @@ def check_message_text(message_text: str, /) -> None:
     """
     max_message_len = 2000
     max_lines = 20
+
+    if not message_text:
+        raise EmptyMessageError(message_text=message_text)
 
     if len(message_text.encode('utf-16-le')) // 2 > max_message_len:
         raise MessageTextTooLongError(message_text=message_text)
@@ -103,7 +107,7 @@ def enforce_message_text_whitespaces(
     return message_text
 
 
-def simulate_message_text_formatting(message_text: str, /) -> str:
+def simulate_text(message_text: str, /) -> str:
     """
     Return the message text the way FunPay stores it (as plain text, like funpayparsers
     returns it).

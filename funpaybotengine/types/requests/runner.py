@@ -18,7 +18,7 @@ from abc import ABC, abstractmethod
 
 from pydantic import Field, BaseModel, AliasChoices, computed_field
 
-from funpaybotengine.utils import random_runner_tag
+from funpaybotengine.utils import tag
 
 
 if TYPE_CHECKING:
@@ -48,7 +48,7 @@ class OrdersCountersRequestObject(RequestableObject, BaseModel):
     runner_tag: str = Field(
         serialization_alias='tag',
         validation_alias=AliasChoices('runner_tag', 'tag'),
-        default_factory=random_runner_tag,
+        default_factory=tag,
     )
     """Runner tag used for request tracking."""
 
@@ -73,7 +73,7 @@ class ChatCounterRequestObject(RequestableObject, BaseModel):
     runner_tag: str = Field(
         serialization_alias='tag',
         validation_alias=AliasChoices('runner_tag', 'tag'),
-        default_factory=random_runner_tag,
+        default_factory=tag,
     )
     """Runner tag used for request tracking."""
 
@@ -101,7 +101,7 @@ class CPURequestObject(RequestableObject, BaseModel):
     runner_tag: str = Field(
         serialization_alias='tag',
         validation_alias=AliasChoices('runner_tag', 'tag'),
-        default_factory=random_runner_tag,
+        default_factory=tag,
     )
     """Runner tag used for request tracking."""
 
@@ -122,7 +122,7 @@ class ChatBookmarksRequestObject(RequestableObject, BaseModel):
     runner_tag: str = Field(
         serialization_alias='tag',
         validation_alias=AliasChoices('runner_tag', 'tag'),
-        default_factory=random_runner_tag,
+        default_factory=tag,
     )
     """Runner tag used for request tracking."""
 
@@ -192,7 +192,7 @@ class NodeRequestObject(RequestableObject, BaseModel):
     runner_tag: str = Field(
         serialization_alias='tag',
         validation_alias=AliasChoices('runner_tag', 'tag'),
-        default_factory=random_runner_tag,
+        default_factory=tag,
     )
     """Runner tag used for request tracking."""
 
