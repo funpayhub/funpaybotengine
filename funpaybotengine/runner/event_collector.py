@@ -36,7 +36,7 @@ if TYPE_CHECKING:
     from funpaybotengine.types.messages import MessageMeta
 
 
-MAX_ORDERS_PER_REQUEST = 10
+MAX_ORDERS_PER_REQUEST = 100
 
 
 # {message type: (sale event, purchase event)}

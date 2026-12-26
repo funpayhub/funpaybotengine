@@ -24,7 +24,7 @@ class GetOrders(FunPayMethod[GetOrdersAPIResponse]):
     send_data_as_json = True
 
     order_ids: tuple[str, ...]
-    """Up to 10 order IDs to fetch."""
+    """Up to 100 order IDs to fetch."""
 
     async def parse_result(self, response: RawResponse[GetOrdersAPIResponse]) -> dict[str, Any]:
         return json.loads(response.raw_response)  # type: ignore # always dict
