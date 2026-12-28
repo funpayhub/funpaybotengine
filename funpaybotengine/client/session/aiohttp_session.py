@@ -173,7 +173,7 @@ class AioHttpSession(BaseSession):
         bot: Bot,
         session: ClientSession,
     ) -> str:
-        method_url = await method.get_url(bot)
+        method_url = await method.get_path(bot)
         if URL(method_url).is_absolute():
             return method_url
 

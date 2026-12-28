@@ -3,19 +3,18 @@ from __future__ import annotations
 
 __all__ = ['WithdrawCalc']
 
-import json
 from typing import TYPE_CHECKING, Any
 
 from pydantic import model_validator
 from typing_extensions import Self
 
-from funpaybotengine.methods.base import FunPayMethod
+from funpaybotengine.methods.base import FunPayJsonMethod
 from funpaybotengine.client.session import HTTPMethod
 from funpaybotengine.types.withdraw import WithdrawCalcResult
 
 
 if TYPE_CHECKING:
-    from funpaybotengine.client import Bot, RawResponse
+    from funpaybotengine.client import Bot
 
 
 def make_data(m: WithdrawCalc, bot: Bot) -> dict[str, Any]:
@@ -34,7 +33,7 @@ def make_data(m: WithdrawCalc, bot: Bot) -> dict[str, Any]:
     }
 
 
-class WithdrawCalc(FunPayMethod[WithdrawCalcResult]):
+class WithdrawCalc(FunPayJsonMethod[WithdrawCalcResult]):
     """
     Calculate a withdrawal amount (``https://funpay.com/withdraw/calc``).
 
@@ -73,6 +72,3 @@ class WithdrawCalc(FunPayMethod[WithdrawCalcResult]):
                 'FunPay calculates the one that is not passed.',
             )
         return self
-
-    async def parse_result(self, response: RawResponse[WithdrawCalcResult]) -> dict[str, Any]:
-        return json.loads(response.raw_response)  # type: ignore # always dict

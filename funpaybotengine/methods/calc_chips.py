@@ -3,20 +3,12 @@ from __future__ import annotations
 
 __all__ = ['CalcChips']
 
-
-import json
-from typing import TYPE_CHECKING, Any
-
 from funpaybotengine.types.calc import CalcResult
-from funpaybotengine.methods.base import FunPayMethod
+from funpaybotengine.methods.base import FunPayJsonMethod
 from funpaybotengine.client.session import HTTPMethod
 
 
-if TYPE_CHECKING:
-    from funpaybotengine.client import RawResponse
-
-
-class CalcChips(FunPayMethod[CalcResult]):
+class CalcChips(FunPayJsonMethod[CalcResult]):
     path = 'chips/calc'
     method = HTTPMethod.POST
     data = lambda m, *_: {'game': m.game_id, 'price': m.price}
@@ -25,6 +17,3 @@ class CalcChips(FunPayMethod[CalcResult]):
 
     game_id: int
     price: float
-
-    async def parse_result(self, response: RawResponse[CalcResult]) -> dict[str, Any]:
-        return json.loads(response.raw_response)  # type: ignore # always dict

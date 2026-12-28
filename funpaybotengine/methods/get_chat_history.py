@@ -3,13 +3,12 @@ from __future__ import annotations
 
 __all__ = ['GetChatHistory']
 
-import json
 from typing import TYPE_CHECKING, Any
 
 from funpayparsers.types import Message as ParserMessage
 from funpayparsers.parsers import MessagesParser
 
-from funpaybotengine.methods.base import FunPayMethod
+from funpaybotengine.methods.base import FunPayJsonMethod
 from funpaybotengine.client.session import HTTPMethod
 from funpaybotengine.types.messages import Message
 
@@ -18,7 +17,7 @@ if TYPE_CHECKING:
     from funpaybotengine.client.session.base import RawResponse
 
 
-class GetChatHistory(FunPayMethod[list[Message]]):
+class GetChatHistory(FunPayJsonMethod[list[Message]]):
     """
     Get chat history method (``https://funpay.com/chat/history``).
 
@@ -47,9 +46,8 @@ class GetChatHistory(FunPayMethod[list[Message]]):
     """
 
     async def parse_result(self, response: RawResponse[Any]) -> list[ParserMessage]:
-        return MessagesParser(
-            '\n'.join(i['html'] for i in json.loads(response.raw_response)['chat']['messages'])
-        ).parse()
+        data = await super().parse_result(response)
+        return MessagesParser('\n'.join(i['html'] for i in data['chat']['messages'])).parse()
 
     async def transform_result(
         self, parsing_result: list[ParserMessage], response: RawResponse[Any]

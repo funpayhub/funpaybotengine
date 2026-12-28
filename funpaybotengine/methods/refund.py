@@ -4,10 +4,9 @@ from __future__ import annotations
 __all__ = ['Refund']
 
 
-import json
 from typing import TYPE_CHECKING, Any
 
-from funpaybotengine.methods.base import FunPayMethod
+from funpaybotengine.methods.base import FunPayJsonMethod
 from funpaybotengine.client.session.http_methods import HTTPMethod
 from funpaybotengine.exceptions.action_exceptions import RefundError
 
@@ -16,7 +15,7 @@ if TYPE_CHECKING:
     from funpaybotengine.client.session.base import RawResponse
 
 
-class Refund(FunPayMethod[bool]):
+class Refund(FunPayJsonMethod[bool]):
     """
     Refund an order (``https://funpay.com/orders/refund``).
 
@@ -33,7 +32,7 @@ class Refund(FunPayMethod[bool]):
 
     async def parse_result(self, response: RawResponse[Any]) -> bool:
         try:
-            result = json.loads(response.raw_response)
+            result = await super().parse_result(response)
         except Exception:
             raise RefundError(self.order_id, f'Unable to refund order {self.order_id}')
 

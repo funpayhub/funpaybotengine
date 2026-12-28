@@ -1,6 +1,6 @@
 from __future__ import annotations
 
-from .base import FunPayMethod as FunPayMethod
+from .base import FunPayMethod as FunPayMethod, FunPayJsonMethod as FunPayJsonMethod
 from .logout import Logout as Logout
 from .refund import Refund as Refund
 from .review import Review as Review

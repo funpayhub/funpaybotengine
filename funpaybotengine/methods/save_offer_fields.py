@@ -8,13 +8,13 @@ from typing import Any
 
 from funpayparsers.parsers import OfferFieldsParser
 
-from funpaybotengine.methods.base import FunPayMethod
+from funpaybotengine.methods.base import FunPayJsonMethod
 from funpaybotengine.types.offers import OfferFields
 from funpaybotengine.client.session import HTTPMethod, RawResponse
 from funpaybotengine.exceptions.method_exceptions import InvalidOfferFieldsError
 
 
-class SaveOfferFields(FunPayMethod[bool]):
+class SaveOfferFields(FunPayJsonMethod[bool]):
     """
     Get offer fields method.
 
@@ -33,7 +33,7 @@ class SaveOfferFields(FunPayMethod[bool]):
 
     async def parse_result(self, response: RawResponse[Any]) -> bool | dict[str, Any]:
         try:
-            return json.loads(response.raw_response)  # type: ignore[no-any-return]
+            return await super().parse_result(response)  # type: ignore[no-any-return]
             # it will be dict. If it is not dict, the exception will be raised in transform_result
         except json.decoder.JSONDecodeError:
             return True

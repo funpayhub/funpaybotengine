@@ -4,11 +4,10 @@ from __future__ import annotations
 __all__ = ['UploadImage']
 
 
-import json
 from typing import TYPE_CHECKING, Any
 from io import BytesIO
 
-from funpaybotengine.methods.base import FunPayMethod
+from funpaybotengine.methods.base import FunPayJsonMethod
 from funpaybotengine.client.session.http_methods import HTTPMethod
 
 
@@ -16,7 +15,7 @@ if TYPE_CHECKING:
     from funpaybotengine.client.session.base import RawResponse
 
 
-class UploadImage(FunPayMethod[int]):
+class UploadImage(FunPayJsonMethod[int]):
     """
     Uploads chat image (``https://funpay.com/``).
 
@@ -36,5 +35,7 @@ class UploadImage(FunPayMethod[int]):
             with open(self.file, 'rb') as f:
                 self.file = BytesIO(f.read())
 
-    async def transform_result(self, parsing_result: str, response: RawResponse[Any]) -> int:
-        return int(json.loads(parsing_result)['fileId'])
+    async def transform_result(
+        self, parsing_result: dict[str, Any], response: RawResponse[Any]
+    ) -> int:
+        return int(parsing_result['fileId'])
