@@ -14,6 +14,12 @@ if TYPE_CHECKING:
 
 
 class CheckBanned(FunPayMethod[bool]):
+    """
+    Check whether the account is banned.
+
+    :return: ``True`` if the account is banned, otherwise ``False``.
+    """
+
     path = 'account/blocked'
     method = HTTPMethod.GET
     expected_status_codes = [200, 404]

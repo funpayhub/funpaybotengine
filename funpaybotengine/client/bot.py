@@ -549,9 +549,23 @@ class Bot:
         return (await SaveOfferFields(offer_fields=offer_fields).execute(self)).response_obj
 
     async def calc_chips(self, game_id: int, price: float) -> CalcResult:
+        """
+        Calculate buyer prices for a currency (``chips``) offer.
+
+        :param game_id: Category (game) ID.
+        :param price: Offer price without the FunPay fee, in the account currency.
+        :return: Prices with the fee for each payment method, and the minimum price.
+        """
         return (await CalcChips(game_id=game_id, price=price).execute(self)).response_obj
 
     async def calc_lots(self, subcategory_id: int, price: float) -> CalcResult:
+        """
+        Calculate buyer prices for a common (``lots``) offer.
+
+        :param subcategory_id: Subcategory ID.
+        :param price: Offer price without the FunPay fee, in the account currency.
+        :return: Prices with the fee for each payment method, and the minimum price.
+        """
         return (
             await CalcLots(subcategory_id=subcategory_id, price=price).execute(self)
         ).response_obj
@@ -1015,6 +1029,11 @@ class Bot:
         return (await Get2faStatus().execute(self)).response_obj
 
     async def check_banned(self) -> bool:
+        """
+        Check whether the account is banned.
+
+        :return: ``True`` if the account is banned, otherwise ``False``.
+        """
         return (await CheckBanned().execute(self)).response_obj
 
     # ------- New API -------

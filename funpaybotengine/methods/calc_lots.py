@@ -9,6 +9,14 @@ from funpaybotengine.client.session import HTTPMethod
 
 
 class CalcLots(FunPayJsonMethod[CalcResult]):
+    """
+    Calculate buyer prices for a common (``lots``) offer.
+
+    :param subcategory_id: Subcategory ID.
+    :param price: Offer price without the FunPay fee, in the account currency.
+    :return: Prices with the fee for each payment method, and the minimum price.
+    """
+
     path = 'lots/calc'
     method = HTTPMethod.POST
     data = lambda m, *_: {'nodeId': m.subcategory_id, 'price': m.price}

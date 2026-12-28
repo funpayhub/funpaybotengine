@@ -9,6 +9,14 @@ from funpaybotengine.client.session import HTTPMethod
 
 
 class CalcChips(FunPayJsonMethod[CalcResult]):
+    """
+    Calculate buyer prices for a currency (``chips``) offer.
+
+    :param game_id: Category (game) ID.
+    :param price: Offer price without the FunPay fee, in the account currency.
+    :return: Prices with the fee for each payment method, and the minimum price.
+    """
+
     path = 'chips/calc'
     method = HTTPMethod.POST
     data = lambda m, *_: {'game': m.game_id, 'price': m.price}
