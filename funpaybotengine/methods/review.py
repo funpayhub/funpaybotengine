@@ -31,7 +31,7 @@ class Review(FunPayMethod[bool]):
     Returns ``True``.
     """
 
-    url = 'orders/review'
+    path = 'orders/review'
     method = HTTPMethod.POST
     data = make_data
     headers = {'X-Requested-With': 'XMLHttpRequest'}

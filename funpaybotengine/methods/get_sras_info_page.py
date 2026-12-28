@@ -19,7 +19,7 @@ class GetSrasInfoPage(FunPayMethod[SrasInfoPage]):
     Returns ``funpaybotengine.types.pages.SrasInfoPage``.
     """
 
-    url = 'sras/info'
+    path = 'sras/info'
     method = HTTPMethod.GET
     parser_cls = SrasInfoPageParser
     model_to_build = SrasInfoPage

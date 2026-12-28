@@ -25,7 +25,7 @@ if TYPE_CHECKING:
 class FunPayRequestError(FunPayBotEngineError):
     def __init__(self, method: FunPayMethod[Any]) -> None:
         super().__init__(
-            f'An unexpected error occurred while processing a request to {method.url!r}.',
+            f'An unexpected error occurred while processing a request to {method.path!r}.',
             method,
         )
         self.method = method
@@ -45,7 +45,7 @@ class UnexpectedHTTPStatusError(FunPayRequestError):
 
     def __str__(self) -> str:
         return (
-            f'Unexpected response status code {self.status} for {self.method.url!r} '
+            f'Unexpected response status code {self.status} for {self.method.path!r} '
             f'(expected: {self.method.expected_status_codes!r})'
         )
 

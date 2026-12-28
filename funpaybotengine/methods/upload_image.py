@@ -23,7 +23,7 @@ class UploadImage(FunPayMethod[int]):
     Returns image ID (``int``).
     """
 
-    url = 'file/addChatImage'
+    path = 'file/addChatImage'
     method = HTTPMethod.POST
     data = lambda m, *_: {'file': m.file}
     headers = {'X-Requested-With': 'XMLHttpRequest'}

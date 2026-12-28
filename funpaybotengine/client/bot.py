@@ -1058,7 +1058,7 @@ class Bot:
             if self._golden_key and not result.response_obj.header.avatar_url:
                 raise BotUnauthenticatedError()
 
-        if (method.url != 'account/blocked') and ('account/blocked' in result.url):
+        if (method.path != 'account/blocked') and ('account/blocked' in result.url):
             raise UserBannedError()
 
         if 'PHPSESSID' in result.cookies and not skip_update:

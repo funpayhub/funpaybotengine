@@ -16,7 +16,7 @@ if TYPE_CHECKING:
 
 
 class GetOrders(FunPayMethod[GetOrdersAPIResponse]):
-    url = 'api/orders/get'
+    path = 'api/orders/get'
     method = HTTPMethod.POST
     data = lambda m, *_: {'order_uids': m.order_ids, 'include': ['users', 'review', 'details']}
     headers = {'Content-Type': 'application/json'}

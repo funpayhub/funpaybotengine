@@ -16,7 +16,7 @@ class GetSettingsPage(FunPayMethod[SettingsPage]):
     Get user settings page (``https://funpay.com/account/settings``).
     """
 
-    url = 'account/settings'
+    path = 'account/settings'
     method = HTTPMethod.GET
     allow_uninitialized = True
     parser_cls = SettingsPageParser

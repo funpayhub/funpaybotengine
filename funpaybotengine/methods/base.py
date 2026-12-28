@@ -35,7 +35,7 @@ class FunPayMethod(BaseModel, Generic[MethodR], ABC):
 
     model_config = ConfigDict(validate_assignment=True, arbitrary_types_allowed=True)
 
-    url: ClassVar[CallableField[str]]
+    path: ClassVar[CallableField[str]]
     """Method URL."""
 
     method: ClassVar[HTTPMethod]
@@ -199,7 +199,7 @@ class FunPayMethod(BaseModel, Generic[MethodR], ABC):
         return (await result) if inspect.iscoroutine(result) else result  # type: ignore[return-value]  # not any
 
     async def get_url(self, bot: Bot) -> str:
-        return await self._resolve_callable_field_value(type(self).url, bot)
+        return await self._resolve_callable_field_value(type(self).path, bot)
 
     async def get_headers(self, bot: Bot) -> dict[str, str]:
         return await self._resolve_callable_field_value(type(self).headers, bot)

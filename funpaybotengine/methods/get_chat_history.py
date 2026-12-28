@@ -25,7 +25,7 @@ class GetChatHistory(FunPayMethod[list[Message]]):
     Returns max. 50 messages before ``before_message_id``.
     """
 
-    url = 'chat/history'
+    path = 'chat/history'
     method = HTTPMethod.GET
     data = lambda m, *_: {'node': str(m.chat_id), 'last_message': str(m.before_message_id)}
     headers = {'X-Requested-With': 'XMLHttpRequest'}

@@ -27,7 +27,7 @@ class GetOfferFields(FunPayMethod[OfferFields]):
     Returns ``funpaybotengine.types.pages.OrderPage`` obj.
     """
 
-    url = lambda m, *_: (
+    path = lambda m, *_: (
         'lots/offerEdit'
         if m.subcategory_type is SubcategoryType.OFFERS
         else f'chips/{m.subcategory_id}/trade'

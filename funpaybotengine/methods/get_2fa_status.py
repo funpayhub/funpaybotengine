@@ -14,7 +14,7 @@ if TYPE_CHECKING:
 
 
 class Get2faStatus(FunPayMethod[bool]):
-    url = 'security/twoFactorSetting'
+    path = 'security/twoFactorSetting'
     method = HTTPMethod.GET
 
     async def parse_result(self, response: RawResponse[bool]) -> bool:

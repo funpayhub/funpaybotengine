@@ -20,7 +20,7 @@ if TYPE_CHECKING:
 
 
 class RaiseOffers(FunPayMethod[RaiseOffersResponse]):
-    url = 'lots/raise'
+    path = 'lots/raise'
     method = HTTPMethod.POST
     data = lambda m, *_: {
         'game_id': m.category_id,

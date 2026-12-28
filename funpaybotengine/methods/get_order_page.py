@@ -18,7 +18,7 @@ class GetOrderPage(FunPayMethod[OrderPage]):
     Returns ``funpaybotengine.types.pages.OrderPage`` obj.
     """
 
-    url = lambda m, *_: f'orders/{m.order_id}/'
+    path = lambda m, *_: f'orders/{m.order_id}/'
     method = HTTPMethod.GET
     parser_cls = OrderPageParser
     model_to_build = OrderPage

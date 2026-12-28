@@ -45,7 +45,7 @@ class RunnerRequest(FunPayMethod[RunnerResponse]):
     Returns ``funpaybotengine.types.UpdatesPack`` obj.
     """
 
-    url = 'runner/'
+    path = 'runner/'
     method = HTTPMethod.POST
     data = make_data
     headers = {'X-Requested-With': 'XMLHttpRequest'}

@@ -14,7 +14,7 @@ from funpaybotengine.client.session import HTTPMethod
 class GetTransactionsPage(FunPayMethod[TransactionsPage]):
     """Get the transactions page (``https://funpay.com/account/balance``)."""
 
-    url = 'account/balance'
+    path = 'account/balance'
     method = HTTPMethod.GET
     parser_cls = TransactionsPageParser
     model_to_build = TransactionsPage

@@ -14,7 +14,7 @@ if TYPE_CHECKING:
 
 
 class CheckBanned(FunPayMethod[bool]):
-    url = 'account/blocked'
+    path = 'account/blocked'
     method = HTTPMethod.GET
     expected_status_codes = [200, 404]
     allow_uninitialized = True

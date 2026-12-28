@@ -22,7 +22,7 @@ class Logout(FunPayMethod[bool]):
     Returns ``True``.
     """
 
-    url = 'account/logout'
+    path = 'account/logout'
     method = HTTPMethod.GET
     data = lambda m, *_: {'token': m.logout_token}
     expected_status_codes = (200, 302)

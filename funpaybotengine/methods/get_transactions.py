@@ -35,7 +35,7 @@ class GetTransactions(FunPayMethod[TransactionPreviewsBatch]):
     Returns ``funpaybotengine.types.pages.MainPage`` obj.
     """
 
-    url = 'users/transactions'
+    path = 'users/transactions'
     method = HTTPMethod.POST
     data = make_data
     parser_cls = TransactionPreviewsParser

@@ -14,7 +14,7 @@ if TYPE_CHECKING:
 
 
 class MuteChat(FunPayMethod[bool]):
-    url = 'chat/mute'
+    path = 'chat/mute'
     method = HTTPMethod.POST
     data = lambda m, *_: {'node_id': m.chat_id, 'mute': int(m.mute)}
     headers = {'X-Requested-With': 'XMLHttpRequest'}

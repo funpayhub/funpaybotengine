@@ -21,7 +21,7 @@ class SetOffersHidden(FunPayMethod[bool]):
     Returns ``True``.
     """
 
-    url = 'trade/tradeLockSettings'
+    path = 'trade/tradeLockSettings'
     method = HTTPMethod.POST
     data = lambda m, bot: {'userId': bot.userid, 'mode': int(m.hidden)}
     headers = {'X-Requested-With': 'XMLHttpRequest'}

@@ -16,7 +16,7 @@ if TYPE_CHECKING:
 
 
 class GetAccount(FunPayMethod[GetAccountAPIResponse]):
-    url = 'api/account/get'
+    path = 'api/account/get'
     method = HTTPMethod.GET
     headers = {'Content-Type': 'application/json'}
     model_to_build = GetAccountAPIResponse

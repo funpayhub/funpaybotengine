@@ -22,7 +22,7 @@ class UpdateNoticeChannel(FunPayMethod[bool]):
     Returns ``True``.
     """
 
-    url = 'account/noticeChannel'
+    path = 'account/noticeChannel'
     method = HTTPMethod.POST
     data = lambda m, *_: {'channel': m.channel.value, 'active': int(m.enabled)}
     headers = {'X-Requested-With': 'XMLHttpRequest'}

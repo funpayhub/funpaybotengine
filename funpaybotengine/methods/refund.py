@@ -23,7 +23,7 @@ class Refund(FunPayMethod[bool]):
     Returns ``True``.
     """
 
-    url = 'orders/refund'
+    path = 'orders/refund'
     method = HTTPMethod.POST
     data = lambda m, *_: {'id': m.order_id}
     headers = {'X-Requested-With': 'XMLHttpRequest'}

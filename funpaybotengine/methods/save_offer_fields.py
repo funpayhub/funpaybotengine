@@ -21,7 +21,7 @@ class SaveOfferFields(FunPayMethod[bool]):
     Returns ``funpaybotengine.types.pages.OrderPage`` obj.
     """
 
-    url = lambda m, *_: (
+    path = lambda m, *_: (
         'chips/saveOffers' if 'chip' in m.offer_fields.fields_dict else 'lots/offerSave'
     )
     method = HTTPMethod.POST

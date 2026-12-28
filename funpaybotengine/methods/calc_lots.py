@@ -16,7 +16,7 @@ if TYPE_CHECKING:
 
 
 class CalcLots(FunPayMethod[CalcResult]):
-    url = 'lots/calc'
+    path = 'lots/calc'
     method = HTTPMethod.POST
     data = lambda m, *_: {'nodeId': m.subcategory_id, 'price': m.price}
     headers = {'X-Requested-With': 'XMLHttpRequest'}

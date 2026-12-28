@@ -17,7 +17,7 @@ if TYPE_CHECKING:
 
 
 class CalcChips(FunPayMethod[CalcResult]):
-    url = 'chips/calc'
+    path = 'chips/calc'
     method = HTTPMethod.POST
     data = lambda m, *_: {'game': m.game_id, 'price': m.price}
     headers = {'X-Requested-With': 'XMLHttpRequest'}

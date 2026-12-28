@@ -44,7 +44,7 @@ class WithdrawCalc(FunPayMethod[WithdrawCalcResult]):
     Returns ``funpaybotengine.types.WithdrawCalcResult`` obj.
     """
 
-    url = 'withdraw/calc'
+    path = 'withdraw/calc'
     method = HTTPMethod.POST
     data = make_data
     headers = {'X-Requested-With': 'XMLHttpRequest'}
