@@ -35,13 +35,18 @@ class FunPayMethod(BaseModel, Generic[MethodR], ABC):
     """
     Base class for all FunPay API methods.
 
-    A subclass describes one request and the object that the request returns.
-    It must define ``path`` and ``method``. It must also define ``model_to_build``
-    or override ``transform_result``.
+    Subclasses must describe API requests and the objects that these requests return. They
+    must define :attr:`~funpaybotengine.methods.FunPayMethod.path` and
+    :attr:`~funpaybotengine.methods.FunPayMethod.method`. They must also override
+    :attr:`~funpaybotengine.methods.FunPayMethod.model_to_build` or
+    :meth:`~funpaybotengine.methods.FunPayMethod.transform_result`.
 
-    ``path``, ``headers``, ``data`` and ``context`` accept a value or a function.
-    The function can be sync or async. It takes the method object and the bot,
-    and returns the value.
+    :attr:`~funpaybotengine.methods.FunPayMethod.path`,
+    :attr:`~funpaybotengine.methods.FunPayMethod.headers`,
+    :attr:`~funpaybotengine.methods.FunPayMethod.data` and
+    :attr:`~funpaybotengine.methods.FunPayMethod.context` may be a value or a function. The
+    function may be sync or async. It must accept the method object and a
+    :class:`~funpaybotengine.client.bot.Bot` object, and must return the value.
     """
 
     model_config = ConfigDict(validate_assignment=True, arbitrary_types_allowed=True)
@@ -49,7 +54,7 @@ class FunPayMethod(BaseModel, Generic[MethodR], ABC):
     path: ClassVar[CallableField[str]]
     """URL of the method.
 
-    Can be a path relative to ``https://funpay.com`` or an absolute URL.
+    It may be a path relative to ``https://funpay.com`` or an absolute URL.
     """
 
     method: ClassVar[HTTPMethod]
@@ -101,7 +106,9 @@ class FunPayMethod(BaseModel, Generic[MethodR], ABC):
 
     parser_cls: ClassVar[type[FunPayObjectParser] | None] = None  # type: ignore[type-arg]
     # unsupported by pydantic
-    """Parser class (not an instance) for the raw response.
+    """Parser class for the raw response.
+
+    It must be a class, not an instance.
 
     If ``None``, the raw response is not parsed.
 
@@ -115,7 +122,7 @@ class FunPayMethod(BaseModel, Generic[MethodR], ABC):
     """
 
     parser_options: ParsingOptions | None = None
-    """Options for the parser from ``parser_cls``.
+    """Options for the parser from :attr:`~funpaybotengine.methods.FunPayMethod.parser_cls`.
 
     If ``None``, the parser uses its default options.
 
@@ -125,8 +132,9 @@ class FunPayMethod(BaseModel, Generic[MethodR], ABC):
     locale: Language | None = None
     """Locale of the request.
 
-    It overrides the locale of the bot. It has no effect if ``ignore_locale``
-    is ``True`` or if the method URL is absolute.
+    It overrides the locale of the bot. It has no effect if
+    :attr:`~funpaybotengine.methods.FunPayMethod.ignore_locale` is ``True`` or if the method
+    URL is absolute.
 
     Defaults to ``None``.
     """
@@ -138,7 +146,8 @@ class FunPayMethod(BaseModel, Generic[MethodR], ABC):
     """
 
     send_data_as_json: ClassVar[bool] = False
-    """Whether to send ``data`` as a JSON body instead of a form.
+    """Whether to send :attr:`~funpaybotengine.methods.FunPayMethod.data` as a JSON body
+    instead of a form.
 
     Affects POST requests only. A JSON body does not include the CSRF token of the bot.
 
@@ -148,7 +157,8 @@ class FunPayMethod(BaseModel, Generic[MethodR], ABC):
     model_to_build: ClassVar[Type[BaseModel] | None] = None
     """Model class of the result object.
 
-    If ``None``, the subclass must override ``transform_result``.
+    If ``None``, subclasses must override
+    :meth:`~funpaybotengine.methods.FunPayMethod.transform_result`.
 
     Defaults to ``None``.
     """
@@ -164,7 +174,8 @@ class FunPayMethod(BaseModel, Generic[MethodR], ABC):
         """
         Get the options for the parser.
 
-        :return: ``parser_options``, or the default options of ``parser_cls``.
+        :return: :attr:`~funpaybotengine.methods.FunPayMethod.parser_options`, or the
+            default options of :attr:`~funpaybotengine.methods.FunPayMethod.parser_cls`.
             ``None`` if both are not set.
         """
         if self.parser_options is not None:
@@ -176,12 +187,14 @@ class FunPayMethod(BaseModel, Generic[MethodR], ABC):
 
     async def parse_result(self, response: RawResponse[Any]) -> Any:
         """
-        Parse the raw response with ``parser_cls``.
+        Parse the raw response with
+        :attr:`~funpaybotengine.methods.FunPayMethod.parser_cls`.
 
-        Override this method to parse the response in a different way.
+        Subclasses may override this method to parse the response in a different way.
 
-        :param response: Raw response object.
-        :return: Parser result, or the response text if ``parser_cls`` is ``None``.
+        :param response: :class:`~funpaybotengine.client.session.base.RawResponse` object.
+        :return: Parser result, or the response text if
+            :attr:`~funpaybotengine.methods.FunPayMethod.parser_cls` is ``None``.
         """
         if self.parser_cls is None:
             return response.raw_response
@@ -190,14 +203,19 @@ class FunPayMethod(BaseModel, Generic[MethodR], ABC):
 
     async def transform_result(self, parsing_result: Any, response: RawResponse[Any]) -> MethodR:
         """
-        Convert the result of ``parse_result`` to the final result object.
+        Convert the result of :meth:`~funpaybotengine.methods.FunPayMethod.parse_result` to
+        the final result object.
 
-        Override this method if the result is not a ``model_to_build`` object.
+        Subclasses must override this method if the result is not a
+        :attr:`~funpaybotengine.methods.FunPayMethod.model_to_build` object.
 
-        :param parsing_result: Result of ``parse_result``.
-        :param response: Raw response object.
-        :return: ``model_to_build`` object.
-        :raises NotImplementedError: If ``model_to_build`` is not a pydantic model class.
+        :param parsing_result: Result of
+            :meth:`~funpaybotengine.methods.FunPayMethod.parse_result`.
+        :param response: :class:`~funpaybotengine.client.session.base.RawResponse` object.
+        :return: :attr:`~funpaybotengine.methods.FunPayMethod.model_to_build` object.
+        :raises NotImplementedError: If
+            :attr:`~funpaybotengine.methods.FunPayMethod.model_to_build` is not a subclass
+            of :class:`~pydantic.BaseModel`.
         """
         if self.model_to_build is not None and issubclass(self.model_to_build, BaseModel):
             return self.model_to_build.model_validate(
@@ -216,8 +234,8 @@ class FunPayMethod(BaseModel, Generic[MethodR], ABC):
         """
         Convert the raw response to the final result object.
 
-        :param response: Raw response object.
-        :return: Result of ``transform_result``.
+        :param response: :class:`~funpaybotengine.client.session.base.RawResponse` object.
+        :return: Result of :meth:`~funpaybotengine.methods.FunPayMethod.transform_result`.
         """
         parsing_result = await self.parse_result(response)
         return await self.transform_result(parsing_result, response)
@@ -230,9 +248,10 @@ class FunPayMethod(BaseModel, Generic[MethodR], ABC):
         """
         Get the full validation context for the result object.
 
-        It includes the method context, the response timestamp and the bot.
+        It includes the method context, the response timestamp
+        and the :class:`~funpaybotengine.client.bot.Bot` object.
 
-        :param response: Raw response object.
+        :param response: :class:`~funpaybotengine.client.session.base.RawResponse` object.
         :param context: Extra values. They override the method context and the timestamp.
         :return: Merged context.
         """
@@ -258,8 +277,9 @@ class FunPayMethod(BaseModel, Generic[MethodR], ABC):
         """
         Get the path of the method.
 
-        :param bot: Bot that executes the method.
-        :return: Value of ``path``, without the locale and the domain added.
+        :param bot: :class:`~funpaybotengine.client.bot.Bot` that executes the method.
+        :return: Value of :attr:`~funpaybotengine.methods.FunPayMethod.path`, without the
+            locale and the domain added.
         """
         return await self._resolve_callable_field_value(type(self).path, bot)
 
@@ -267,8 +287,8 @@ class FunPayMethod(BaseModel, Generic[MethodR], ABC):
         """
         Get the additional request headers.
 
-        :param bot: Bot that executes the method.
-        :return: Value of ``headers``.
+        :param bot: :class:`~funpaybotengine.client.bot.Bot` that executes the method.
+        :return: Value of :attr:`~funpaybotengine.methods.FunPayMethod.headers`.
         """
         return await self._resolve_callable_field_value(type(self).headers, bot)
 
@@ -276,8 +296,8 @@ class FunPayMethod(BaseModel, Generic[MethodR], ABC):
         """
         Get the request data.
 
-        :param bot: Bot that executes the method.
-        :return: Value of ``data``.
+        :param bot: :class:`~funpaybotengine.client.bot.Bot` that executes the method.
+        :return: Value of :attr:`~funpaybotengine.methods.FunPayMethod.data`.
         """
         return await self._resolve_callable_field_value(type(self).data, bot)
 
@@ -285,8 +305,8 @@ class FunPayMethod(BaseModel, Generic[MethodR], ABC):
         """
         Get the additional validation context.
 
-        :param bot: Bot that executes the method.
-        :return: Value of ``context``.
+        :param bot: :class:`~funpaybotengine.client.bot.Bot` that executes the method.
+        :return: Value of :attr:`~funpaybotengine.methods.FunPayMethod.context`.
         """
         return await self._resolve_callable_field_value(type(self).context, bot)
 
@@ -294,8 +314,9 @@ class FunPayMethod(BaseModel, Generic[MethodR], ABC):
         """
         Execute the method as the given bot.
 
-        :param as_: Bot that executes the method.
-        :return: Response with the result object in ``response_obj``.
+        :param as_: :class:`~funpaybotengine.client.bot.Bot` that executes the method.
+        :return: :class:`~funpaybotengine.client.session.base.Response` with the result
+            object in :attr:`~funpaybotengine.client.session.base.Response.response_obj`.
         """
         return await as_.make_request(self)
 
@@ -304,14 +325,15 @@ class FunPayJsonMethod(FunPayMethod[MethodR], Generic[MethodR], ABC):
     """
     Base class for FunPay API methods that return JSON.
 
-    It does not use ``parser_cls`` and ``parser_options``.
+    It does not use :attr:`~funpaybotengine.methods.FunPayMethod.parser_cls` and
+    :attr:`~funpaybotengine.methods.FunPayMethod.parser_options`.
     """
 
     async def parse_result(self, response: RawResponse[Any]) -> Any:
         """
         Decode the JSON response.
 
-        :param response: Raw response object.
+        :param response: :class:`~funpaybotengine.client.session.base.RawResponse` object.
         :return: Decoded JSON.
         :raises json.JSONDecodeError: If the response is not valid JSON.
         """

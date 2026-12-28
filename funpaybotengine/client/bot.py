@@ -552,9 +552,12 @@ class Bot:
         """
         Calculate buyer prices for a currency (``chips``) offer.
 
+        Uses :class:`~funpaybotengine.methods.CalcChips`.
+
         :param game_id: Category (game) ID.
         :param price: Offer price without the FunPay fee, in the account currency.
-        :return: Prices with the fee for each payment method, and the minimum price.
+        :return: :class:`~funpaybotengine.types.calc.CalcResult` with the price for each
+            payment method (fee included) and the minimum price.
         """
         return (await CalcChips(game_id=game_id, price=price).execute(self)).response_obj
 
@@ -562,9 +565,12 @@ class Bot:
         """
         Calculate buyer prices for a common (``lots``) offer.
 
+        Uses :class:`~funpaybotengine.methods.CalcLots`.
+
         :param subcategory_id: Subcategory ID.
         :param price: Offer price without the FunPay fee, in the account currency.
-        :return: Prices with the fee for each payment method, and the minimum price.
+        :return: :class:`~funpaybotengine.types.calc.CalcResult` with the price for each
+            payment method (fee included) and the minimum price.
         """
         return (
             await CalcLots(subcategory_id=subcategory_id, price=price).execute(self)
@@ -1031,6 +1037,8 @@ class Bot:
     async def check_banned(self) -> bool:
         """
         Check whether the account is banned.
+
+        Uses :class:`~funpaybotengine.methods.CheckBanned`.
 
         :return: ``True`` if the account is banned, otherwise ``False``.
         """

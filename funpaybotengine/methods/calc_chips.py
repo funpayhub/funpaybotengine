@@ -14,7 +14,8 @@ class CalcChips(FunPayJsonMethod[CalcResult]):
 
     :param game_id: Category (game) ID.
     :param price: Offer price without the FunPay fee, in the account currency.
-    :return: Prices with the fee for each payment method, and the minimum price.
+    :return: :class:`~funpaybotengine.types.calc.CalcResult` with the price for each
+        payment method (fee included) and the minimum price.
     """
 
     path = 'chips/calc'

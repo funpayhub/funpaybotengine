@@ -1,0 +1,39 @@
+:root {
+  --sig-property: #0033b3;     /* class, async, property, None, True */
+  --sig-name: #00627a;         /* names */
+  --sig-param: #000000;        /* parameters */
+  --sig-typehint: #5b5bcb;     /* types */
+  --sig-punctuation: #000000;  /* : = | [ ] */
+  --sig-default: #067d17;      /* default values */
+}
+
+html.dark {
+  --sig-property: #ed864a;
+  --sig-name: #ffcf40;
+  --sig-param: #00ffc3;
+  --sig-typehint: #5b5bcb;
+  --sig-punctuation: #ffffff;
+  --sig-default: #a5c261;
+}
+
+dt.sig em.property .k,
+dt.sig .sig-keyword {
+  color: var(--sig-property);
+}
+
+dt.sig .p,
+dt.sig .o {
+  color: var(--sig-punctuation);
+}
+
+em.sig-param > .p ~ .n,
+em.sig-param > .p ~ .n a,
+em.property > .p:first-child ~ .pre,
+em.property > .p:first-child ~ a {
+  color: var(--sig-typehint);
+}
+
+em.sig-param > .default_value,
+em.property > .w:first-child ~ .pre {
+  color: var(--sig-default);
+}
