@@ -37,3 +37,40 @@ em.sig-param > .default_value,
 em.property > .w:first-child ~ .pre {
   color: var(--sig-default);
 }
+
+/* main page buttons in the logo colors */
+.logo-blue {
+  --sd-color-primary: #3a78c0;
+  --sd-color-primary-highlight: #2f66a6;
+  --sd-color-primary-text: #ffffff;
+}
+
+.logo-green {
+  --sd-color-primary: #1b8567;
+  --sd-color-primary-highlight: #156b53;
+  --sd-color-primary-text: #ffffff;
+}
+
+.logo-ink {
+  --sd-color-primary: #1b1a17;
+  --sd-color-primary-highlight: #3a3832;
+  --sd-color-primary-text: #ffffff;
+}
+
+html.dark .logo-blue {
+  --sd-color-primary: #4384d0;
+  --sd-color-primary-highlight: #6ba0de;
+  --sd-color-primary-text: #111113;
+}
+
+html.dark .logo-green {
+  --sd-color-primary: #1e9271;
+  --sd-color-primary-highlight: #27b48c;
+  --sd-color-primary-text: #111113;
+}
+
+html.dark .logo-ink {
+  --sd-color-primary: #f6f1e7;
+  --sd-color-primary-highlight: #ffffff;
+  --sd-color-primary-text: #1b1a17;
+}
