@@ -87,7 +87,15 @@ funpaybotengine
 
 .. toctree::
    :maxdepth: 2
-   :caption: funpaybotengine API
+   :caption: Разработка бота с funpaybotengine
+   :hidden:
+
+   installation
+
+
+.. toctree::
+   :maxdepth: 2
+   :caption: API
    :hidden:
 
    api/bot
