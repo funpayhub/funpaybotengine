@@ -168,6 +168,7 @@ msgstr ""
 #: ../../source/api/methods/get_transactions_page.rst
 #: ../../source/api/methods/logout.rst ../../source/api/methods/mute_chat.rst
 #: ../../source/api/methods/new_api/get_account.rst
+#: ../../source/api/methods/new_api/get_catalog.rst
 #: ../../source/api/methods/new_api/get_orders.rst
 #: ../../source/api/methods/raise_offers.rst
 #: ../../source/api/methods/refund.rst ../../source/api/methods/review.rst
@@ -1267,6 +1268,24 @@ msgstr ""
 "Объект "
 ":class:`~funpaybotengine.types.new_api.account.GetAccountAPIResponse`."
 
+#: funpaybotengine.client.bot.Bot.new_api_get_catalog:1
+#: funpaybotengine.methods.new_api.get_catalog.GetCatalog:1 of
+msgid "Get the catalog of all games and their sections."
+msgstr "Возвращает каталог всех игр и их разделов."
+
+#: funpaybotengine.client.bot.Bot.new_api_get_catalog:3 of
+msgid "Uses :class:`~funpaybotengine.methods.new_api.GetCatalog`."
+msgstr "Использует :class:`~funpaybotengine.methods.new_api.GetCatalog`."
+
+#: funpaybotengine.client.bot.Bot.new_api_get_catalog:5
+#: funpaybotengine.methods.new_api.get_catalog.GetCatalog:3 of
+msgid ""
+":class:`~funpaybotengine.types.new_api.catalog.GetCatalogAPIResponse` "
+"object."
+msgstr ""
+"Объект "
+":class:`~funpaybotengine.types.new_api.catalog.GetCatalogAPIResponse`."
+
 #: ../../source/api/index.rst:2
 msgid "API"
 msgstr ""
@@ -1675,6 +1694,7 @@ msgstr ""
 #: ../../source/api/methods/logout.rst:8
 #: ../../source/api/methods/mute_chat.rst:8
 #: ../../source/api/methods/new_api/get_account.rst:8
+#: ../../source/api/methods/new_api/get_catalog.rst:8
 #: ../../source/api/methods/new_api/get_orders.rst:8
 #: ../../source/api/methods/raise_offers.rst:8
 #: ../../source/api/methods/refund.rst:8 ../../source/api/methods/review.rst:8
@@ -1985,6 +2005,16 @@ msgid ""
 "[:py:class:`~funpaybotengine.types.new_api.account.GetAccountAPIResponse`]"
 msgstr ""
 
+#: ../../source/api/methods/new_api/get_catalog.rst:2
+msgid "GetCatalog"
+msgstr ""
+
+#: funpaybotengine.methods.new_api.get_catalog.GetCatalog:1 of
+msgid ""
+"Базовые классы: :class:`~funpaybotengine.methods.FunPayJsonMethod`\\ "
+"[:py:class:`~funpaybotengine.types.new_api.catalog.GetCatalogAPIResponse`]"
+msgstr ""
+
 #: ../../source/api/methods/new_api/get_orders.rst:2
 msgid "GetOrders"
 msgstr ""
@@ -2231,14 +2261,12 @@ msgstr "Категория (игра) с главной страницы."
 
 #: funpaybotengine.types.offers.OfferFields.category_id:1
 #: funpaybotengine.types.categories.Category.id:1
-#: funpaybotengine.types.new_api.order.OrderInfoGame.game_id:1
 #: funpaybotengine.types.pages.subcategory_page.SubcategoryPage.category_id:1
 #: of
 msgid "Category ID."
 msgstr "ID категории."
 
-#: funpaybotengine.types.categories.Category.name:1
-#: funpaybotengine.types.new_api.order.OrderInfoGame.name:1 of
+#: funpaybotengine.types.categories.Category.name:1 of
 msgid "Category name."
 msgstr "Название категории."
 
@@ -2270,9 +2298,7 @@ msgstr ""
 "подкатегории (``lots``) и подкатегории с игровой валютой (``chips``) может "
 "быть одинаковый ID."
 
-#: funpaybotengine.types.categories.Subcategory.name:1
-#: funpaybotengine.types.new_api.order.OrderInfoChip.name:1
-#: funpaybotengine.types.new_api.order.OrderInfoNode.name:1 of
+#: funpaybotengine.types.categories.Subcategory.name:1 of
 msgid "Subcategory name."
 msgstr "Название подкатегории."
 
@@ -2563,6 +2589,9 @@ msgstr ""
 #: funpaybotengine.types.new_api.account.AccountDeal:1
 #: funpaybotengine.types.new_api.account.AccountSession:1
 #: funpaybotengine.types.new_api.account.GetAccountAPIResponse:1
+#: funpaybotengine.types.new_api.catalog.Catalog:1
+#: funpaybotengine.types.new_api.catalog.CatalogGame:1
+#: funpaybotengine.types.new_api.catalog.GetCatalogAPIResponse:1
 #: funpaybotengine.types.new_api.order.GetOrdersAPIResponse:1
 #: funpaybotengine.types.new_api.order.OrderInfo:1
 #: funpaybotengine.types.new_api.order.OrderInfoChat:1
@@ -3405,6 +3434,7 @@ msgid "Result of :class:`~funpaybotengine.methods.new_api.GetAccount`."
 msgstr "Результат :class:`~funpaybotengine.methods.new_api.GetAccount`."
 
 #: funpaybotengine.types.new_api.account.GetAccountAPIResponse.status:1
+#: funpaybotengine.types.new_api.catalog.GetCatalogAPIResponse.status:1
 #: funpaybotengine.types.new_api.order.GetOrdersAPIResponse.status:1 of
 msgid "Response status."
 msgstr "Статус ответа."
@@ -3517,6 +3547,38 @@ msgstr "Сессия аккаунта."
 msgid "URL to log out of the account."
 msgstr "Ссылка для выхода из аккаунта."
 
+#: ../../source/api/types/new_api/catalog.rst:2
+msgid "Каталог"
+msgstr ""
+
+#: funpaybotengine.types.new_api.catalog.GetCatalogAPIResponse:1 of
+msgid "Result of :class:`~funpaybotengine.methods.new_api.GetCatalog`."
+msgstr "Результат :class:`~funpaybotengine.methods.new_api.GetCatalog`."
+
+#: funpaybotengine.types.new_api.catalog.GetCatalogAPIResponse.data:1 of
+msgid "Catalog data."
+msgstr "Данные каталога."
+
+#: funpaybotengine.types.new_api.catalog.Catalog:1 of
+msgid "Catalog of all games and their sections."
+msgstr "Каталог всех игр и их разделов."
+
+#: funpaybotengine.types.new_api.catalog.Catalog.locale:1 of
+msgid "Locale of the names."
+msgstr "Локаль названий."
+
+#: funpaybotengine.types.new_api.catalog.Catalog.games:1 of
+msgid "Games by game ID."
+msgstr "Игры по их ID."
+
+#: funpaybotengine.types.new_api.catalog.CatalogGame:1 of
+msgid "Game of the catalog."
+msgstr "Игра из каталога."
+
+#: funpaybotengine.types.new_api.catalog.CatalogGame.sections:1 of
+msgid "Section names by section type and section ID."
+msgstr "Названия разделов по типу и ID раздела."
+
 #: ../../source/api/types/new_api/order.rst:2
 #: ../../source/api/types/orders.rst:2
 msgid "Заказы"
@@ -3535,8 +3597,8 @@ msgid "Order."
 msgstr "Заказ."
 
 #: funpaybotengine.types.new_api.order.OrderInfo.game:1 of
-msgid "Category (game) of the order."
-msgstr "Категория (игра) заказа."
+msgid "Game of the order."
+msgstr "Игра заказа."
 
 #: funpaybotengine.types.new_api.order.OrderInfo.section:1 of
 msgid "Section of the order."
@@ -3620,8 +3682,18 @@ msgstr ""
 "Тип заказа в виде объекта :class:`~funpaybotengine.types.enums.OrderType`."
 
 #: funpaybotengine.types.new_api.order.OrderInfoGame:1 of
-msgid "Category (game) of an order."
-msgstr "Категория (игра) заказа."
+msgid "Game of an order."
+msgstr "Игра заказа."
+
+#: funpaybotengine.types.new_api.catalog.CatalogGame.game_id:1
+#: funpaybotengine.types.new_api.order.OrderInfoGame.game_id:1 of
+msgid "Game ID."
+msgstr "ID игры."
+
+#: funpaybotengine.types.new_api.catalog.CatalogGame.name:1
+#: funpaybotengine.types.new_api.order.OrderInfoGame.name:1 of
+msgid "Game name."
+msgstr "Название игры."
 
 #: funpaybotengine.types.new_api.order.OrderInfoSection:1 of
 msgid "Section of an order."
@@ -3684,12 +3756,12 @@ msgid "Order data that depends on the section type."
 msgstr "Данные заказа, которые зависят от типа раздела."
 
 #: funpaybotengine.types.new_api.order.OrderInfoTypeData.node:1 of
-msgid "Common (``lots``) subcategory, if any."
-msgstr "Обычная подкатегория (``lots``), если есть."
+msgid "Section of common lots, if any."
+msgstr "Раздел с обычными лотами, если есть."
 
 #: funpaybotengine.types.new_api.order.OrderInfoTypeData.chip:1 of
-msgid "Currency (``chips``) subcategory, if any."
-msgstr "Подкатегория с игровой валютой (``chips``), если есть."
+msgid "Section of currency lots, if any."
+msgstr "Раздел с лотами с игровой валютой, если есть."
 
 #: funpaybotengine.types.offers.OfferFields.auto_delivery:1
 #: funpaybotengine.types.new_api.order.OrderInfoTypeData.auto_delivery:1
@@ -3720,12 +3792,22 @@ msgid "Game side, if any."
 msgstr "Игровая сторона, если есть."
 
 #: funpaybotengine.types.new_api.order.OrderInfoNode:1 of
-msgid "Common (``lots``) subcategory of an order."
-msgstr "Обычная подкатегория (``lots``) заказа."
+msgid "Section of common lots."
+msgstr "Раздел с обычными лотами."
+
+#: funpaybotengine.types.new_api.order.OrderInfoChip.chip_id:1
+#: funpaybotengine.types.new_api.order.OrderInfoNode.node_id:1 of
+msgid "Section ID."
+msgstr "ID раздела."
+
+#: funpaybotengine.types.new_api.order.OrderInfoChip.name:1
+#: funpaybotengine.types.new_api.order.OrderInfoNode.name:1 of
+msgid "Section name."
+msgstr "Название раздела."
 
 #: funpaybotengine.types.new_api.order.OrderInfoChip:1 of
-msgid "Currency (``chips``) subcategory of an order."
-msgstr "Подкатегория с игровой валютой (``chips``) заказа."
+msgid "Section of currency lots."
+msgstr "Раздел с лотами с игровой валютой."
 
 #: funpaybotengine.types.new_api.order.OrderInfoServer:1 of
 msgid "Game server of an order."

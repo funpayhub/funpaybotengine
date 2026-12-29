@@ -24,3 +24,8 @@ from .account import (
     AccountSession as AccountSession,
     GetAccountAPIResponse as GetAccountAPIResponse,
 )
+from .catalog import (
+    Catalog as Catalog,
+    CatalogGame as CatalogGame,
+    GetCatalogAPIResponse as GetCatalogAPIResponse,
+)

@@ -101,7 +101,11 @@ from funpaybotengine.types.pages import (
 )
 from funpaybotengine.storage.base import Storage
 from funpaybotengine.runner.config import RunnerConfig
-from funpaybotengine.types.new_api import GetOrdersAPIResponse, GetAccountAPIResponse
+from funpaybotengine.types.new_api import (
+    GetOrdersAPIResponse,
+    GetAccountAPIResponse,
+    GetCatalogAPIResponse,
+)
 from funpaybotengine.types.requests import (
     Action,
     RequestNodeInfo,
@@ -114,7 +118,7 @@ from funpaybotengine.types.requests import (
     ChatBookmarksRequestObject,
     OrdersCountersRequestObject,
 )
-from funpaybotengine.methods.new_api import GetOrders, GetAccount
+from funpaybotengine.methods.new_api import GetOrders, GetAccount, GetCatalog
 from funpaybotengine.storage.inmemory import InMemoryStorage
 from funpaybotengine.client.session.base import Response
 from funpaybotengine.client.default_hooks import force_locale_hook
@@ -1335,6 +1339,16 @@ class Bot:
         :return: :class:`~funpaybotengine.types.new_api.account.GetAccountAPIResponse` object.
         """
         return (await GetAccount().execute(self)).response_obj
+
+    async def new_api_get_catalog(self) -> GetCatalogAPIResponse:
+        """
+        Get the catalog of all games and their sections.
+
+        Uses :class:`~funpaybotengine.methods.new_api.GetCatalog`.
+
+        :return: :class:`~funpaybotengine.types.new_api.catalog.GetCatalogAPIResponse` object.
+        """
+        return (await GetCatalog().execute(self)).response_obj
 
     async def make_request(
         self,

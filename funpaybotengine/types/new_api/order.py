@@ -30,13 +30,13 @@ from ._utils import deserialize_date, serialize_datetime
 
 
 class OrderInfoGame(FunPayObject):
-    """Category (game) of an order."""
+    """Game of an order."""
 
     game_id: int
-    """Category ID."""
+    """Game ID."""
 
     name: str
-    """Category name."""
+    """Game name."""
 
 
 class OrderInfoSection(FunPayObject):
@@ -94,23 +94,23 @@ class OrderInfoReview(FunPayObject):
 
 
 class OrderInfoNode(FunPayObject):
-    """Common (``lots``) subcategory of an order."""
+    """Section of common lots."""
 
     node_id: int
-    """Subcategory ID."""
+    """Section ID."""
 
     name: str
-    """Subcategory name."""
+    """Section name."""
 
 
 class OrderInfoChip(FunPayObject):
-    """Currency (``chips``) subcategory of an order."""
+    """Section of currency lots."""
 
     chip_id: int
-    """Subcategory ID."""
+    """Section ID."""
 
     name: str
-    """Subcategory name."""
+    """Section name."""
 
 
 class OrderInfoServer(FunPayObject):
@@ -144,10 +144,10 @@ class OrderInfoTypeData(FunPayObject):
     """Order data that depends on the section type."""
 
     node: OrderInfoNode | None = None
-    """Common (``lots``) subcategory, if any."""
+    """Section of common lots, if any."""
 
     chip: OrderInfoChip | None = None
-    """Currency (``chips``) subcategory, if any."""
+    """Section of currency lots, if any."""
 
     auto_delivery: bool = False
     """Whether auto delivery is enabled."""
@@ -175,7 +175,7 @@ class OrderInfo(FunPayObject):
     """Order ID."""
 
     game: OrderInfoGame
-    """Category (game) of the order."""
+    """Game of the order."""
 
     section: OrderInfoSection
     """Section of the order."""
