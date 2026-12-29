@@ -880,7 +880,7 @@ class Bot:
         :param args: Tuple of (chat_id, after_message_id)
 
         :returns: A dictionary [chat_id, list] or a list of up to 100 ``Message`` objects,
-        sorted from oldest to newest.
+            sorted from oldest to newest.
         """
         if not args and chat_id is None:
             raise ValueError('Either `chat_id` or `args` must be provided.')
@@ -1255,7 +1255,7 @@ class Bot:
 
     async def get_sras_info_page(self) -> SrasInfoPage:
         """
-        Get the SRAS page with the seller rating restrictions of subcategories.
+        Get the SRAS page with the limits on the seller rating shown in subcategories.
 
         Uses :class:`~funpaybotengine.methods.GetSrasInfoPage`.
 

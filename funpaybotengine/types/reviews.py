@@ -12,76 +12,44 @@ from funpaybotengine.types.common import MoneyValue
 
 
 class Review(FunPayObject, BaseModel):
-    """
-    Represents a review.
-
-    Reviews can be found on the seller’s page or on the order detail page.
-
-    .. note::
-        This dataclass does not include a field for review visibility for two reasons:
-
-        1. Reviews appear in two contexts: on seller pages (public)
-           and on private order detail pages (visible only to the involved parties).
-           Visibility status is available only on private order pages.
-           To maintain consistency, this field was omitted.
-
-        2. The HTML structure of reviews is almost identical in both contexts,
-           while the visibility flag is located outside the review’s main div.
-           Therefore, visibility is handled in the dataclass representing
-           the order page (``funpayparsers.types.pages.OrderPage``).
-    """
+    """Review from a profile page or an order page."""
 
     rating: int | None
-    """Review rating (stars amount)."""
+    """Number of stars."""
 
     text: str | None
     """Review text."""
 
     order_total: MoneyValue | None
-    """
-    Approximate total amount of the order this review refers to.
-
-    .. note::
-        This value may be significantly rounded and should be considered
-        only as an estimate, not the exact order total.
-    """
+    """Approximate total of the order. FunPay may round it significantly."""
 
     category_str: str | None
-    """Category name of the order this review refers to."""
+    """Name of the order category."""
 
     sender_username: str | None
-    """
-    Review sender username.
-    """
+    """Username of the review author."""
 
     sender_id: int | None
-    """Review sender ID."""
+    """ID of the review author."""
 
     sender_avatar_url: str | None
-    """Review sender avatar URL."""
+    """URL of the avatar of the review author."""
 
     order_id: str | None
-    """Order ID associated with this review."""
+    """Order ID."""
 
     date_text: str | None
-    """
-    Human-readable relative timestamp indicating when the order that review refers to 
-    was made.
-
-    Examples: `2 months ago`, `3 years ago`, etc. (depends on selected language).
-    """
+    """Relative date of the order in the page language, such as ``2 months ago``."""
 
     reply: str | None
-    """Sellers reply to this review."""
+    """Reply of the seller."""
 
     @property
     def timestamp(self) -> int:
         """
-        Review timestamp.
+        Review timestamp. ``0`` if the date cannot be parsed.
 
-        Available only for owned reviews (from your profile page or that has been written by you).
-
-        ``0``, if an error occurred while parsing.
+        Available only for reviews that the account received or wrote.
         """
         if self.date_text is None:
             return 0
@@ -92,47 +60,31 @@ class Review(FunPayObject, BaseModel):
 
 
 class ReviewsBatch(FunPayObject, BaseModel):
-    """
-    Represents a single batch of reviews.
-
-    This batch contains a portion of all available reviews (typically 25),
-    along with metadata required to fetch the next batch.
-    """
+    """Batch of up to 25 reviews."""
 
     reviews: tuple[Review, ...]
-    """List of reviews included in this batch."""
+    """Reviews of the batch, from the newest to the oldest."""
 
     user_id: int | None
-    """
-    ID of the user to whom all reviews in this batch belong.
-
-    In other words, this is the profile or seller being reviewed,
-    not the individual authors of each review.
-    """
+    """ID of the user who received the reviews."""
 
     filter: str | None
     """
-    The current filter applied to the review list.
-
-    Known values:
-        - ``''`` (empty string): no filter applied
-        - ``'1'`` to ``'5'``: filters reviews by the given star rating
+    Filter that was applied while getting this batch: a rating from ``'1'`` to ``'5'`` or an empty
+    string if there was no filter.
     """
 
     next_review_id: str | None
-    """
-    ID of the next review to use as a cursor for pagination.
-
-    If present, this value should be included in the next request to fetch
-    the following batch of reviews. If ``None``, there are no more reviews to load.
-    """
+    """ID of the review that the next batch starts from. ``None`` if this is the last batch."""
 
     async def next_batch(self) -> ReviewsBatch:
         """
-        Fetch the next batch of reviews, keeping the filter of the current one.
+        Get the next batch of reviews with the same filter.
 
-        :raises ValueError: if this is the last batch, or if the reviewed user is unknown
-            (a batch taken from an order page carries no ``user_id`` to paginate with).
+        :return: :class:`~funpaybotengine.types.reviews.ReviewsBatch` object with reviews from the
+            newest to the oldest.
+        :raises ValueError: If this is the last batch or
+            :attr:`~funpaybotengine.types.reviews.ReviewsBatch.user_id` is ``None``.
         """
         if not self.next_review_id:
             raise ValueError('Last batch.')

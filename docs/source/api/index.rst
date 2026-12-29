@@ -6,3 +6,4 @@ API
 
    bot
    methods/index
+   types/index

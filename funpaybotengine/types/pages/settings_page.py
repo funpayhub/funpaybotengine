@@ -8,7 +8,7 @@ from funpaybotengine.types.pages.base import FunPayPage
 
 
 class SettingsPage(FunPayPage):
-    """Represents user settings page (``https://funpay.com/account/settings``)."""
+    """Account settings page (https://funpay.com/account/settings)."""
 
     settings: Settings
-    """User settings."""
+    """Account settings."""

@@ -9,7 +9,7 @@ from funpaybotengine.types.enums import SubcategoryType
 
 
 class SrasSectionRestriction(FunPayObject):
-    """Represents a SRAS restriction for a specific subcategory."""
+    """Limit on the seller rating shown in a subcategory."""
 
     subcategory_id: int
     """Subcategory ID."""
@@ -18,4 +18,7 @@ class SrasSectionRestriction(FunPayObject):
     """Subcategory type."""
 
     max_rating: int
-    """Maximum allowed seller rating to be listed in this subcategory."""
+    """
+    Maximum number of stars that FunPay shows for the seller in this subcategory, even if the real
+    rating is higher.
+    """

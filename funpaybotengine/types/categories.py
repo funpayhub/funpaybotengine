@@ -10,7 +10,7 @@ from funpaybotengine.types.enums import SubcategoryType
 
 
 class Category(FunPayObject, BaseModel):
-    """Represents a category from FunPay main page."""
+    """Category (game) from the main page."""
 
     id: int
     """Category ID."""
@@ -19,36 +19,29 @@ class Category(FunPayObject, BaseModel):
     """Category name."""
 
     subcategories: tuple['Subcategory', ...]
-    """List of subcategories."""
+    """Subcategories of the category."""
 
     location: str | None = None
+    """Location of the category, such as ``RU``. ``None`` if the category has no locations."""
 
     @property
     def full_name(self) -> str:
+        """Category name with the location, if there is one."""
         if self.location is None:
             return self.name
         return f'{self.name} ({self.location})'
 
 
 class Subcategory(FunPayObject, BaseModel):
-    """Represents a subcategory from FunPay main page."""
+    """Subcategory."""
 
     id: int
     """
     Subcategory ID.
 
-    .. warning:: 
-        Subcategory ID is not always unique. 
-        IDs are unique per subcategory type but may repeat across types.
-        That means, that some common category (``CategoryType.COMMON``) 
-        can have same ID as some currency category (``CategoryType.CURRENCY``).
-
-    Example:
-        Common category `Lineage 2 Items (RU)` (category ID: ``1``): 
-        https://funpay.com/lots/1/
-
-        Currency category `Lineage 2 Adena (RU)` (category ID: ``1``): 
-        https://funpay.com/chips/1/
+    .. warning::
+        IDs are unique only within a subcategory type. A common (``lots``) subcategory and a
+        currency (``chips``) subcategory may have the same ID.
     """
 
     name: str
@@ -58,7 +51,4 @@ class Subcategory(FunPayObject, BaseModel):
     """Subcategory type."""
 
     offers_amount: int | None
-    """
-    Subcategory offers amount.
-    Available only when parsing Subcategory offers list page.
-    """
+    """Number of offers in the subcategory. Available only on the subcategory page."""

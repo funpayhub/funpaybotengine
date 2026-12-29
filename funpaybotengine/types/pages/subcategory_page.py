@@ -13,13 +13,10 @@ from funpaybotengine.types.pages.base import FunPayPage
 
 
 class SubcategoryPage(FunPayPage, BaseModel):
-    """
-    Represents a subcategory offers list page
-    (`https://funpay.com/<lots/chips>/<subcategory_id>/`)
-    """
+    """Subcategory page (``https://funpay.com/<lots/chips>/<subcategory_id>/``)."""
 
     category_id: int
-    """Subcategory category ID."""
+    """Category ID."""
 
     subcategory_id: int
     """Subcategory ID."""
@@ -28,7 +25,7 @@ class SubcategoryPage(FunPayPage, BaseModel):
     """Subcategory type."""
 
     related_subcategories: tuple[Subcategory, ...] | None
-    """List of related subcategories (including this one), if exists."""
+    """Subcategories of the same category, including this one, if the page has them."""
 
     offers: tuple[OfferPreview, ...] | None
-    """Subcategory offers list."""
+    """Offers of the subcategory."""

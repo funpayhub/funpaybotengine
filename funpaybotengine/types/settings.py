@@ -8,13 +8,13 @@ from funpaybotengine.types.base import FunPayObject
 
 
 class Settings(FunPayObject):
-    """Represents user settings (``https://funpay.com/account/settings``)."""
+    """Account settings."""
 
     telegram_username: str | None
-    """Connected telegram account username."""
+    """Username of the connected Telegram account."""
 
     telegram_notifications: bool
-    """Whether telegram notifications are enabled."""
+    """Whether Telegram notifications are enabled."""
 
     push_notifications: bool
     """Whether push notifications are enabled."""
@@ -23,4 +23,4 @@ class Settings(FunPayObject):
     """Whether email notifications are enabled."""
 
     offers_hidden: bool | None
-    """Whether offers are hidden or not. Available only for salesmen."""
+    """Whether the offers are hidden. Available only for sellers."""

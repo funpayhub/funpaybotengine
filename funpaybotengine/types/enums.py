@@ -32,15 +32,7 @@ from funpayparsers.types.enums import (
 
 
 class TransactionFilter(str, Enum):
-    """
-    Transaction list filter values for ``users/transactions``.
-
-    - ``ALL`` (``''``): no filter;
-    - ``PAYMENT``: payment transactions;
-    - ``WITHDRAW``: withdrawal transactions;
-    - ``ORDER``: order-related transactions;
-    - ``OTHER``: other transaction types;
-    """
+    """Transaction types to filter the transaction list by."""
 
     ALL = ''
     """All transactions."""
@@ -59,12 +51,26 @@ class TransactionFilter(str, Enum):
 
 
 class OrderType(Enum):
+    """Order types from the point of view of the account."""
+
     SALE = auto()
+    """The account is the seller."""
+
     PURCHASE = auto()
+    """The account is the buyer."""
+
     UNKNOWN = auto()
+    """Unknown type."""
 
 
 class NoticeChannel(Enum):
+    """Notification channels."""
+
     EMAIL = 1
+    """Email notifications."""
+
     PUSH = 2
+    """Push notifications."""
+
     TELEGRAM = 3
+    """Telegram notifications."""

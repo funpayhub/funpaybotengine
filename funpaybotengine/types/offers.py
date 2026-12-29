@@ -16,36 +16,32 @@ from funpaybotengine.types.common import MoneyValue
 
 
 class OfferSeller(FunPayObject, BaseModel):
-    """Represents the seller of an offer."""
+    """Seller of an offer."""
 
     id: int
-    """The seller's user ID."""
+    """User ID of the seller."""
 
     username: str
-    """The seller's username."""
+    """Username of the seller."""
 
     online: bool
-    """Whether the seller is currently online."""
+    """Whether the seller is online."""
 
     avatar_url: str
-    """URL of the seller's avatar."""
+    """URL of the seller avatar."""
 
     registration_date_text: str
-    """The seller's registration date (as a formatted string)."""
+    """Registration date of the seller (as human-readable text)."""
 
     rating: int
-    """The seller's rating (number of stars)."""
+    """Number of stars. ``0`` if the seller has no rating."""
 
     reviews_amount: int
-    """The total number of reviews received by the seller."""
+    """Number of reviews."""
 
     @property
     def registration_timestamp(self) -> int:
-        """
-        The seller's registration timestamp.
-
-        ``0``, if an error occurred while parsing.
-        """
+        """Registration timestamp of the seller. ``0`` if the date cannot be parsed."""
         try:
             return parse_date_string(self.registration_date_text)
         except ValueError:
@@ -53,53 +49,49 @@ class OfferSeller(FunPayObject, BaseModel):
 
 
 class OfferPreview(FunPayObject, BaseModel):
-    """Represents an offer preview."""
+    """Offer preview."""
 
     id: int | str
-    """Unique offer ID."""
+    """Offer ID."""
 
     auto_delivery: bool
-    """Whether auto delivery is enabled for this offer."""
+    """Whether auto delivery is enabled."""
 
     is_pinned: bool
-    """Whether this offer is pinned to the top of the list."""
+    """Whether the offer is pinned to the top of the list."""
 
     title: str | None
-    """Offer title, if exists."""
+    """Offer title, if any."""
 
     amount: int | None
-    """The quantity of goods available in this offer, if specified."""
+    """Amount of goods, if specified."""
 
     unit: str | None
+    """Unit of the amount, if specified."""
 
     price: MoneyValue
-    """The price of the offer."""
+    """Offer price."""
 
     seller: OfferSeller | None
-    """Information about the offer seller, if applicable."""
+    """Seller of the offer. ``None`` if the offer is from a profile page."""
 
     other_data: Annotated[
         Mapping[str, str | int],
         BeforeValidator(MappingProxyType),
     ]
-    """
-    Additional data related to the offer, such as server ID, side ID, etc., 
-    if applicable.
-    """
+    """Additional data of the offer, such as the server ID or the side ID."""
 
     other_data_names: Annotated[
         Mapping[str, str],
         BeforeValidator(MappingProxyType),
     ]
     """
-    Human-readable names corresponding to entries in ``other_data``, if applicable.
-
-    Not all entries, that are exists in ``OfferPreview.other_data`` can be found here
-    (not all entries have a name).
+    Human-readable names of the :attr:`~funpaybotengine.types.offers.OfferPreview.other_data`
+    values. Some values may have no name.
     """
 
     disabled: bool = False
-    """Whether the offer is disabled (defaults to ``False``)."""
+    """Whether the offer is disabled."""
 
 
 T = TypeVar('T')
@@ -130,56 +122,43 @@ def common_only(func: Callable[P, T]) -> Callable[P, T]:
 
 class OfferFields(FunPayMutableObject, BaseModel):
     """
-    Represents the full set of form fields used to construct or update
-    an offer on FunPay.
+    Form fields of an offer.
 
-    This class acts as a wrapper around a dictionary of raw form field values
-    and provides properties for commonly used fields.
+    Fields should be changed through the properties of this class, because they convert the values
+    to the format FunPay expects. A field without a property may be changed with
+    :meth:`~funpaybotengine.types.offers.OfferFields.set_field`.
 
-    It is **strongly recommended** to modify offer fields via
-    class properties (e.g. ``title_ru``, ``active``, ``images``),
-    as they handle proper value formatting and conversions expected by FunPay.
+    A field that is set to ``None`` is removed from
+    :attr:`~funpaybotengine.types.offers.OfferFields.fields_dict`.
 
-    If no property exists for a particular field,
-    use ``set_field(key, value)`` to set it manually,
-    making sure to pass a value already formatted for FunPay.
+    Example:
 
-    Setting a field to ``None`` via a property or ``set_field()``
-    will automatically remove the corresponding key from ``fields_dict``.
-
-    Examples:
-        >>> fields = OfferFields(raw_source='{}', fields_dict={})
-        >>> fields.title_ru = "My Offer Name"
-        >>> fields.fields_dict
-        {'fields[summary][ru]': 'My Offer Name'}
-        >>> fields.title_ru = None
-        >>> fields.fields_dict
-        {}
-        >>> fields.active = True
-        >>> fields.fields_dict
-        {'active': 'on'}
+    >>> fields = OfferFields(raw_source='{}', fields_dict={})
+    >>> fields.title_ru = 'My Offer Name'
+    >>> fields.fields_dict
+    {'fields[summary][ru]': 'My Offer Name'}
+    >>> fields.title_ru = None
+    >>> fields.fields_dict
+    {}
     """
 
     fields_dict: dict[str, str] = Field(default_factory=dict)
-    """All fields as dict."""
+    """Values of the fields by field name."""
 
     fields_names: dict[str, str] = Field(default_factory=dict)
-    """Field names."""
+    """Human-readable labels of the fields by field name."""
 
     def model_post_init(self, *_args: Any, **_kwargs: Any) -> None:
         self.fields_dict.pop('csrf_token', None)
 
     def set_field(self, key: str, value: Any) -> None:
         """
-        Manually set or remove a raw field value.
+        Set or remove the raw value of a field.
 
-        :param key: The raw field name (e.g. ``"fields[summary][ru]"``).
-        :param value: The value to set. If
-            ``None``, the field is removed from `fields_dict`.
+        It should be used only for fields without a property.
 
-        .. note:
-            Only use this method if a dedicated property for the field does not exist.
-            Ensure the ``value`` is formatted exactly as expected by FunPay.
+        :param key: Field name, such as ``'fields[summary][ru]'``.
+        :param value: Value in the format that FunPay expects. If ``None``, the field is removed.
         """
         if value is None:
             self.fields_dict.pop(key, None)
@@ -190,14 +169,15 @@ class OfferFields(FunPayMutableObject, BaseModel):
 
     def get_currency_amount(self, server_id: int, side_id: int) -> float | None:
         """
-        Gets the currency amount.
+        Get the currency amount.
 
-        Applicable for currency offers only.
+        Applicable for currency (``chips``) offers only.
 
-        Field name: ``offer[<server_id>][<side_id>][amount]``
+        Field name: ``offer[<server_id>][<side_id>][amount]``.
 
         :param server_id: Server ID.
         :param side_id: Side ID.
+        :return: Currency amount. ``None`` if it is not set.
         """
         if not self.fields_dict.get(f'offer[{server_id}][{side_id}][amount]'):
             return None
@@ -211,28 +191,29 @@ class OfferFields(FunPayMutableObject, BaseModel):
         amount: int | float | None,
     ) -> None:
         """
-        Sets the currency amount.
+        Set the currency amount.
 
-        Applicable for currency offers only.
+        Applicable for currency (``chips``) offers only.
 
-        Field name: ``offer[<server_id>][<side_id>][amount]``
+        Field name: ``offer[<server_id>][<side_id>][amount]``.
 
         :param server_id: Server ID.
         :param side_id: Side ID.
-        :param amount: Currency amount.
+        :param amount: Currency amount. If ``None``, the field is removed.
         """
         self.set_field(f'offer[{server_id}][{side_id}][amount]', amount)
 
     def get_currency_price(self, server_id: int, side_id: int) -> float | None:
         """
-        Gets the currency price.
+        Get the currency price.
 
-        Applicable for currency offers only.
+        Applicable for currency (``chips``) offers only.
 
-        Field name: ``offer[<server_id>][<side_id>][price]``
+        Field name: ``offer[<server_id>][<side_id>][price]``.
 
         :param server_id: Server ID.
         :param side_id: Side ID.
+        :return: Currency price. ``None`` if it is not set.
         """
         if not self.fields_dict.get(f'offer[{server_id}][{side_id}][price]'):
             return None
@@ -241,43 +222,45 @@ class OfferFields(FunPayMutableObject, BaseModel):
     @chips_only
     def set_currency_price(self, server_id: int, side_id: int, price: int | float | None) -> None:
         """
-        Sets the currency price.
+        Set the currency price.
 
-        Applicable for currency offers only.
+        Applicable for currency (``chips``) offers only.
 
-        Field name: ``offer[<server_id>][<side_id>][price]``
+        Field name: ``offer[<server_id>][<side_id>][price]``.
 
         :param server_id: Server ID.
         :param side_id: Side ID.
-        :param price: Currency price.
+        :param price: Currency price. If ``None``, the field is removed.
         """
         self.set_field(f'offer[{server_id}][{side_id}][price]', price)
 
     def get_currency_status(self, server_id: int, side_id: int) -> bool:
         """
-        Gets the currency active status.
+        Check whether the currency offer is active.
 
-        Applicable for currency offers only.
+        Applicable for currency (``chips``) offers only.
 
-        Field name: ``offer[<server_id>][<side_id>][active]``
+        Field name: ``offer[<server_id>][<side_id>][active]``.
 
         :param server_id: Server ID.
         :param side_id: Side ID.
+        :return: ``True`` if the offer is active, otherwise ``False``.
         """
         return self.fields_dict.get(f'offer[{server_id}][{side_id}][active]') == 'on'
 
     @chips_only
     def set_currency_status(self, server_id: int, side_id: int, status: bool | None) -> None:
         """
-        Sets the currency active status.
+        Activate or deactivate the currency offer.
 
-        Applicable for currency offers only.
+        Applicable for currency (``chips``) offers only.
 
-        Field name: ``offer[<server_id>][<side_id>][active]``
+        Field name: ``offer[<server_id>][<side_id>][active]``.
 
         :param server_id: Server ID.
         :param side_id: Side ID.
-        :param status: Active status.
+        :param status: ``True`` activates the offer, ``False`` deactivates it. If ``None``, the
+            field is removed.
         """
         self.set_field(
             f'offer[{server_id}][{side_id}][active]',
@@ -286,16 +269,12 @@ class OfferFields(FunPayMutableObject, BaseModel):
 
     @property
     def is_currency(self) -> bool:
-        """
-        Whether this ``OfferFields`` instance is a currency-type or not.
-        """
+        """Whether these are the fields of a currency (``chips``) offer."""
         return 'game' in self.fields_dict
 
     @property
     def is_common(self) -> bool:
-        """
-        Whether this ``OfferFields`` instance is a common-type or not.
-        """
+        """Whether these are the fields of a common (``lots``) offer."""
         return 'game' not in self.fields_dict
 
     @property
@@ -325,7 +304,7 @@ class OfferFields(FunPayMutableObject, BaseModel):
         """
         Category ID.
 
-        Applicable for common offers only.
+        Applicable for currency (``chips``) offers only.
 
         Field name: ``game``.
         """
@@ -341,9 +320,9 @@ class OfferFields(FunPayMutableObject, BaseModel):
     @property
     def min_sum(self) -> float | None:
         """
-        Minimum order sum.
+        Minimum order total.
 
-        Applicable for currency offers only.
+        Applicable for currency (``chips``) offers only.
 
         Field name: ``chip_min_sum``.
         """
@@ -354,24 +333,17 @@ class OfferFields(FunPayMutableObject, BaseModel):
     @min_sum.setter
     @chips_only
     def min_sum(self, value: float | int | None) -> None:
-        """
-        Offer title (Russian).
-
-        Applicable for common offers only.
-
-        Field name: ``fields[summary][ru]``
-        """
         self.set_field('chip_min_sum', value)
 
     @property
     def offer_id(self) -> int | None:
         """
-        Offer ID.
-        Set to 0 and provide ``subcategory_id`` if you want to create a new offer.
+        Offer ID. To create a new offer, it must be ``0`` and
+        :attr:`~funpaybotengine.types.offers.OfferFields.subcategory_id` must be set.
 
-        Applicable for common offers only.
+        Applicable for common (``lots``) offers only.
 
-        Field name: ``offer_id``
+        Field name: ``offer_id``.
         """
         if not self.fields_dict.get('offer_id'):
             return None
@@ -387,9 +359,9 @@ class OfferFields(FunPayMutableObject, BaseModel):
         """
         Offer title (Russian).
 
-        Applicable for common offers only.
+        Applicable for common (``lots``) offers only.
 
-        Field name: ``fields[summary][ru]``
+        Field name: ``fields[summary][ru]``.
         """
         return self.fields_dict.get('fields[summary][ru]')
 
@@ -403,9 +375,9 @@ class OfferFields(FunPayMutableObject, BaseModel):
         """
         Offer title (English).
 
-        Applicable for common offers only.
+        Applicable for common (``lots``) offers only.
 
-        Field name: ``fields[summary][en]``
+        Field name: ``fields[summary][en]``.
         """
         return self.fields_dict.get('fields[summary][en]')
 
@@ -419,9 +391,9 @@ class OfferFields(FunPayMutableObject, BaseModel):
         """
         Offer description (Russian).
 
-        Applicable for common offers only.
+        Applicable for common (``lots``) offers only.
 
-        Field name: ``fields[desc][ru]``
+        Field name: ``fields[desc][ru]``.
         """
         return self.fields_dict.get('fields[desc][ru]')
 
@@ -435,9 +407,9 @@ class OfferFields(FunPayMutableObject, BaseModel):
         """
         Offer description (English).
 
-        Applicable for common offers only.
+        Applicable for common (``lots``) offers only.
 
-        Field name: ``fields[desc][en]``
+        Field name: ``fields[desc][en]``.
         """
         return self.fields_dict.get('fields[desc][en]')
 
@@ -449,11 +421,11 @@ class OfferFields(FunPayMutableObject, BaseModel):
     @property
     def payment_msg_ru(self) -> str | None:
         """
-        Payment message (Russian).
+        Message sent to the buyer after payment (Russian).
 
-        Applicable for common offers only.
+        Applicable for common (``lots``) offers only.
 
-        Field name: ``fields[payment_msg][ru]``
+        Field name: ``fields[payment_msg][ru]``.
         """
         return self.fields_dict.get('fields[payment_msg][ru]')
 
@@ -465,11 +437,11 @@ class OfferFields(FunPayMutableObject, BaseModel):
     @property
     def payment_msg_en(self) -> str | None:
         """
-        Payment message (English).
+        Message sent to the buyer after payment (English).
 
-        Applicable for common offers only.
+        Applicable for common (``lots``) offers only.
 
-        Field name: ``fields[payment_msg][en]``
+        Field name: ``fields[payment_msg][en]``.
         """
         return self.fields_dict.get('fields[payment_msg][en]')
 
@@ -481,11 +453,11 @@ class OfferFields(FunPayMutableObject, BaseModel):
     @property
     def images(self) -> list[int] | None:
         """
-        List of image IDs.
+        Image IDs.
 
-        Applicable for common offers only.
+        Applicable for common (``lots``) offers only.
 
-        Field name: ``fields[images]``
+        Field name: ``fields[images]``.
         """
         images = self.fields_dict.get('fields[images]')
         if images is None:
@@ -503,11 +475,11 @@ class OfferFields(FunPayMutableObject, BaseModel):
     @property
     def secrets(self) -> list[str] | None:
         """
-        List of goods in auto delivery.
+        Goods for auto delivery.
 
-        Applicable for common offers only.
+        Applicable for common (``lots``) offers only.
 
-        Field name: ``fields[secrets]``
+        Field name: ``fields[secrets]``.
         """
         goods = self.fields_dict.get('fields[secrets]')
         if goods is None:
@@ -522,11 +494,11 @@ class OfferFields(FunPayMutableObject, BaseModel):
     @property
     def active(self) -> bool:
         """
-        Whether the offer is active or not.
+        Whether the offer is active.
 
-        Applicable for common offers only.
+        Applicable for common (``lots``) offers only.
 
-        Field name: ``fields[active]``
+        Field name: ``active``.
         """
         return self.fields_dict.get('active') == 'on'
 
@@ -538,11 +510,11 @@ class OfferFields(FunPayMutableObject, BaseModel):
     @property
     def auto_delivery(self) -> bool:
         """
-        Whether the auto_delivery is enabled for this offer or not.
+        Whether auto delivery is enabled.
 
-        Applicable for common offers only.
+        Applicable for common (``lots``) offers only.
 
-        Field name: ``fields[auto_delivery]``
+        Field name: ``auto_delivery``.
         """
         return self.fields_dict.get('auto_delivery') == 'on'
 
@@ -554,11 +526,11 @@ class OfferFields(FunPayMutableObject, BaseModel):
     @property
     def deactivate_after_sale(self) -> bool:
         """
-        Whether the deactivation after sale is enabled for this offer or not.
+        Whether the offer is deactivated after a sale.
 
-        Applicable for common offers only.
+        Applicable for common (``lots``) offers only.
 
-        Field name: ``fields[deactivate_after_sale]``
+        Field name: ``deactivate_after_sale``.
         """
         return self.fields_dict.get('deactivate_after_sale') == 'on'
 
@@ -575,9 +547,9 @@ class OfferFields(FunPayMutableObject, BaseModel):
         """
         Offer price.
 
-        Applicable for common offers only.
+        Applicable for common (``lots``) offers only.
 
-        Field name: ``price``
+        Field name: ``price``.
         """
         if not self.fields_dict.get('price'):
             return None
@@ -591,11 +563,11 @@ class OfferFields(FunPayMutableObject, BaseModel):
     @property
     def amount(self) -> int | None:
         """
-        Goods amount.
+        Amount of goods.
 
-        Applicable for common offers only.
+        Applicable for common (``lots``) offers only.
 
-        Field name: ``amount``
+        Field name: ``amount``.
         """
         if not self.fields_dict.get('amount'):
             return None

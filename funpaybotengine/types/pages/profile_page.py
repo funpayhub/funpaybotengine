@@ -19,10 +19,10 @@ from funpaybotengine.types.pages.base import FunPayPage
 
 
 class ProfilePage(FunPayPage, BaseModel):
-    """Represents a user profile page (`https://funpay.com/users/<user_id>`)."""
+    """Profile page (``https://funpay.com/users/<user_id>/``)."""
 
     user_id: int
-    """User id."""
+    """User ID."""
 
     username: str
     """Username."""
@@ -34,19 +34,19 @@ class ProfilePage(FunPayPage, BaseModel):
     """User achievements."""
 
     avatar_url: str
-    """User avatar url."""
+    """URL of the user avatar."""
 
     online: bool
-    """Whether the user is online or not."""
+    """Whether the user is online."""
 
     banned: bool
-    """Whether the user is banned or not."""
+    """Whether the user is banned."""
 
     registration_date_text: str
-    """User registration date text."""
+    """Registration date of the user (as human-readable text)."""
 
     status_text: str | None
-    """User status text."""
+    """Status text, such as the time when the user was last online."""
 
     rating: UserRating | None
     """User rating."""
@@ -55,13 +55,13 @@ class ProfilePage(FunPayPage, BaseModel):
         Mapping[SubcategoryType, Mapping[int, tuple[OfferPreview, ...]]] | None,
         BeforeValidator(ProfilePage._convert_to_immutable),
     ]
-    """User offers."""
+    """Offers of the user by subcategory type and subcategory ID."""
 
     chat: Chat | None
-    """Chat with user."""
+    """Chat with the user."""
 
     reviews: ReviewsBatch | None
-    """User reviews."""
+    """First batch of the user reviews."""
 
     @staticmethod
     def _convert_to_immutable(

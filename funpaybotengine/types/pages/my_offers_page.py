@@ -9,13 +9,16 @@ from funpaybotengine.types.pages.base import FunPayPage
 
 
 class MyOffersPage(FunPayPage):
-    """Represents personal lots page (`/lots/<subcategory_id>/trade`)."""
+    """
+    Page with the common offers of the account in a subcategory
+    (``https://funpay.com/lots/<subcategory_id>/trade``).
+    """
 
     category_id: int | None
-    """Category ID (from raise button data-game, if present)."""
+    """Category ID, if the page has it."""
 
     subcategory_id: int
     """Subcategory ID."""
 
     offers: dict[int | str, OfferPreview]
-    """Owned offers mapped by offer ID."""
+    """Offers of the account by offer ID."""

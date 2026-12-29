@@ -13,20 +13,16 @@ from funpaybotengine.types.base import FunPayObject
 
 class WithdrawCalcResult(FunPayObject, BaseModel):
     """
-    Represents a result of a withdrawal amount calculation method (``withdraw/calc``).
+    Result of :class:`~funpaybotengine.methods.WithdrawCalc`.
 
-    FunPay calculates only the amount that was **not** passed in the request:
-    if ``amount_int`` is passed, ``amount_ext`` is calculated, and vice versa.
-
-    The field that was passed in the request is not present in the response,
-    and therefore is always ``None``.
+    Contains only the amount calculated by FunPay. The amount passed in the request is ``None``.
     """
 
     amount_int: float | None = None
-    """Amount debited from the FunPay balance, if calculated."""
+    """Amount to be taken from the FunPay balance, if calculated."""
 
     amount_ext: float | None = None
-    """Amount credited to the wallet (i.e. fee already deducted), if calculated."""
+    """Amount to be received in the wallet, with the fee deducted, if calculated."""
 
     @field_validator('amount_int', 'amount_ext', mode='before')
     @classmethod

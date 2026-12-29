@@ -11,17 +11,13 @@ from funpaybotengine.types.pages.base import FunPayPage
 
 
 class MainPage(FunPayPage, BaseModel):
-    """Represents the main page (https://funpay.com)."""
+    """Main page (https://funpay.com)."""
 
     last_categories: tuple[Category, ...]
-    """Last opened categories."""
+    """Recently opened categories."""
 
     categories: tuple[Category, ...]
-    """List of categories."""
+    """All categories."""
 
     secret_chat: Chat | None
-    """
-    Secret chat (ID: ``2``, name: ``'flood'``).
-    
-    Does not exist on EN version of the main page.
-    """
+    """Secret chat (ID: ``2``, name: ``'flood'``). ``None`` on the English version of the page."""

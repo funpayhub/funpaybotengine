@@ -12,7 +12,9 @@ from funpaybotengine.types.pages.base import FunPayPage
 
 
 class TransactionsPage(FunPayPage, BaseModel):
-    """Represents the transactions page (https://funpay.com/account/balance)."""
+    """
+    Page with the balance and transactions of the account (https://funpay.com/account/balance).
+    """
 
     rub_balance: MoneyValue | None
     """RUB balance."""
@@ -27,4 +29,4 @@ class TransactionsPage(FunPayPage, BaseModel):
     """Deals balance."""
 
     transactions: TransactionPreviewsBatch | None
-    """Transaction previews."""
+    """First batch of the transactions."""

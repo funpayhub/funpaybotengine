@@ -15,9 +15,7 @@ from funpaybotengine.types.common import MoneyValue
 
 
 class MethodResult(FunPayObject, BaseModel):
-    """
-    Represents a result of offer price calculation method (`lots/calc`) for a payment method.
-    """
+    """Calculated offer price for one payment method."""
 
     name: str = ''
     """Payment method name."""
@@ -26,9 +24,10 @@ class MethodResult(FunPayObject, BaseModel):
     """Calculated price."""
 
     unit: str
-    """Price currency character."""
+    """Currency character of the price."""
 
     pos: int = Field(default=0, validation_alias=AliasChoices('pos', 'sort'))
+    """Position of the payment method in the list."""
 
     @field_validator('price', mode='before')
     @classmethod
@@ -40,21 +39,31 @@ class MethodResult(FunPayObject, BaseModel):
 
     @property
     def price_money_value(self) -> MoneyValue:
+        """Calculated price as a :class:`~funpaybotengine.types.common.MoneyValue` object."""
         return MoneyValue(
             raw_source=f'{self.price}{self.unit}', value=self.price, character=self.unit
         )
 
     @property
     def currency(self) -> Currency:
+        """Currency of the price."""
         return Currency.from_character(self.unit)
 
 
 class CalcResult(FunPayObject, BaseModel):
-    """Represents a result of offer price calculation method (`lots/calc`)."""
+    """
+    Result of :class:`~funpaybotengine.methods.CalcLots` and
+    :class:`~funpaybotengine.methods.CalcChips`.
+    """
 
     methods: list[MethodResult] = Field(default_factory=list)
+    """Calculated prices, one for each payment method."""
+
     min_price: MoneyValue | None = None
+    """Minimum price, if FunPay returned it."""
+
     error: bool | str | None = None
+    """Error returned by FunPay, if any."""
 
     @field_validator('min_price', mode='before')
     @classmethod

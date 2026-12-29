@@ -22,66 +22,42 @@ from funpaybotengine.types.enums import Currency, BadgeType
 
 
 class MoneyValue(FunPayObject, BaseModel):
-    """
-    Represents a monetary value with an associated currency.
-
-    This class is used to store money-related information, such as:
-        - the price of an offer,
-        - the total of an order,
-        - the user balance,
-        - etc.
-    """
+    """Amount of money in some currency."""
 
     value: int | float
-    """The numeric amount of the monetary value."""
+    """Amount of money."""
 
     character: str
-    """The currency character, e.g., ``'$'``, ``'€'``, ``'₽'``, ``'¤'``, etc."""
+    """Currency character, such as ``'$'``, ``'€'``, ``'₽'`` or ``'¤'``."""
 
     @property
     def currency(self) -> Currency:
+        """Currency of the amount."""
         return Currency.from_character(self.character)
 
 
 class UserBadge(FunPayObject, BaseModel):
-    """
-    Represents a user badge.
-
-    This badge is shown in heading messages sent by support, arbitration,
-    or the FunPay issue bot, and also appears on the profile pages of support users.
-    """
+    """User badge, such as the badge of the support or of a banned user."""
 
     text: str
     """Badge text."""
 
     css_class: str
     """
-    The full CSS class of the badge.
+    Full CSS class of the badge.
 
-    Known values:
-        - ``'label-default'`` — FunPay auto delivery bot;
-        - ``'label-primary'`` — FunPay system notifications 
-            (e.g., new order, order COMPLETED, new review, etc.);
-        - ``'label-success'`` — support or arbitration;
-        - ``'label-danger'`` - blocked user;
-
-    .. warning:: 
-        This field contains the **full** CSS class. To check the badge type,
-        use the ``in`` operator instead of ``==``, as the class may include 
-        additional modifiers.
+    It may include additional modifiers, so the badge type should be checked with
+    :attr:`~funpaybotengine.types.common.UserBadge.type`.
     """
 
     @property
     def type(self) -> BadgeType:
         """Badge type."""
-
         return BadgeType.from_css_class(self.css_class)
 
 
 class UserPreview(FunPayObject, BaseModel):
-    """
-    Represents user preview.
-    """
+    """User preview."""
 
     id: int
     """User ID."""
@@ -90,57 +66,55 @@ class UserPreview(FunPayObject, BaseModel):
     """Username."""
 
     online: bool
-    """True, if user is online."""
+    """Whether the user is online."""
 
     banned: bool
-    """True, if user is banned."""
+    """Whether the user is banned."""
 
     status_text: str
-    """Status text (online / banned / last seen online)."""
+    """Status text, such as the time when the user was last online."""
 
     avatar_url: str
-    """User avatar URL."""
+    """URL of the user avatar."""
 
 
 class UserRating(FunPayObject, BaseModel):
-    """
-    Represents full user rating.
-    """
+    """Full rating of a user."""
 
     stars: float | None
-    """Stars amount (if available)."""
+    """Average number of stars, if available."""
 
     reviews_amount: int
-    """Reviews amount."""
+    """Number of reviews."""
 
     five_star_reviews_percentage: float
-    """Five star reviews percentage."""
+    """Percentage of five-star reviews."""
 
     four_star_reviews_percentage: float
-    """Four star reviews percentage."""
+    """Percentage of four-star reviews."""
 
     three_star_reviews_percentage: float
-    """Three star reviews percentage."""
+    """Percentage of three-star reviews."""
 
     two_star_reviews_percentage: float
-    """Two star reviews percentage."""
+    """Percentage of two-star reviews."""
 
     one_star_reviews_percentage: float
-    """One star reviews percentage."""
+    """Percentage of one-star reviews."""
 
 
 class Achievement(FunPayObject, BaseModel):
-    """Represents a user achievement."""
+    """User achievement."""
 
     css_class: str
-    """The full CSS class of the achievement."""
+    """Full CSS class of the achievement."""
 
     text: str
     """Achievement text."""
 
 
 class CurrentlyViewingOfferInfo(FunPayObject, BaseModel):
-    """represents a currently viewing offer info."""
+    """Offer that a user is currently viewing."""
 
     id: int | str | None
     """Offer ID."""
@@ -150,28 +124,28 @@ class CurrentlyViewingOfferInfo(FunPayObject, BaseModel):
 
 
 class RaiseOffersResponse(FunPayObject, BaseModel):
-    """Represents a response to lot raise request."""
+    """Result of :class:`~funpaybotengine.methods.RaiseOffers`."""
 
     error: bool
-    """Whether the error occurred while raising offers."""
+    """Whether an error occurred while raising the offers."""
 
     msg: str
     """Status message."""
 
     wait: int
-    """How long to wait until next raise is available (in seconds)."""
+    """Number of seconds until the next raise is available."""
 
     unlock_at: str
-    """String representation of the time when the next raise is available."""
+    """Time when the next raise is available, in the ISO 8601 format."""
 
     @property
     def unlock_at_datetime(self) -> datetime:
-        """Datetime object of the time when the next raise is available."""
+        """Time when the next raise is available, as a :class:`~datetime.datetime` object."""
         return datetime.fromisoformat(self.unlock_at)
 
 
 class PaymentOption(FunPayObject):
-    """Represents an offer payment option (typically from offer page)."""
+    """Payment option of an offer."""
 
     id: str
     """Payment option ID."""
@@ -180,29 +154,29 @@ class PaymentOption(FunPayObject):
     """Payment option title."""
 
     price: MoneyValue
-    """Payment option price."""
+    """Offer price for this payment option."""
 
     factors: list[float]
-    """No idea what this is."""
+    """Purpose is unknown."""
 
 
 class DetailedUserBalance(FunPayObject):
-    """Represents a detailed user balance (typically from offer page)."""
+    """User balance in each currency."""
 
     total_rub: float
     """Total RUB balance."""
 
     withdrawable_rub: float
-    """Available to withdraw RUB balance."""
+    """RUB balance available for withdrawal."""
 
     total_usd: float
     """Total USD balance."""
 
     withdrawable_usd: float
-    """Available to deposit USD balance."""
+    """USD balance available for withdrawal."""
 
     total_eur: float
     """Total EUR balance."""
 
     withdrawable_eur: float
-    """Available to withdraw EUR balance."""
+    """EUR balance available for withdrawal."""

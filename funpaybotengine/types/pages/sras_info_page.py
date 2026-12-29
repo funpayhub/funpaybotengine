@@ -10,7 +10,10 @@ from funpaybotengine.types.pages.base import FunPayPage
 
 
 class SrasInfoPage(FunPayPage):
-    """Represents the SRAS info page (``https://funpay.com/sras/info``)."""
+    """
+    Page with the limits on the seller rating shown in subcategories
+    (https://funpay.com/sras/info).
+    """
 
     restrictions: dict[SubcategoryType, dict[int, SrasSectionRestriction]]
-    """Restrictions grouped by subcategory type and subcategory ID."""
+    """Restrictions by subcategory type and subcategory ID."""

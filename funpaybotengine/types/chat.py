@@ -13,46 +13,39 @@ from funpaybotengine.types.messages import Message
 
 
 class PrivateChatPreview(FunPayObject, BaseModel):
-    """Represents a private chat preview."""
+    """Private chat preview."""
 
     id: int
     """Chat ID."""
 
     is_unread: bool
-    """True, if chat is unread (orange chat)."""
+    """Whether the chat has unread messages."""
 
     username: str
-    """Interlocutor username (chat name)."""
+    """Username of the interlocutor (chat name)."""
 
     avatar_url: str
-    """Interlocutor avatar URL."""
+    """URL of the interlocutor avatar."""
 
     last_message_id: int
-    """Last message ID."""
+    """ID of the last message."""
 
     last_read_message_id: int
     """ID of the last message read by the current user."""
 
     last_message_preview: str
     """
-    Preview of the last message (max 250 characters).  
+    Text of the last message, truncated to 250 characters.
 
-    Excess text (after 250th character) is truncated.  
-
-    Images are displayed as a text message with "Image" text (varies by page language) 
-    and do not include a link.
+    An image is replaced with a word in the page language, such as ``Image``.
     """
 
     last_message_time_text: str
     """
-    Time of the last message. 
+    Time of the last message.
 
-    Formats:
-        - ``HH:MM`` if the message was sent today.
-        - ``'Yesterday'`` (depends on the page language) if the message 
-        was sent yesterday.
-
-        - ``DD.MM`` if the message was sent the day before yesterday or earlier.
+    It is ``HH:MM`` for today, a word in the page language, such as ``Yesterday``, for yesterday
+    and ``DD.MM`` for earlier days.
     """
 
     def __eq__(self, other: object) -> bool:
@@ -62,70 +55,42 @@ class PrivateChatPreview(FunPayObject, BaseModel):
 
 
 class Chat(FunPayObject, BaseModel):
-    """Represents a chat."""
+    """Chat."""
 
     id: int | None
-    """
-    Chat ID.
-
-    Will be ``None`` if parsing anonymous request response.
-    """
+    """Chat ID. ``None`` if the request was anonymous."""
 
     name: str | None
-    """
-    Chat name.
-
-    Will be ``None`` if parsing anonymous request response.
-    """
+    """Chat name. ``None`` if the request was anonymous."""
 
     interlocutor: UserPreview | None
-    """Interlocutor preview. Available in private chats only."""
+    """Interlocutor preview. Available only in private chats."""
 
     is_notifications_enabled: bool | None
-    """Whether notifications are enabled or not. Available in private chats only."""
+    """Whether notifications are enabled. Available only in private chats."""
 
     is_blocked: bool | None
-    """Whether notifications are enabled or not. Available in private chats only."""
+    """Whether the chat is blocked. Available only in private chats."""
 
     history: tuple[Message, ...]
-    """
-    Messages history.
-
-    - Private chats: last 50 messages.
-    - Public chats: last 25 messages.
-    """
+    """Last messages of the chat, up to 50 in a private chat and up to 25 in a public one."""
 
 
 class PrivateChatInfo(FunPayObject, BaseModel):
-    """
-    Represents a private chat info.
-
-    Located near private chat.
-    """
+    """Information about the interlocutor in a private chat."""
 
     registration_date_text: str
-    """Interlocutors registration date."""
+    """Registration date of the interlocutor (as human-readable text)."""
 
     language: str | None
-    """
-    Interlocutors language.
-
-    .. warning::
-        Not ``None`` only if interlocutors language is english.
-    """
+    """Language of the interlocutor. ``None`` unless the language is English."""
 
     currently_viewing_offer: CurrentlyViewingOfferInfo | None
-    """
-    Info about the offer currently being viewed by the interlocutor.
-    """
+    """Offer that the interlocutor is currently viewing."""
 
     @property
     def registration_timestamp(self) -> int:
-        """
-        Interlocutors registration timestamp.
-
-        ``0``, if an error occurred while parsing.
-        """
+        """Registration timestamp of the interlocutor. ``0`` if the date cannot be parsed."""
         try:
             return parse_date_string(self.registration_date_text)
         except ValueError:

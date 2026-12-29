@@ -12,73 +12,70 @@ from funpaybotengine.types.common import MoneyValue
 
 
 class WebPush(FunPayObject, BaseModel):
-    """Represents a WebPush data extracted from an AppData dict."""
+    """WebPush settings from the app data."""
 
     app: str
     """App ID."""
 
     enabled: bool | None
-    """Is WebPush enabled?"""
+    """Whether WebPush is enabled."""
 
     hwid_required: bool | None
-    """Whether HWID is required or not."""
+    """Whether HWID is required."""
 
 
 class AppData(FunPayObject, BaseModel):
-    """
-    Represents an AppData dict.
-    """
+    """App data of a FunPay page."""
 
     locale: Language
-    """Current users locale."""
+    """Locale of the current user."""
 
     csrf_token: str
     """CSRF token."""
 
     user_id: int | None
-    """Users ID."""
+    """ID of the current user."""
 
     webpush: WebPush | None
-    """WebPush info."""
+    """WebPush settings."""
 
 
 class PageHeader(FunPayObject, BaseModel):
     """
-    Represents the header section of a FunPay page.
+    Header of a FunPay page.
 
-    All fields in this dataclass will be ``None`` if the response is parsed
-    from a request made without authentication cookies (i.e., as an anonymous user).
+    All fields that may be ``None`` are ``None`` if the request was anonymous.
     """
 
     user_id: int | None
-    """Current user ID."""
+    """ID of the current user."""
 
     username: str | None
-    """Current username."""
+    """Username of the current user."""
 
     avatar_url: str | None
-    """Current user avatar URL."""
+    """URL of the current user avatar."""
 
     language: Language
-    """Current language."""
+    """Page language."""
 
     currency: Currency
-    """Current currency."""
+    """Page currency."""
 
     purchases: int | None
-    """Number of opened purchases."""
+    """Number of active purchases. ``None`` if the page does not show it."""
 
     sales: int | None
-    """Number of opened sales."""
+    """Number of active sales. ``None`` if the page does not show it."""
 
     chats: int | None
-    """Number of unread chats."""
+    """Number of unread chats. ``None`` if the page does not show it."""
 
     balance: MoneyValue | None
-    """Current user balance."""
+    """Balance of the current user."""
 
     sales_available: bool
-    """Whether sales available or not."""
+    """Whether the page shows the number of active sales."""
 
     logout_token: str | None
-    """Logout token (available only for authorized users)."""
+    """Logout token. Used by :class:`~funpaybotengine.methods.Logout`."""

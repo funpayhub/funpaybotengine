@@ -12,7 +12,7 @@ from funpaybotengine.base import BindableObject
 
 
 class FunPayObject(BindableObject, BaseModel):
-    """Base class for all FunPay-parsed objects."""
+    """Base class for all objects received from FunPay."""
 
     model_config = ConfigDict(
         validate_assignment=True,
@@ -23,10 +23,7 @@ class FunPayObject(BindableObject, BaseModel):
     )
 
     raw_source: str = Field(default='')
-    """
-    Raw source of an object.
-    Typically a HTML string, but in rare cases can be a JSON string.
-    """
+    """Raw source of the object, an HTML or JSON string."""
 
     _cache_: dict[str, Any] = PrivateAttr(default_factory=dict)
 
@@ -42,6 +39,11 @@ class FunPayObject(BindableObject, BaseModel):
 
 
 class FunPayMutableObject(FunPayObject, BaseModel):
+    """
+    Base class for FunPay objects that are meant to be changed, such as
+    :class:`~funpaybotengine.types.offers.OfferFields`.
+    """
+
     model_config = ConfigDict(
         frozen=False,
         validate_assignment=True,

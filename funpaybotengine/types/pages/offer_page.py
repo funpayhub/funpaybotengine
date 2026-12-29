@@ -10,20 +10,22 @@ from funpaybotengine.types.pages.base import FunPayPage
 
 
 class OfferPage(FunPayPage):
+    """Offer page (``https://funpay.com/<lots/chips>/offer?id=<offer_id>``)."""
+
     subcategory_full_name: str
-    """Full name of subcategory."""
+    """Full name of the subcategory."""
 
     auto_delivery: bool
-    """Whether auto-delivery is on or off."""
+    """Whether auto delivery is enabled."""
 
     fields: dict[str, str]
-    """Offer fields."""
+    """Values of the offer parameters by parameter name."""
 
     chat: Chat
-    """Chat with seller."""
+    """Chat with the seller."""
 
     payment_options: dict[str, PaymentOption]
-    """Payment options in format {variant_id: PaymentOption}."""
+    """Payment options by ID."""
 
     user_balance: DetailedUserBalance  # user_balance available even on anonymous pages
-    """User balance."""
+    """Balance of the current user."""

@@ -27,30 +27,35 @@ if TYPE_CHECKING:
 
 class RequestableObject(ABC, BaseModel):
     """
-    Base class for all objects that can be sent as runner requests.
+    Base class for all objects that can be requested from the runner with
+    :class:`~funpaybotengine.methods.RunnerRequest`.
     """
 
     @computed_field
     @abstractmethod
-    def type(self) -> str: ...
-
-    """Request type identifier."""
+    def type(self) -> str:
+        """Object type."""
+        ...
 
     async def as_data_dict(self, bot: Bot) -> dict[str, Any]:
+        """
+        Get the request data for FunPay.
+
+        :param bot: Bot that makes the request.
+        :return: Dictionary with the request data.
+        """
         return self.model_dump(exclude_none=True, by_alias=True)
 
 
 class OrdersCountersRequestObject(RequestableObject, BaseModel):
-    """
-    Request for retrieving order counters of a specific user.
-    """
+    """Request for the numbers of active orders of the account."""
 
     runner_tag: str = Field(
         serialization_alias='tag',
         validation_alias=AliasChoices('runner_tag', 'tag'),
         default_factory=tag,
     )
-    """Runner tag used for request tracking."""
+    """Runner tag. Defaults to a random one."""
 
     @computed_field
     def type(self) -> str:
@@ -58,6 +63,7 @@ class OrdersCountersRequestObject(RequestableObject, BaseModel):
 
     @computed_field
     def data(self) -> bool:
+        """Request data."""
         return False
 
     async def as_data_dict(self, bot: Bot) -> dict[str, Any]:
@@ -66,16 +72,14 @@ class OrdersCountersRequestObject(RequestableObject, BaseModel):
 
 
 class ChatCounterRequestObject(RequestableObject, BaseModel):
-    """
-    Request for retrieving chat counter for a user.
-    """
+    """Request for the number of unread chats of the account."""
 
     runner_tag: str = Field(
         serialization_alias='tag',
         validation_alias=AliasChoices('runner_tag', 'tag'),
         default_factory=tag,
     )
-    """Runner tag used for request tracking."""
+    """Runner tag. Defaults to a random one."""
 
     @computed_field
     def type(self) -> str:
@@ -83,6 +87,7 @@ class ChatCounterRequestObject(RequestableObject, BaseModel):
 
     @computed_field
     def data(self) -> bool:
+        """Request data."""
         return False
 
     async def as_data_dict(self, bot: Bot) -> dict[str, Any]:
@@ -91,19 +96,17 @@ class ChatCounterRequestObject(RequestableObject, BaseModel):
 
 
 class CPURequestObject(RequestableObject, BaseModel):
-    """
-    Request for information about the offer currently being viewed by a user.
-    """
+    """Request for the offer that the specified user is currently viewing."""
 
     id: int
-    """User ID whose currently viewed offer info is being requested."""
+    """User ID."""
 
     runner_tag: str = Field(
         serialization_alias='tag',
         validation_alias=AliasChoices('runner_tag', 'tag'),
         default_factory=tag,
     )
-    """Runner tag used for request tracking."""
+    """Runner tag. Defaults to a random one."""
 
     @computed_field
     def type(self) -> str:
@@ -111,27 +114,22 @@ class CPURequestObject(RequestableObject, BaseModel):
 
     @computed_field
     def data(self) -> bool:
+        """Request data."""
         return False
 
 
 class ChatBookmarksRequestObject(RequestableObject, BaseModel):
-    """
-    Request for retrieving chat bookmarks for a user.
-    """
+    """Request for the list of recent private chats of the account."""
 
     runner_tag: str = Field(
         serialization_alias='tag',
         validation_alias=AliasChoices('runner_tag', 'tag'),
         default_factory=tag,
     )
-    """Runner tag used for request tracking."""
+    """Runner tag. Defaults to a random one."""
 
     data: list[tuple[int, int]] | Literal[False] = False
-    """
-    Optional list of (chat ID, last message ID) pairs.
-
-    If not provided, defaults to ``False`` (recommended).
-    """
+    """Pairs of a chat ID and the ID of its last message. It should be ``False``."""
 
     @computed_field
     def type(self) -> str:
@@ -144,14 +142,15 @@ class ChatBookmarksRequestObject(RequestableObject, BaseModel):
 
 class RequestNodeInfo(BaseModel):
     """
-    Chat node metadata used in ``NodeRequestObject.data``.
+    Message history parameters of a
+    :class:`~funpaybotengine.types.requests.runner.NodeRequestObject`.
     """
 
     chat_id: int | str = Field(
         serialization_alias='node',
         validation_alias=AliasChoices('chat_id', 'node'),
     )
-    """Chat ID or name whose message history is being requested."""
+    """Chat ID or name."""
 
     after_message_id: int = Field(
         default=0,
@@ -159,51 +158,37 @@ class RequestNodeInfo(BaseModel):
         validation_alias=AliasChoices('after_message_id', 'last_message '),
     )
     """
-    ID of the last message (start point for history retrieval).
-
-    Fetches messages sent **after** this ID, typically in batches of 50.
-    
-    If you need to fetch last messages in a chat, set it to ``0``.
+    ID of the message after which messages are returned. If ``0``, the last messages of the chat
+    are returned.
     """
 
     show_avatar: Literal[0, 1] = 1
-    """
-    Whether to include user avatars in the rendered HTML output.
-    
-    Avatars are only available for public chats.
-    """
+    """Whether the returned HTML includes user avatars. Applies to public chats only."""
 
     @computed_field
     def content(self) -> str:
+        """Message text. Always empty."""
         return ''
 
 
 class NodeRequestObject(RequestableObject, BaseModel):
-    """
-    Request for retrieving chat (node) message history.
-    """
+    """Request for the messages of the specified chat."""
 
     chat_id: int | str = Field(
         serialization_alias='id',
         validation_alias=AliasChoices('chat_id', 'id'),
     )
-    """Chat ID or name whose history is being requested."""
+    """Chat ID or name."""
 
     runner_tag: str = Field(
         serialization_alias='tag',
         validation_alias=AliasChoices('runner_tag', 'tag'),
         default_factory=tag,
     )
-    """Runner tag used for request tracking."""
+    """Runner tag. Defaults to a random one."""
 
     data: RequestNodeInfo | Literal[False] = False
-    """
-    Chat metadata describing what history to fetch.
-    
-    Set to ``False`` to retrieve the latest 50 messages from the chat.
-    
-    Defaults to ``False``.
-    """
+    """Message history parameters. If ``False``, the last 50 messages of the chat are returned."""
 
     @computed_field
     def type(self) -> str:
@@ -212,63 +197,52 @@ class NodeRequestObject(RequestableObject, BaseModel):
 
 class Action(ABC, BaseModel):
     """
-    Base class for all runner actions.
+    Base class for all actions that the runner can execute with
+    :class:`~funpaybotengine.methods.RunnerRequest`.
     """
 
     @computed_field
     @abstractmethod
-    def action(self) -> str: ...
-
-    """Action type identifier."""
+    def action(self) -> str:
+        """Action type."""
+        ...
 
 
 class SendingMessageData(BaseModel):
-    """
-    Chat node metadata used in ``SendMessageAction.message_data``.
-    """
+    """Message of a :class:`~funpaybotengine.types.requests.runner.SendMessageAction`."""
 
     chat_id: int | str = Field(
         serialization_alias='node',
         validation_alias=AliasChoices('chat_id', 'node'),
     )
-    """Chat ID or name where the message should be sent."""
+    """ID or name of the chat to send the message to."""
 
     after_message_id: int = Field(
         default=-1,
         serialization_alias='last_message',
         validation_alias=AliasChoices('after_message_id', 'last_message'),
     )
-    """Unused field (currently has no effect)."""
+    """Has no effect."""
 
     message_text: str = Field(
         default='',
         serialization_alias='content',
         validation_alias=AliasChoices('message_text', 'content'),
     )
-    """
-    Text content of the message.
-
-    Leave empty when sending an image.
-    """
+    """Text of the message. It should be empty when an image is sent."""
 
     image_id: int | None = None
-    """
-    ID of the image to send.
-
-    Leave as ``None`` if sending a text message.
-    """
+    """ID of the image. It should be ``None`` when a text is sent."""
 
 
 class SendMessageAction(Action, BaseModel):
-    """
-    Action that sends a message to a chat.
-    """
+    """Action that sends a message to a chat."""
 
     message_data: SendingMessageData = Field(
         serialization_alias='data',
         validation_alias=AliasChoices('message_data', 'data'),
     )
-    """Message data."""
+    """Message to send."""
 
     @computed_field
     def action(self) -> str:

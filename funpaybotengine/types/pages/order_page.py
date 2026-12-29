@@ -20,7 +20,7 @@ from funpaybotengine.types.pages.base import FunPayPage
 
 
 class OrderPage(FunPayPage, BaseModel):
-    """Represents an order page (`https://funpay.com/orders/<order_id>/`)."""
+    """Order page (``https://funpay.com/orders/<order_id>/``)."""
 
     order_id: str
     """Order ID."""
@@ -29,25 +29,25 @@ class OrderPage(FunPayPage, BaseModel):
     """Order status."""
 
     delivered_goods: tuple[str, ...] | None
-    """List of delivered goods."""
+    """Goods delivered automatically. ``None`` if there are none."""
 
     images: tuple[str, ...] | None
-    """List of attached images."""
+    """URLs of the attached images. ``None`` if there are none."""
 
     order_subcategory_id: int
-    """Order subcategory id."""
+    """ID of the order subcategory."""
 
     order_subcategory_type: SubcategoryType
-    """Order subcategory type."""
+    """Type of the order subcategory."""
 
     data: Annotated[Mapping[str, str], BeforeValidator(OrderPage._convert_to_immutable)]
-    """Order data (short description, full description, etc.)"""
+    """Values of the order parameters by parameter name, in the page language."""
 
     review: Review | None
     """Order review."""
 
     chat: Chat
-    """Chat with counterparty."""
+    """Chat with the counterparty."""
 
     @staticmethod
     def _convert_to_immutable(value: dict[str, str]) -> MappingProxyType[str, str]:
@@ -61,18 +61,17 @@ class OrderPage(FunPayPage, BaseModel):
 
     @property
     def short_description(self) -> str | None:
-        """Order short description (title)."""
-
+        """Short description (title) of the order."""
         return self._first_found(['short description', 'краткое описание', 'короткий опис'])
 
     @property
     def full_description(self) -> str | None:
-        """Order full description (detailed description)."""
-
+        """Detailed description of the order."""
         return self._first_found(['detailed description', 'подробное описание', 'докладний опис'])
 
     @property
     def amount(self) -> int | None:
+        """Amount of goods in the order."""
         amount_str = self._first_found(['amount', 'количество', 'кількість'])
         if not amount_str:
             return None
@@ -81,8 +80,7 @@ class OrderPage(FunPayPage, BaseModel):
 
     @property
     def open_date_text(self) -> str | None:
-        """Order open date."""
-
+        """Date when the order was opened (as human-readable text)."""
         date_str = self._first_found(['open', 'открыт', 'відкрито'])
         if not date_str:
             return None
@@ -90,8 +88,7 @@ class OrderPage(FunPayPage, BaseModel):
 
     @property
     def close_date_text(self) -> str | None:
-        """Order close date."""
-
+        """Date when the order was closed (as human-readable text)."""
         date_str = self._first_found(['closed', 'закрыт', 'закрито'])
         if not date_str:
             return None
@@ -99,20 +96,17 @@ class OrderPage(FunPayPage, BaseModel):
 
     @property
     def order_category_name(self) -> str | None:
-        """Order category name."""
-
+        """Name of the order category."""
         return self._first_found(['game', 'игра', 'гра'])
 
     @property
     def order_subcategory_name(self) -> str | None:
-        """Order subcategory name."""
-
+        """Name of the order subcategory."""
         return self._first_found(['category', 'категория', 'категорія'])
 
     @property
     def order_total(self) -> MoneyValue | None:
         """Order total."""
-
         value = self._first_found(['total', 'сумма', 'сума'])
         if not value:
             return None

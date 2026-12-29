@@ -16,10 +16,10 @@ from funpaybotengine.types.common import MoneyValue
 
 
 class TransactionPreview(FunPayObject, BaseModel):
-    """Represents a transaction preview."""
+    """Transaction preview."""
 
     id: int
-    """Unique transaction ID."""
+    """Transaction ID."""
 
     date_text: str
     """Transaction date (as human-readable text)."""
@@ -37,15 +37,11 @@ class TransactionPreview(FunPayObject, BaseModel):
     """Payment method, if applicable."""
 
     withdrawal_number: str | None
-    """Withdrawal card / phone / wallet number, if applicable."""
+    """Card, phone or wallet number of the withdrawal, if applicable."""
 
     @property
     def timestamp(self) -> int:
-        """
-        Transaction timestamp.
-
-        ``0``, if an error occurred while parsing.
-        """
+        """Transaction timestamp. ``0`` if the date cannot be parsed."""
         try:
             return parse_date_string(self.date_text)
         except ValueError:
@@ -53,13 +49,13 @@ class TransactionPreview(FunPayObject, BaseModel):
 
 
 class TransactionInfo(FunPayObject, BaseModel):
-    """Represents a transaction info."""
+    """Transaction details."""
 
     status: TransactionStatus
     """Transaction status."""
 
     data: Mapping[str, str]
-    """Transaction data."""
+    """Transaction data by field name."""
 
     @field_validator('data', mode='before')
     @classmethod
@@ -70,21 +66,16 @@ class TransactionInfo(FunPayObject, BaseModel):
 
 
 class TransactionPreviewsBatch(FunPayObject, BaseModel):
-    """
-    Represents a single batch of transaction previews returned by FunPay.
-
-    This batch contains a portion of all available transaction previews (typically 25),
-    along with metadata required to fetch the next batch.
-    """
+    """Batch of up to 25 transactions."""
 
     transactions: tuple[TransactionPreview, ...]
-    """List of transaction previews included in this batch."""
+    """Transactions of the batch, from the newest to the oldest."""
 
     user_id: int | None
-    """ID of the user to whom all transactions in this batch belong."""
+    """ID of the user the transactions belong to."""
 
     filter: TransactionFilter | None
-    """Transactions filter applied to the current batch."""
+    """Filter that was applied while getting this batch."""
 
     @field_validator('filter', mode='before')
     @classmethod
@@ -101,15 +92,17 @@ class TransactionPreviewsBatch(FunPayObject, BaseModel):
 
     next_transaction_id: int | None
     """
-    ID of the next transaction to use as a cursor for pagination.
-
-    If present, this value should be included in the next request to fetch
-    the following batch of transaction previews.
-
-    If ``None``, there are no more transactions to load.
+    ID of the transaction that the next batch starts from. ``None`` if this is the last batch.
     """
 
     async def next_batch(self) -> TransactionPreviewsBatch:
+        """
+        Get the next batch of transactions with the same filter.
+
+        :return: :class:`~funpaybotengine.types.finances.TransactionPreviewsBatch` object with
+            transactions from the newest to the oldest.
+        :raises ValueError: If this is the last batch.
+        """
         if not self.next_transaction_id:
             raise ValueError('Last batch.')
 

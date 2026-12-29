@@ -1139,9 +1139,11 @@ msgstr "Объект :class:`~funpaybotengine.types.pages.order_page.OrderPage`.
 #: funpaybotengine.client.bot.Bot.get_sras_info_page:1
 #: funpaybotengine.methods.get_sras_info_page.GetSrasInfoPage:1 of
 msgid ""
-"Get the SRAS page with the seller rating restrictions of subcategories."
+"Get the SRAS page with the limits on the seller rating shown in "
+"subcategories."
 msgstr ""
-"Возвращает страницу SRAS с ограничениями подкатегорий по рейтингу продавца."
+"Возвращает страницу SRAS с ограничениями рейтинга продавца, который "
+"показывается в подкатегориях."
 
 #: funpaybotengine.client.bot.Bot.get_sras_info_page:3 of
 msgid "Uses :class:`~funpaybotengine.methods.GetSrasInfoPage`."
@@ -2012,10 +2014,9 @@ msgstr ""
 
 #: ../../source/api/methods/new_api/index.rst:10
 msgid ""
-"FunPay начал делать новый API ещё до редизайна, так что рано или поздно "
-"старый уйдёт в прошлое. Поэтому, если для вашей задачи уже есть метод в "
-"новом API, лучше сразу берите его. Тогда вам не придётся спешно "
-"переписывать код, когда старый API устареет: переход пройдёт незаметно."
+"FunPay начал делать новый API в предверии редизайна, так что рано или "
+"поздно старый перестанет работать. Поэтому, по возможности, используйте "
+"методы из нового API, чтобы переход после редизайна был простым."
 msgstr ""
 
 #: ../../source/api/methods/raise_offers.rst:2
@@ -2095,3 +2096,2947 @@ msgid ""
 "Базовые классы: :class:`~funpaybotengine.methods.FunPayJsonMethod`\\ "
 "[:py:class:`~funpaybotengine.types.withdraw.WithdrawCalcResult`]"
 msgstr ""
+
+#: ../../source/api/types/base.rst:2
+msgid "Базовые классы"
+msgstr ""
+
+#: funpaybotengine.types.base.FunPayObject:1 of
+msgid ""
+"Базовые классы: :py:class:`~funpaybotengine.base.BindableObject`, "
+":py:class:`~pydantic.main.BaseModel`"
+msgstr ""
+
+#: funpaybotengine.types.base.FunPayObject:1 of
+msgid "Base class for all objects received from FunPay."
+msgstr "Базовый класс для всех объектов, полученных от FunPay."
+
+#: funpaybotengine.types.base.FunPayObject.raw_source:1 of
+msgid "Raw source of the object, an HTML or JSON string."
+msgstr "Исходные данные объекта: строка с HTML или JSON."
+
+#: funpaybotengine.types.base.FunPayMutableObject:1
+#: funpaybotengine.types.calc.CalcResult:1
+#: funpaybotengine.types.calc.MethodResult:1
+#: funpaybotengine.types.categories.Category:1
+#: funpaybotengine.types.categories.Subcategory:1
+#: funpaybotengine.types.chat.Chat:1
+#: funpaybotengine.types.chat.PrivateChatInfo:1
+#: funpaybotengine.types.chat.PrivateChatPreview:1
+#: funpaybotengine.types.common.Achievement:1
+#: funpaybotengine.types.common.CurrentlyViewingOfferInfo:1
+#: funpaybotengine.types.common.MoneyValue:1
+#: funpaybotengine.types.common.RaiseOffersResponse:1
+#: funpaybotengine.types.common.UserBadge:1
+#: funpaybotengine.types.common.UserPreview:1
+#: funpaybotengine.types.common.UserRating:1
+#: funpaybotengine.types.common_page_elements.AppData:1
+#: funpaybotengine.types.common_page_elements.PageHeader:1
+#: funpaybotengine.types.common_page_elements.WebPush:1
+#: funpaybotengine.types.finances.TransactionInfo:1
+#: funpaybotengine.types.finances.TransactionPreview:1
+#: funpaybotengine.types.finances.TransactionPreviewsBatch:1
+#: funpaybotengine.types.messages.Message:1
+#: funpaybotengine.types.messages.MessageMeta:1
+#: funpaybotengine.types.offers.OfferPreview:1
+#: funpaybotengine.types.offers.OfferSeller:1
+#: funpaybotengine.types.orders.OrderPreview:1
+#: funpaybotengine.types.pages.base.FunPayPage:1
+#: funpaybotengine.types.reviews.Review:1
+#: funpaybotengine.types.reviews.ReviewsBatch:1
+#: funpaybotengine.types.updates.ActionResponse:1
+#: funpaybotengine.types.updates.ChatBookmarks:1
+#: funpaybotengine.types.updates.ChatCounter:1
+#: funpaybotengine.types.updates.ChatNode:1
+#: funpaybotengine.types.updates.NodeInfo:1
+#: funpaybotengine.types.updates.OrdersCounters:1
+#: funpaybotengine.types.updates.RunnerResponse:1
+#: funpaybotengine.types.withdraw.WithdrawCalcResult:1 of
+msgid ""
+"Базовые классы: :py:class:`~funpaybotengine.types.base.FunPayObject`, "
+":py:class:`~pydantic.main.BaseModel`"
+msgstr ""
+
+#: funpaybotengine.types.base.FunPayMutableObject:1 of
+msgid ""
+"Base class for FunPay objects that are meant to be changed, such as "
+":class:`~funpaybotengine.types.offers.OfferFields`."
+msgstr ""
+"Базовый класс для объектов FunPay, которые предназначены для изменения, "
+"например :class:`~funpaybotengine.types.offers.OfferFields`."
+
+#: ../../source/api/types/calc.rst:2
+msgid "Расчёт цены"
+msgstr ""
+
+#: funpaybotengine.types.calc.CalcResult:1 of
+msgid ""
+"Result of :class:`~funpaybotengine.methods.CalcLots` and "
+":class:`~funpaybotengine.methods.CalcChips`."
+msgstr ""
+"Результат :class:`~funpaybotengine.methods.CalcLots` и "
+":class:`~funpaybotengine.methods.CalcChips`."
+
+#: funpaybotengine.types.calc.CalcResult.methods:1 of
+msgid "Calculated prices, one for each payment method."
+msgstr "Рассчитанные цены, по одной для каждого способа оплаты."
+
+#: funpaybotengine.types.calc.CalcResult.min_price:1 of
+msgid "Minimum price, if FunPay returned it."
+msgstr "Минимальная цена, если FunPay её вернул."
+
+#: funpaybotengine.types.calc.CalcResult.error:1 of
+msgid "Error returned by FunPay, if any."
+msgstr "Ошибка, которую вернул FunPay, если она есть."
+
+#: funpaybotengine.types.calc.MethodResult:1 of
+msgid "Calculated offer price for one payment method."
+msgstr "Рассчитанная цена лота для одного способа оплаты."
+
+#: funpaybotengine.types.calc.MethodResult.name:1 of
+msgid "Payment method name."
+msgstr "Название способа оплаты."
+
+#: funpaybotengine.types.calc.MethodResult.price:1 of
+msgid "Calculated price."
+msgstr "Рассчитанная цена."
+
+#: funpaybotengine.types.calc.MethodResult.unit:1 of
+msgid "Currency character of the price."
+msgstr "Символ валюты цены."
+
+#: funpaybotengine.types.calc.MethodResult.pos:1 of
+msgid "Position of the payment method in the list."
+msgstr "Позиция способа оплаты в списке."
+
+#: funpaybotengine.types.calc.MethodResult.price_money_value:1 of
+msgid ""
+"Calculated price as a :class:`~funpaybotengine.types.common.MoneyValue` "
+"object."
+msgstr ""
+"Рассчитанная цена в виде объекта "
+":class:`~funpaybotengine.types.common.MoneyValue`."
+
+#: funpaybotengine.types.calc.MethodResult.currency:1 of
+msgid "Currency of the price."
+msgstr "Валюта цены."
+
+#: ../../source/api/types/categories.rst:2
+msgid "Категории"
+msgstr ""
+
+#: funpaybotengine.types.categories.Category:1 of
+msgid "Category (game) from the main page."
+msgstr "Категория (игра) с главной страницы."
+
+#: funpaybotengine.types.offers.OfferFields.category_id:1
+#: funpaybotengine.types.categories.Category.id:1
+#: funpaybotengine.types.new_api.order.OrderInfoGame.game_id:1
+#: funpaybotengine.types.pages.subcategory_page.SubcategoryPage.category_id:1
+#: of
+msgid "Category ID."
+msgstr "ID категории."
+
+#: funpaybotengine.types.categories.Category.name:1
+#: funpaybotengine.types.new_api.order.OrderInfoGame.name:1 of
+msgid "Category name."
+msgstr "Название категории."
+
+#: funpaybotengine.types.categories.Category.subcategories:1 of
+msgid "Subcategories of the category."
+msgstr "Подкатегории категории."
+
+#: funpaybotengine.types.categories.Category.location:1 of
+msgid ""
+"Location of the category, such as ``RU``. ``None`` if the category has no "
+"locations."
+msgstr ""
+"Регион категории, например ``RU``. ``None``, если у категории нет регионов."
+
+#: funpaybotengine.types.categories.Category.full_name:1 of
+msgid "Category name with the location, if there is one."
+msgstr "Название категории с регионом, если он есть."
+
+#: funpaybotengine.types.categories.Subcategory:1 of
+msgid "Subcategory."
+msgstr "Подкатегория."
+
+#: funpaybotengine.types.categories.Subcategory.id:4 of
+msgid ""
+"IDs are unique only within a subcategory type. A common (``lots``) "
+"subcategory and a currency (``chips``) subcategory may have the same ID."
+msgstr ""
+"ID уникальны только в пределах одного типа подкатегорий. У обычной "
+"подкатегории (``lots``) и подкатегории с игровой валютой (``chips``) может "
+"быть одинаковый ID."
+
+#: funpaybotengine.types.categories.Subcategory.name:1
+#: funpaybotengine.types.new_api.order.OrderInfoChip.name:1
+#: funpaybotengine.types.new_api.order.OrderInfoNode.name:1 of
+msgid "Subcategory name."
+msgstr "Название подкатегории."
+
+#: funpaybotengine.types.categories.Subcategory.offers_amount:1 of
+msgid ""
+"Number of offers in the subcategory. Available only on the subcategory "
+"page."
+msgstr ""
+"Количество лотов в подкатегории. Доступно только на странице подкатегории."
+
+#: ../../source/api/types/chat.rst:2
+msgid "Чаты"
+msgstr ""
+
+#: funpaybotengine.types.chat.Chat:1 of
+msgid "Chat."
+msgstr "Чат."
+
+#: funpaybotengine.types.chat.Chat.id:1 of
+msgid "Chat ID. ``None`` if the request was anonymous."
+msgstr "ID чата. ``None``, если запрос был анонимным."
+
+#: funpaybotengine.types.chat.Chat.name:1 of
+msgid "Chat name. ``None`` if the request was anonymous."
+msgstr "Название чата. ``None``, если запрос был анонимным."
+
+#: funpaybotengine.types.chat.Chat.interlocutor:1 of
+msgid "Interlocutor preview. Available only in private chats."
+msgstr "Превью собеседника. Доступно только в личных чатах."
+
+#: funpaybotengine.types.chat.Chat.is_notifications_enabled:1 of
+msgid "Whether notifications are enabled. Available only in private chats."
+msgstr "Включены ли уведомления. Доступно только в личных чатах."
+
+#: funpaybotengine.types.chat.Chat.is_blocked:1 of
+msgid "Whether the chat is blocked. Available only in private chats."
+msgstr "Заблокирован ли чат. Доступно только в личных чатах."
+
+#: funpaybotengine.types.chat.Chat.history:1 of
+msgid ""
+"Last messages of the chat, up to 50 in a private chat and up to 25 in a "
+"public one."
+msgstr "Последние сообщения чата: до 50 в личном чате и до 25 в публичном."
+
+#: funpaybotengine.types.chat.PrivateChatPreview:1 of
+msgid "Private chat preview."
+msgstr "Превью личного чата."
+
+#: funpaybotengine.types.chat.PrivateChatPreview.is_unread:1 of
+msgid "Whether the chat has unread messages."
+msgstr "Есть ли в чате непрочитанные сообщения."
+
+#: funpaybotengine.types.chat.PrivateChatPreview.username:1 of
+msgid "Username of the interlocutor (chat name)."
+msgstr "Имя собеседника (название чата)."
+
+#: funpaybotengine.types.chat.PrivateChatPreview.avatar_url:1 of
+msgid "URL of the interlocutor avatar."
+msgstr "Ссылка на аватар собеседника."
+
+#: funpaybotengine.types.chat.PrivateChatPreview.last_message_id:1 of
+msgid "ID of the last message."
+msgstr "ID последнего сообщения."
+
+#: funpaybotengine.types.chat.PrivateChatPreview.last_read_message_id:1 of
+msgid "ID of the last message read by the current user."
+msgstr "ID последнего сообщения, прочитанного текущим пользователем."
+
+#: funpaybotengine.types.chat.PrivateChatPreview.last_message_preview:1 of
+msgid "Text of the last message, truncated to 250 characters."
+msgstr "Текст последнего сообщения, обрезанный до 250 символов."
+
+#: funpaybotengine.types.chat.PrivateChatPreview.last_message_preview:3 of
+msgid ""
+"An image is replaced with a word in the page language, such as ``Image``."
+msgstr ""
+"Вместо изображения указано слово на языке страницы, например "
+"``Изображение``."
+
+#: funpaybotengine.types.chat.PrivateChatPreview.last_message_time_text:1 of
+msgid "Time of the last message."
+msgstr "Время последнего сообщения."
+
+#: funpaybotengine.types.chat.PrivateChatPreview.last_message_time_text:3 of
+msgid ""
+"It is ``HH:MM`` for today, a word in the page language, such as "
+"``Yesterday``, for yesterday and ``DD.MM`` for earlier days."
+msgstr ""
+"Для сегодняшних сообщений это ``HH:MM``, для вчерашних — слово на языке "
+"страницы, например ``Вчера``, для более ранних — ``DD.MM``."
+
+#: funpaybotengine.types.chat.PrivateChatInfo:1 of
+msgid "Information about the interlocutor in a private chat."
+msgstr "Информация о собеседнике в личном чате."
+
+#: funpaybotengine.types.chat.PrivateChatInfo.registration_date_text:1 of
+msgid "Registration date of the interlocutor (as human-readable text)."
+msgstr "Дата регистрации собеседника (в виде текста)."
+
+#: funpaybotengine.types.chat.PrivateChatInfo.language:1 of
+msgid "Language of the interlocutor. ``None`` unless the language is English."
+msgstr "Язык собеседника. ``None``, если это не английский."
+
+#: funpaybotengine.types.chat.PrivateChatInfo.currently_viewing_offer:1 of
+msgid "Offer that the interlocutor is currently viewing."
+msgstr "Лот, который сейчас просматривает собеседник."
+
+#: funpaybotengine.types.chat.PrivateChatInfo.registration_timestamp:1 of
+msgid ""
+"Registration timestamp of the interlocutor. ``0`` if the date cannot be "
+"parsed."
+msgstr ""
+"Время регистрации собеседника в формате Unix timestamp. ``0``, если дату не"
+" удалось распознать."
+
+#: ../../source/api/types/common.rst:2
+msgid "Общие типы"
+msgstr ""
+
+#: funpaybotengine.types.common.MoneyValue:1 of
+msgid "Amount of money in some currency."
+msgstr "Сумма денег в какой-либо валюте."
+
+#: funpaybotengine.types.common.MoneyValue.value:1
+#: funpaybotengine.types.new_api.account.AccountBalance.amount:1 of
+msgid "Amount of money."
+msgstr "Сумма денег."
+
+#: funpaybotengine.types.common.MoneyValue.character:1 of
+msgid "Currency character, such as ``'$'``, ``'€'``, ``'₽'`` or ``'¤'``."
+msgstr "Символ валюты, например ``'$'``, ``'€'``, ``'₽'`` или ``'¤'``."
+
+#: funpaybotengine.types.common.MoneyValue.currency:1 of
+msgid "Currency of the amount."
+msgstr "Валюта суммы."
+
+#: funpaybotengine.types.common.UserPreview:1 of
+msgid "User preview."
+msgstr "Превью пользователя."
+
+#: funpaybotengine.types.common.UserPreview.username:1
+#: funpaybotengine.types.new_api.account.Account.username:1
+#: funpaybotengine.types.new_api.order.OrderInfoCounterparty.name:1
+#: funpaybotengine.types.pages.profile_page.ProfilePage.username:1 of
+msgid "Username."
+msgstr "Имя пользователя."
+
+#: funpaybotengine.types.common.UserPreview.online:1
+#: funpaybotengine.types.pages.profile_page.ProfilePage.online:1 of
+msgid "Whether the user is online."
+msgstr "Находится ли пользователь в сети."
+
+#: funpaybotengine.types.common.UserPreview.banned:1
+#: funpaybotengine.types.pages.profile_page.ProfilePage.banned:1 of
+msgid "Whether the user is banned."
+msgstr "Заблокирован ли пользователь."
+
+#: funpaybotengine.types.common.UserPreview.status_text:1
+#: funpaybotengine.types.pages.profile_page.ProfilePage.status_text:1 of
+msgid "Status text, such as the time when the user was last online."
+msgstr ""
+"Текст статуса, например время, когда пользователь последний раз был в сети."
+
+#: funpaybotengine.types.common.UserPreview.avatar_url:1
+#: funpaybotengine.types.pages.profile_page.ProfilePage.avatar_url:1 of
+msgid "URL of the user avatar."
+msgstr "Ссылка на аватар пользователя."
+
+#: funpaybotengine.types.common.UserBadge:1 of
+msgid "User badge, such as the badge of the support or of a banned user."
+msgstr ""
+"Значок пользователя, например значок поддержки или заблокированного "
+"пользователя."
+
+#: funpaybotengine.types.common.UserBadge.text:1 of
+msgid "Badge text."
+msgstr "Текст значка."
+
+#: funpaybotengine.types.common.UserBadge.css_class:1 of
+msgid "Full CSS class of the badge."
+msgstr "Полный CSS-класс значка."
+
+#: funpaybotengine.types.common.UserBadge.css_class:3 of
+msgid ""
+"It may include additional modifiers, so the badge type should be checked "
+"with :attr:`~funpaybotengine.types.common.UserBadge.type`."
+msgstr ""
+"В нём могут быть дополнительные модификаторы, поэтому тип значка следует "
+"проверять через :attr:`~funpaybotengine.types.common.UserBadge.type`."
+
+#: funpaybotengine.types.common.UserBadge.type:1 of
+msgid "Badge type."
+msgstr "Тип значка."
+
+#: funpaybotengine.types.common.UserRating:1 of
+msgid "Full rating of a user."
+msgstr "Полный рейтинг пользователя."
+
+#: funpaybotengine.types.common.UserRating.stars:1 of
+msgid "Average number of stars, if available."
+msgstr "Среднее количество звёзд, если оно доступно."
+
+#: funpaybotengine.types.common.UserRating.reviews_amount:1
+#: funpaybotengine.types.new_api.account.Account.review_count:1
+#: funpaybotengine.types.offers.OfferSeller.reviews_amount:1 of
+msgid "Number of reviews."
+msgstr "Количество отзывов."
+
+#: funpaybotengine.types.common.UserRating.five_star_reviews_percentage:1 of
+msgid "Percentage of five-star reviews."
+msgstr "Процент отзывов с оценкой 5."
+
+#: funpaybotengine.types.common.UserRating.four_star_reviews_percentage:1 of
+msgid "Percentage of four-star reviews."
+msgstr "Процент отзывов с оценкой 4."
+
+#: funpaybotengine.types.common.UserRating.three_star_reviews_percentage:1 of
+msgid "Percentage of three-star reviews."
+msgstr "Процент отзывов с оценкой 3."
+
+#: funpaybotengine.types.common.UserRating.two_star_reviews_percentage:1 of
+msgid "Percentage of two-star reviews."
+msgstr "Процент отзывов с оценкой 2."
+
+#: funpaybotengine.types.common.UserRating.one_star_reviews_percentage:1 of
+msgid "Percentage of one-star reviews."
+msgstr "Процент отзывов с оценкой 1."
+
+#: funpaybotengine.types.common.Achievement:1 of
+msgid "User achievement."
+msgstr "Достижение пользователя."
+
+#: funpaybotengine.types.common.Achievement.css_class:1 of
+msgid "Full CSS class of the achievement."
+msgstr "Полный CSS-класс достижения."
+
+#: funpaybotengine.types.common.Achievement.text:1 of
+msgid "Achievement text."
+msgstr "Текст достижения."
+
+#: funpaybotengine.types.common.CurrentlyViewingOfferInfo:1 of
+msgid "Offer that a user is currently viewing."
+msgstr "Лот, который сейчас просматривает пользователь."
+
+#: funpaybotengine.types.common.CurrentlyViewingOfferInfo.id:1
+#: funpaybotengine.types.offers.OfferPreview.id:1 of
+msgid "Offer ID."
+msgstr "ID лота."
+
+#: funpaybotengine.types.common.CurrentlyViewingOfferInfo.title:1 of
+msgid "Offer title."
+msgstr "Название лота."
+
+#: funpaybotengine.types.common.RaiseOffersResponse:1 of
+msgid "Result of :class:`~funpaybotengine.methods.RaiseOffers`."
+msgstr "Результат :class:`~funpaybotengine.methods.RaiseOffers`."
+
+#: funpaybotengine.types.common.RaiseOffersResponse.error:1 of
+msgid "Whether an error occurred while raising the offers."
+msgstr "Произошла ли ошибка при поднятии лотов."
+
+#: funpaybotengine.types.common.RaiseOffersResponse.msg:1 of
+msgid "Status message."
+msgstr "Сообщение о результате."
+
+#: funpaybotengine.types.common.RaiseOffersResponse.wait:1 of
+msgid "Number of seconds until the next raise is available."
+msgstr "Количество секунд до следующего поднятия."
+
+#: funpaybotengine.types.common.RaiseOffersResponse.unlock_at:1 of
+msgid "Time when the next raise is available, in the ISO 8601 format."
+msgstr "Время, когда будет доступно следующее поднятие, в формате ISO 8601."
+
+#: funpaybotengine.types.common.RaiseOffersResponse.unlock_at_datetime:1 of
+msgid ""
+"Time when the next raise is available, as a :class:`~datetime.datetime` "
+"object."
+msgstr ""
+"Время, когда будет доступно следующее поднятие, в виде объекта "
+":class:`~datetime.datetime`."
+
+#: funpaybotengine.types.common.DetailedUserBalance:1
+#: funpaybotengine.types.common.PaymentOption:1
+#: funpaybotengine.types.new_api.account.Account:1
+#: funpaybotengine.types.new_api.account.AccountAvatar:1
+#: funpaybotengine.types.new_api.account.AccountBalance:1
+#: funpaybotengine.types.new_api.account.AccountBan:1
+#: funpaybotengine.types.new_api.account.AccountDeal:1
+#: funpaybotengine.types.new_api.account.AccountSession:1
+#: funpaybotengine.types.new_api.account.GetAccountAPIResponse:1
+#: funpaybotengine.types.new_api.order.GetOrdersAPIResponse:1
+#: funpaybotengine.types.new_api.order.OrderInfo:1
+#: funpaybotengine.types.new_api.order.OrderInfoChat:1
+#: funpaybotengine.types.new_api.order.OrderInfoChip:1
+#: funpaybotengine.types.new_api.order.OrderInfoCounterparty:1
+#: funpaybotengine.types.new_api.order.OrderInfoGame:1
+#: funpaybotengine.types.new_api.order.OrderInfoNode:1
+#: funpaybotengine.types.new_api.order.OrderInfoReview:1
+#: funpaybotengine.types.new_api.order.OrderInfoSecret:1
+#: funpaybotengine.types.new_api.order.OrderInfoSection:1
+#: funpaybotengine.types.new_api.order.OrderInfoServer:1
+#: funpaybotengine.types.new_api.order.OrderInfoSide:1
+#: funpaybotengine.types.new_api.order.OrderInfoTypeData:1
+#: funpaybotengine.types.orders.OrderPreviewsBatch:1
+#: funpaybotengine.types.settings.Settings:1
+#: funpaybotengine.types.sras.SrasSectionRestriction:1 of
+msgid "Базовые классы: :py:class:`~funpaybotengine.types.base.FunPayObject`"
+msgstr ""
+
+#: funpaybotengine.types.common.PaymentOption:1 of
+msgid "Payment option of an offer."
+msgstr "Вариант оплаты лота."
+
+#: funpaybotengine.types.common.PaymentOption.id:1 of
+msgid "Payment option ID."
+msgstr "ID варианта оплаты."
+
+#: funpaybotengine.types.common.PaymentOption.title:1 of
+msgid "Payment option title."
+msgstr "Название варианта оплаты."
+
+#: funpaybotengine.types.common.PaymentOption.price:1 of
+msgid "Offer price for this payment option."
+msgstr "Цена лота для этого варианта оплаты."
+
+#: funpaybotengine.types.common.PaymentOption.factors:1
+#: funpaybotengine.types.updates.ChatNode.has_history:1
+#: funpaybotengine.types.updates.NodeInfo.silent:1 of
+msgid "Purpose is unknown."
+msgstr "Назначение неизвестно."
+
+#: funpaybotengine.types.common.DetailedUserBalance:1 of
+msgid "User balance in each currency."
+msgstr "Баланс пользователя в каждой валюте."
+
+#: funpaybotengine.types.common.DetailedUserBalance.total_rub:1 of
+msgid "Total RUB balance."
+msgstr "Общий баланс в RUB."
+
+#: funpaybotengine.types.common.DetailedUserBalance.withdrawable_rub:1 of
+msgid "RUB balance available for withdrawal."
+msgstr "Баланс в RUB, доступный для вывода."
+
+#: funpaybotengine.types.common.DetailedUserBalance.total_usd:1 of
+msgid "Total USD balance."
+msgstr "Общий баланс в USD."
+
+#: funpaybotengine.types.common.DetailedUserBalance.withdrawable_usd:1 of
+msgid "USD balance available for withdrawal."
+msgstr "Баланс в USD, доступный для вывода."
+
+#: funpaybotengine.types.common.DetailedUserBalance.total_eur:1 of
+msgid "Total EUR balance."
+msgstr "Общий баланс в EUR."
+
+#: funpaybotengine.types.common.DetailedUserBalance.withdrawable_eur:1 of
+msgid "EUR balance available for withdrawal."
+msgstr "Баланс в EUR, доступный для вывода."
+
+#: ../../source/api/types/common_page_elements.rst:2
+msgid "Элементы страниц"
+msgstr ""
+
+#: funpaybotengine.types.common_page_elements.PageHeader:1 of
+msgid "Header of a FunPay page."
+msgstr "Шапка страницы FunPay."
+
+#: funpaybotengine.types.common_page_elements.PageHeader:3 of
+msgid ""
+"All fields that may be ``None`` are ``None`` if the request was anonymous."
+msgstr ""
+"Если запрос был анонимным, все поля, которые могут быть ``None``, равны "
+"``None``."
+
+#: funpaybotengine.types.common_page_elements.AppData.user_id:1
+#: funpaybotengine.types.common_page_elements.PageHeader.user_id:1 of
+msgid "ID of the current user."
+msgstr "ID текущего пользователя."
+
+#: funpaybotengine.types.common_page_elements.PageHeader.username:1 of
+msgid "Username of the current user."
+msgstr "Имя текущего пользователя."
+
+#: funpaybotengine.types.common_page_elements.PageHeader.avatar_url:1 of
+msgid "URL of the current user avatar."
+msgstr "Ссылка на аватар текущего пользователя."
+
+#: funpaybotengine.types.common_page_elements.PageHeader.language:1 of
+msgid "Page language."
+msgstr "Язык страницы."
+
+#: funpaybotengine.types.common_page_elements.PageHeader.currency:1 of
+msgid "Page currency."
+msgstr "Валюта страницы."
+
+#: funpaybotengine.types.common_page_elements.PageHeader.purchases:1 of
+msgid "Number of active purchases. ``None`` if the page does not show it."
+msgstr "Количество активных покупок. ``None``, если на странице его нет."
+
+#: funpaybotengine.types.common_page_elements.PageHeader.sales:1 of
+msgid "Number of active sales. ``None`` if the page does not show it."
+msgstr "Количество активных продаж. ``None``, если на странице его нет."
+
+#: funpaybotengine.types.common_page_elements.PageHeader.chats:1 of
+msgid "Number of unread chats. ``None`` if the page does not show it."
+msgstr "Количество непрочитанных чатов. ``None``, если на странице его нет."
+
+#: funpaybotengine.types.common_page_elements.PageHeader.balance:1
+#: funpaybotengine.types.pages.offer_page.OfferPage.user_balance:1 of
+msgid "Balance of the current user."
+msgstr "Баланс текущего пользователя."
+
+#: funpaybotengine.types.common_page_elements.PageHeader.sales_available:1 of
+msgid "Whether the page shows the number of active sales."
+msgstr "Указано ли на странице количество активных продаж."
+
+#: funpaybotengine.types.common_page_elements.PageHeader.logout_token:1 of
+msgid "Logout token. Used by :class:`~funpaybotengine.methods.Logout`."
+msgstr ""
+"Токен для выхода из аккаунта. Используется в "
+":class:`~funpaybotengine.methods.Logout`."
+
+#: funpaybotengine.types.common_page_elements.AppData:1 of
+msgid "App data of a FunPay page."
+msgstr "Данные приложения со страницы FunPay."
+
+#: funpaybotengine.types.common_page_elements.AppData.locale:1 of
+msgid "Locale of the current user."
+msgstr "Локаль текущего пользователя."
+
+#: funpaybotengine.types.common_page_elements.AppData.csrf_token:1
+#: funpaybotengine.types.new_api.account.AccountSession.csrf_token:1 of
+msgid "CSRF token."
+msgstr "CSRF-токен."
+
+#: funpaybotengine.types.common_page_elements.AppData.webpush:1 of
+msgid "WebPush settings."
+msgstr "Настройки WebPush."
+
+#: funpaybotengine.types.common_page_elements.WebPush:1 of
+msgid "WebPush settings from the app data."
+msgstr "Настройки WebPush из данных приложения."
+
+#: funpaybotengine.types.common_page_elements.WebPush.app:1 of
+msgid "App ID."
+msgstr "ID приложения."
+
+#: funpaybotengine.types.common_page_elements.WebPush.enabled:1 of
+msgid "Whether WebPush is enabled."
+msgstr "Включён ли WebPush."
+
+#: funpaybotengine.types.common_page_elements.WebPush.hwid_required:1 of
+msgid "Whether HWID is required."
+msgstr "Требуется ли HWID."
+
+#: ../../source/api/types/enums.rst:2
+msgid "Перечисления"
+msgstr ""
+
+#: funpayparsers.types.enums.Currency:1 of
+msgid "Currencies enumeration."
+msgstr "Валюты."
+
+#: funpaybotengine.types.enums.Currency.UNKNOWN:1 of
+msgid "Unknown currency. Just in case, for future FunPay updates."
+msgstr "Неизвестная валюта. На случай будущих обновлений FunPay."
+
+#: funpayparsers.types.enums.Language:1 of
+msgid "Page languages enumeration."
+msgstr "Языки страниц."
+
+#: funpayparsers.types.enums.SubcategoryType:1 of
+msgid "Subcategory types enumerations."
+msgstr "Типы подкатегорий."
+
+#: funpaybotengine.types.enums.SubcategoryType.OFFERS:1 of
+msgid "Common lots."
+msgstr "Обычные лоты."
+
+#: funpaybotengine.types.enums.SubcategoryType.CHIPS:1 of
+msgid "Currency lots (/chips/)."
+msgstr "Лоты с игровой валютой (/chips/)."
+
+#: funpaybotengine.types.enums.SubcategoryType.UNKNOWN:1 of
+msgid "Unknown type. Just in case, for future FunPay updates."
+msgstr "Неизвестный тип. На случай будущих обновлений FunPay."
+
+#: funpayparsers.types.enums.OrderStatus:1 of
+msgid "Order statuses enumeration."
+msgstr "Статусы заказов."
+
+#: funpayparsers.types.enums.OrderStatus:3 of
+msgid "Each value is a css class, that identifies order status."
+msgstr "Каждому статусу соответствует CSS-класс, по которому он определяется."
+
+#: funpaybotengine.types.enums.OrderStatus.PAID:1 of
+msgid "Paid, but not COMPLETED order."
+msgstr "Заказ оплачен, но ещё не закрыт."
+
+#: funpaybotengine.types.enums.OrderStatus.COMPLETED:1 of
+msgid "Completed order."
+msgstr "Заказ закрыт."
+
+#: funpaybotengine.types.enums.OrderStatus.REFUNDED:1 of
+msgid "Refunded order."
+msgstr "Деньги за заказ возвращены."
+
+#: funpaybotengine.types.enums.OrderStatus.UNKNOWN:1 of
+msgid "Unknown status. Just in case, for future FunPay updates."
+msgstr "Неизвестный статус. На случай будущих обновлений FunPay."
+
+#: funpaybotengine.types.enums.OrderType:1 of
+msgid "Order types from the point of view of the account."
+msgstr "Типы заказов с точки зрения аккаунта."
+
+#: funpaybotengine.types.enums.OrderType.SALE:1 of
+msgid "The account is the seller."
+msgstr "Аккаунт является продавцом."
+
+#: funpaybotengine.types.enums.OrderType.PURCHASE:1 of
+msgid "The account is the buyer."
+msgstr "Аккаунт является покупателем."
+
+#: funpaybotengine.types.enums.OrderType.UNKNOWN:1 of
+msgid "Unknown type."
+msgstr "Неизвестный тип."
+
+#: funpayparsers.types.enums.TransactionStatus:1 of
+msgid "Transaction statuses enumeration."
+msgstr "Статусы транзакций."
+
+#: funpaybotengine.types.enums.TransactionStatus.PENDING:1 of
+msgid "Pending transaction."
+msgstr "Транзакция ожидает выполнения."
+
+#: funpaybotengine.types.enums.TransactionStatus.COMPLETED:1 of
+msgid "Completed transaction."
+msgstr "Транзакция завершена."
+
+#: funpaybotengine.types.enums.TransactionStatus.CANCELLED:1 of
+msgid "Cancelled transaction."
+msgstr "Транзакция отменена."
+
+#: funpaybotengine.types.enums.TransactionStatus.UNKNOWN:1 of
+msgid "Unknown transaction status. Just in case, for future FunPay updates."
+msgstr "Неизвестный статус транзакции. На случай будущих обновлений FunPay."
+
+#: funpaybotengine.types.enums.TransactionFilter:1 of
+msgid "Transaction types to filter the transaction list by."
+msgstr "Типы транзакций, по которым можно отфильтровать список транзакций."
+
+#: funpaybotengine.types.enums.TransactionFilter.ALL:1 of
+msgid "All transactions."
+msgstr "Все транзакции."
+
+#: funpaybotengine.types.enums.TransactionFilter.PAYMENT:1 of
+msgid "Payment transactions."
+msgstr "Пополнения."
+
+#: funpaybotengine.types.enums.TransactionFilter.WITHDRAW:1 of
+msgid "Withdrawal transactions."
+msgstr "Выводы средств."
+
+#: funpaybotengine.types.enums.TransactionFilter.ORDER:1 of
+msgid "Order-related transactions."
+msgstr "Транзакции, связанные с заказами."
+
+#: funpaybotengine.types.enums.TransactionFilter.OTHER:1 of
+msgid "Other transactions."
+msgstr "Остальные транзакции."
+
+#: funpayparsers.types.enums.PaymentMethod:1 of
+msgid "Enumeration of payment methods (withdrawal / deposit types)."
+msgstr "Способы оплаты (вывода и пополнения)."
+
+#: funpayparsers.types.enums.PaymentMethod:3 of
+msgid "Based on:"
+msgstr "Источники:"
+
+#: funpayparsers.types.enums.PaymentMethod:4 of
+msgid "Sprites: https://funpay.com/16/img/layout/sprites.min.png"
+msgstr "Спрайты: https://funpay.com/16/img/layout/sprites.min.png"
+
+#: funpayparsers.types.enums.PaymentMethod:5 of
+msgid ""
+"(resized to 405px in auto mode) - CSS: https://funpay.com/687/css/main.css"
+msgstr ""
+"(с размером 405px в режиме auto) - CSS: https://funpay.com/687/css/main.css"
+
+#: funpaybotengine.types.enums.PaymentMethod.QIWI:1 of
+msgid "Qiwi wallett payment method."
+msgstr "Способ оплаты «Кошелёк Qiwi»."
+
+#: funpaybotengine.types.enums.PaymentMethod.QIWI:3 of
+msgid "Sprite coords (see ``PaymentMethod`` doc-string): ``x=345, y=94``."
+msgstr "Координаты спрайта (см. описание ``PaymentMethod``): ``x=345, y=94``."
+
+#: funpaybotengine.types.enums.PaymentMethod.YANDEX:1 of
+msgid "Yandex payment method."
+msgstr "Способ оплаты Yandex."
+
+#: funpaybotengine.types.enums.PaymentMethod.YANDEX:3 of
+msgid "Sprite coords (see ``PaymentMethod`` doc-string): ``x=345, y=34``."
+msgstr "Координаты спрайта (см. описание ``PaymentMethod``): ``x=345, y=34``."
+
+#: funpaybotengine.types.enums.PaymentMethod.FPS:1 of
+msgid "FPS (what) payment method."
+msgstr "Способ оплаты FPS (СБП)."
+
+#: funpaybotengine.types.enums.PaymentMethod.FPS:3 of
+msgid "Sprite coords (see ``PaymentMethod`` doc-string): ``x=345, y=364``."
+msgstr "Координаты спрайта (см. описание ``PaymentMethod``): ``x=345, y=364``."
+
+#: funpaybotengine.types.enums.PaymentMethod.WEBMONEY_WME:1 of
+msgid "WebMoney WME payment method."
+msgstr "Способ оплаты WebMoney WME."
+
+#: funpaybotengine.types.enums.PaymentMethod.WEBMONEY_UNKNOWN:3
+#: funpaybotengine.types.enums.PaymentMethod.WEBMONEY_WME:3
+#: funpaybotengine.types.enums.PaymentMethod.WEBMONEY_WMP:3
+#: funpaybotengine.types.enums.PaymentMethod.WEBMONEY_WMR:3
+#: funpaybotengine.types.enums.PaymentMethod.WEBMONEY_WMZ:3 of
+msgid "Sprite coords (see ``PaymentMethod`` doc-string): ``x=345, y=64``."
+msgstr "Координаты спрайта (см. описание ``PaymentMethod``): ``x=345, y=64``."
+
+#: funpaybotengine.types.enums.PaymentMethod.WEBMONEY_WMP:1 of
+msgid "WebMoney WMP payment method."
+msgstr "Способ оплаты WebMoney WMP."
+
+#: funpaybotengine.types.enums.PaymentMethod.WEBMONEY_WMR:1 of
+msgid "WebMoney WMR payment method."
+msgstr "Способ оплаты WebMoney WMR."
+
+#: funpaybotengine.types.enums.PaymentMethod.WEBMONEY_WMZ:1 of
+msgid "WebMoney WMZ payment method."
+msgstr "Способ оплаты WebMoney WMZ."
+
+#: funpaybotengine.types.enums.PaymentMethod.WEBMONEY_UNKNOWN:1 of
+msgid "WebMoney unknown type."
+msgstr "WebMoney неизвестного типа."
+
+#: funpaybotengine.types.enums.PaymentMethod.CARD_RUB:1 of
+msgid "Card RUB payment method."
+msgstr "Способ оплаты Card RUB."
+
+#: funpaybotengine.types.enums.PaymentMethod.CARD_EUR:3
+#: funpaybotengine.types.enums.PaymentMethod.CARD_RUB:3
+#: funpaybotengine.types.enums.PaymentMethod.CARD_UAH:3
+#: funpaybotengine.types.enums.PaymentMethod.CARD_UNKNOWN:3
+#: funpaybotengine.types.enums.PaymentMethod.CARD_USD:3 of
+msgid "Sprite coords (see ``PaymentMethod`` doc-string): ``x=345, y=4``."
+msgstr "Координаты спрайта (см. описание ``PaymentMethod``): ``x=345, y=4``."
+
+#: funpaybotengine.types.enums.PaymentMethod.CARD_USD:1 of
+msgid "Card USD payment method."
+msgstr "Способ оплаты Card USD."
+
+#: funpaybotengine.types.enums.PaymentMethod.CARD_EUR:1 of
+msgid "Card EUR payment method."
+msgstr "Способ оплаты Card EUR."
+
+#: funpaybotengine.types.enums.PaymentMethod.CARD_UAH:1 of
+msgid "Card UAH payment method."
+msgstr "Способ оплаты Card UAH."
+
+#: funpaybotengine.types.enums.PaymentMethod.CARD_UNKNOWN:1 of
+msgid "Unknown card, maybe it will added soon."
+msgstr "Неизвестная карта. Возможно, она будет добавлена позже."
+
+#: funpaybotengine.types.enums.PaymentMethod.MOBILE:1 of
+msgid "Mobile payment method."
+msgstr "Оплата с мобильного телефона."
+
+#: funpaybotengine.types.enums.PaymentMethod.MOBILE:3 of
+msgid "Sprite coords (see ``PaymentMethod`` doc-string): ``x=345, y=124``."
+msgstr "Координаты спрайта (см. описание ``PaymentMethod``): ``x=345, y=124``."
+
+#: funpaybotengine.types.enums.PaymentMethod.APPLE:1 of
+msgid "Apple Pay payment method."
+msgstr "Способ оплаты Apple Pay."
+
+#: funpaybotengine.types.enums.PaymentMethod.APPLE:3 of
+msgid "Sprite coords (see ``PaymentMethod`` doc-string): ``x=345, y=154``."
+msgstr "Координаты спрайта (см. описание ``PaymentMethod``): ``x=345, y=154``."
+
+#: funpaybotengine.types.enums.PaymentMethod.MASTERCARD:1 of
+msgid "MasterCard payment method."
+msgstr "Способ оплаты MasterCard."
+
+#: funpaybotengine.types.enums.PaymentMethod.MASTERCARD:3 of
+msgid "Sprite coords (see ``PaymentMethod`` doc-string): ``x=345, y=274``."
+msgstr "Координаты спрайта (см. описание ``PaymentMethod``): ``x=345, y=274``."
+
+#: funpaybotengine.types.enums.PaymentMethod.VISA:1 of
+msgid "Visa payment method."
+msgstr "Способ оплаты Visa."
+
+#: funpaybotengine.types.enums.PaymentMethod.VISA:3 of
+msgid "Sprite coords (see ``PaymentMethod`` doc-string): ``x=345, y=304``."
+msgstr "Координаты спрайта (см. описание ``PaymentMethod``): ``x=345, y=304``."
+
+#: funpaybotengine.types.enums.PaymentMethod.GOOGLE:1 of
+msgid "Google Pay payment method."
+msgstr "Способ оплаты Google Pay."
+
+#: funpaybotengine.types.enums.PaymentMethod.GOOGLE:3 of
+msgid "Sprite coords (see ``PaymentMethod`` doc-string): ``x=345, y=244``."
+msgstr "Координаты спрайта (см. описание ``PaymentMethod``): ``x=345, y=244``."
+
+#: funpaybotengine.types.enums.PaymentMethod.FUNPAY:1 of
+msgid "FunPay balance payment method."
+msgstr "Оплата с баланса FunPay."
+
+#: funpaybotengine.types.enums.PaymentMethod.FUNPAY:3 of
+msgid ""
+"You can pay from your balance if the funds remain on your balance for 48 "
+"hours from the moment of receipt, or if you have an instant withdraw."
+msgstr ""
+"С баланса можно оплатить, если средства находятся на нём 48 часов с момента"
+" поступления или если доступен мгновенный вывод."
+
+#: funpaybotengine.types.enums.PaymentMethod.FUNPAY:6 of
+msgid "Sprite coords (see ``PaymentMethod`` doc-string): ``x=345, y=214``."
+msgstr "Координаты спрайта (см. описание ``PaymentMethod``): ``x=345, y=214``."
+
+#: funpaybotengine.types.enums.PaymentMethod.LITECOIN:1 of
+msgid "Litecoin (LTC) payment method."
+msgstr "Способ оплаты Litecoin (LTC)."
+
+#: funpaybotengine.types.enums.PaymentMethod.LITECOIN:3 of
+msgid "Sprite coords (see ``PaymentMethod`` doc-string): ``x=375, y=4``."
+msgstr "Координаты спрайта (см. описание ``PaymentMethod``): ``x=375, y=4``."
+
+#: funpaybotengine.types.enums.PaymentMethod.BINANCE:1 of
+msgid "Binance generic payment method."
+msgstr "Способ оплаты Binance (общий)."
+
+#: funpaybotengine.types.enums.PaymentMethod.BINANCE:3
+#: funpaybotengine.types.enums.PaymentMethod.BINANCE_USDC:3
+#: funpaybotengine.types.enums.PaymentMethod.BINANCE_USDT:3 of
+msgid "Sprite coords (see ``PaymentMethod`` doc-string): ``x=375, y=34``."
+msgstr "Координаты спрайта (см. описание ``PaymentMethod``): ``x=375, y=34``."
+
+#: funpaybotengine.types.enums.PaymentMethod.BINANCE_USDT:1 of
+msgid "Binance USDT payment method."
+msgstr "Способ оплаты Binance USDT."
+
+#: funpaybotengine.types.enums.PaymentMethod.BINANCE_USDC:1 of
+msgid "Binance USDC payment method."
+msgstr "Способ оплаты Binance USDC."
+
+#: funpaybotengine.types.enums.PaymentMethod.PAYPAL:1 of
+msgid "PayPal payment method."
+msgstr "Способ оплаты PayPal."
+
+#: funpaybotengine.types.enums.PaymentMethod.PAYPAL:3 of
+msgid "Sprite coords (see ``PaymentMethod`` doc-string): ``x=345, y=184``."
+msgstr "Координаты спрайта (см. описание ``PaymentMethod``): ``x=345, y=184``."
+
+#: funpaybotengine.types.enums.PaymentMethod.USDT_TRC:1 of
+msgid "USDT TRC-20 payment method."
+msgstr "Способ оплаты USDT TRC-20."
+
+#: funpaybotengine.types.enums.PaymentMethod.USDT_TRC:3 of
+msgid "Sprite coords (see ``PaymentMethod`` doc-string): ``x=375, y=64``."
+msgstr "Координаты спрайта (см. описание ``PaymentMethod``): ``x=375, y=64``."
+
+#: funpaybotengine.types.enums.PaymentMethod.UNKNOWN:1 of
+msgid "Unknown payment method."
+msgstr "Неизвестный способ оплаты."
+
+#: funpayparsers.types.enums.BadgeType:1 of
+msgid "Badge types enumeration."
+msgstr "Типы значков."
+
+#: funpaybotengine.types.enums.NoticeChannel:1 of
+msgid "Notification channels."
+msgstr "Каналы уведомлений."
+
+#: funpaybotengine.types.enums.NoticeChannel.EMAIL:1 of
+msgid "Email notifications."
+msgstr "Уведомления по электронной почте."
+
+#: funpaybotengine.types.enums.NoticeChannel.PUSH:1 of
+msgid "Push notifications."
+msgstr "Push-уведомления."
+
+#: funpaybotengine.types.enums.NoticeChannel.TELEGRAM:1 of
+msgid "Telegram notifications."
+msgstr "Уведомления в Telegram."
+
+#: funpayparsers.types.enums.RunnerDataType:1 of
+msgid "Runner data types enumeration."
+msgstr "Типы данных раннера."
+
+#: funpaybotengine.types.enums.RunnerDataType.ORDERS_COUNTERS:1 of
+msgid "Orders counters data."
+msgstr "Количество активных заказов."
+
+#: funpaybotengine.types.enums.RunnerDataType.CHAT_COUNTER:1 of
+msgid "Chat counter data."
+msgstr "Количество непрочитанных чатов."
+
+#: funpaybotengine.types.enums.RunnerDataType.CHAT_BOOKMARKS:1 of
+msgid "Chat bookmarks data."
+msgstr "Список последних личных чатов."
+
+#: funpaybotengine.types.enums.RunnerDataType.CHAT_NODE:1 of
+msgid "Chat node data."
+msgstr "Чат с его сообщениями."
+
+#: funpaybotengine.types.enums.RunnerDataType.CPU:1 of
+msgid "Currently viewing offer info."
+msgstr "Лот, который сейчас просматривает пользователь."
+
+#: ../../source/api/types/finances.rst:2
+msgid "Транзакции"
+msgstr ""
+
+#: funpaybotengine.types.finances.TransactionPreview:1 of
+msgid "Transaction preview."
+msgstr "Превью транзакции."
+
+#: funpaybotengine.types.finances.TransactionPreview.id:1 of
+msgid "Transaction ID."
+msgstr "ID транзакции."
+
+#: funpaybotengine.types.finances.TransactionPreview.date_text:1 of
+msgid "Transaction date (as human-readable text)."
+msgstr "Дата транзакции (в виде текста)."
+
+#: funpaybotengine.types.finances.TransactionPreview.desc:1 of
+msgid "Transaction description."
+msgstr "Описание транзакции."
+
+#: funpaybotengine.types.finances.TransactionInfo.status:1
+#: funpaybotengine.types.finances.TransactionPreview.status:1 of
+msgid "Transaction status."
+msgstr "Статус транзакции."
+
+#: funpaybotengine.types.finances.TransactionPreview.amount:1 of
+msgid "Transaction amount."
+msgstr "Сумма транзакции."
+
+#: funpaybotengine.types.finances.TransactionPreview.payment_method:1 of
+msgid "Payment method, if applicable."
+msgstr "Способ оплаты, если применимо."
+
+#: funpaybotengine.types.finances.TransactionPreview.withdrawal_number:1 of
+msgid "Card, phone or wallet number of the withdrawal, if applicable."
+msgstr "Номер карты, телефона или кошелька для вывода средств, если применимо."
+
+#: funpaybotengine.types.finances.TransactionPreview.timestamp:1 of
+msgid "Transaction timestamp. ``0`` if the date cannot be parsed."
+msgstr ""
+"Время транзакции в формате Unix timestamp. ``0``, если дату не удалось "
+"распознать."
+
+#: funpaybotengine.types.finances.TransactionPreviewsBatch:1 of
+msgid "Batch of up to 25 transactions."
+msgstr "Набор транзакций, до 25 штук."
+
+#: funpaybotengine.types.finances.TransactionPreviewsBatch.transactions:1 of
+msgid "Transactions of the batch, from the newest to the oldest."
+msgstr "Транзакции, от новых к старым."
+
+#: funpaybotengine.types.finances.TransactionPreviewsBatch.user_id:1 of
+msgid "ID of the user the transactions belong to."
+msgstr "ID пользователя, которому принадлежат транзакции."
+
+#: funpaybotengine.types.finances.TransactionPreviewsBatch.filter:1 of
+msgid "Filter that was applied while getting this batch."
+msgstr "Фильтр, который был применён при получении этого набора."
+
+#: funpaybotengine.types.finances.TransactionPreviewsBatch.next_transaction_id:1
+#: of
+msgid ""
+"ID of the transaction that the next batch starts from. ``None`` if this is "
+"the last batch."
+msgstr ""
+"ID транзакции, с которой начинается следующий набор. ``None``, если это "
+"последний набор."
+
+#: funpaybotengine.types.finances.TransactionPreviewsBatch.next_batch:1 of
+msgid "Get the next batch of transactions with the same filter."
+msgstr "Возвращает следующий набор транзакций с тем же фильтром."
+
+#: funpaybotengine.types.finances.TransactionPreviewsBatch.next_batch:5 of
+msgid "If this is the last batch."
+msgstr "Если это последний набор."
+
+#: funpaybotengine.types.finances.TransactionInfo:1 of
+msgid "Transaction details."
+msgstr "Подробности транзакции."
+
+#: funpaybotengine.types.finances.TransactionInfo.data:1 of
+msgid "Transaction data by field name."
+msgstr "Данные транзакции по названиям полей."
+
+#: ../../source/api/types/index.rst:2
+msgid "Типы"
+msgstr ""
+
+#: ../../source/api/types/messages.rst:2
+msgid "Сообщения"
+msgstr ""
+
+#: funpaybotengine.types.messages.Message:1 of
+msgid "Message of a private or public chat."
+msgstr "Сообщение из личного или публичного чата."
+
+#: funpaybotengine.types.messages.Message.id:1 of
+msgid "Message ID."
+msgstr "ID сообщения."
+
+#: funpaybotengine.types.messages.Message.is_heading:1 of
+msgid "Whether this is a heading message."
+msgstr "Является ли сообщение заглавным."
+
+#: funpaybotengine.types.messages.Message.is_heading:3 of
+msgid ""
+"FunPay shows the sender only in heading messages. The sender of any other "
+"message is the sender of the closest heading message before it."
+msgstr ""
+"FunPay показывает отправителя только в заглавных сообщениях. Отправитель "
+"любого другого сообщения — это отправитель ближайшего заглавного сообщения "
+"перед ним."
+
+#: funpaybotengine.types.messages.Message.sender_id:1 of
+msgid "Sender ID."
+msgstr "ID отправителя."
+
+#: funpaybotengine.types.messages.Message.sender_username:1 of
+msgid "Sender username."
+msgstr "Имя отправителя."
+
+#: funpaybotengine.types.messages.Message.badge:1 of
+msgid "Sender badge."
+msgstr "Значок отправителя."
+
+#: funpaybotengine.types.messages.Message.send_date_text:1 of
+msgid "Message date (as human-readable text)."
+msgstr "Дата сообщения (в виде текста)."
+
+#: funpaybotengine.types.messages.Message.text:1 of
+msgid "Message text. ``None`` if the message contains an image."
+msgstr "Текст сообщения. ``None``, если в сообщении изображение."
+
+#: funpaybotengine.types.messages.Message.image_url:1 of
+msgid ""
+"URL of the image in the message. ``None`` if the message contains text."
+msgstr "Ссылка на изображение в сообщении. ``None``, если в сообщении текст."
+
+#: funpaybotengine.types.messages.Message.chat_id:1 of
+msgid "ID of the chat the message was sent to, if known."
+msgstr "ID чата, в который отправлено сообщение, если он известен."
+
+#: funpaybotengine.types.messages.Message.chat_name:1 of
+msgid "Name of the chat the message was sent to, if known."
+msgstr "Название чата, в который отправлено сообщение, если оно известно."
+
+#: funpaybotengine.types.messages.Message.meta:1 of
+msgid "Message type and mentioned data."
+msgstr "Тип сообщения и упомянутые данные."
+
+#: funpaybotengine.types.messages.Message.chat_identifier:1 of
+msgid "Chat ID or, if it is unknown, the chat name."
+msgstr "ID чата или, если он неизвестен, название чата."
+
+#: funpaybotengine.types.messages.Message.from_me:1 of
+msgid "Whether the message was sent from the account of the bound bot."
+msgstr "Отправлено ли сообщение с аккаунта привязанного бота."
+
+#: funpaybotengine.types.messages.Message.timestamp:1 of
+msgid "Same as :attr:`~funpaybotengine.types.messages.Message.ts`."
+msgstr "То же, что и :attr:`~funpaybotengine.types.messages.Message.ts`."
+
+#: funpaybotengine.types.messages.Message.ts:1 of
+msgid "Message timestamp. ``0`` if the date is unknown."
+msgstr "Время сообщения в формате Unix timestamp. ``0``, если дата неизвестна."
+
+#: funpaybotengine.types.messages.Message.reply:1 of
+msgid "Send a message to the chat of this message."
+msgstr "Отправляет сообщение в чат этого сообщения."
+
+#: funpaybotengine.types.messages.Message.reply:3 of
+msgid "Exactly one of ``text`` and ``image`` must be passed."
+msgstr "Должен быть передан ровно один из аргументов ``text`` и ``image``."
+
+#: funpaybotengine.types.messages.Message.reply:5 of
+msgid "Text of the message. Defaults to ``None``."
+msgstr "Текст сообщения. По умолчанию ``None``."
+
+#: funpaybotengine.types.messages.Message.reply:6 of
+msgid ""
+"Path to the image, :class:`~io.BytesIO` object with the image or image ID. "
+"Defaults to ``None``."
+msgstr ""
+"Путь к изображению, объект :class:`~io.BytesIO` с изображением или ID "
+"изображения. По умолчанию ``None``."
+
+#: funpaybotengine.types.messages.Message.reply:8 of
+msgid ""
+"Whether to keep the whitespaces that FunPay would remove. Defaults to "
+"``True``."
+msgstr ""
+"Сохранять ли пробельные символы, которые удалил бы FunPay. По умолчанию "
+"``True``."
+
+#: funpaybotengine.types.messages.Message.reply:10 of
+msgid "Whether to keep the chat unread. Defaults to ``False``."
+msgstr "Оставить ли чат непрочитанным. По умолчанию ``False``."
+
+#: funpaybotengine.types.messages.Message.reply:11 of
+msgid ""
+"Sent message as a :class:`~funpaybotengine.types.messages.Message` object. "
+"``None`` if ``keep_chat_unread`` is ``True``."
+msgstr ""
+"Отправленное сообщение в виде объекта "
+":class:`~funpaybotengine.types.messages.Message`. ``None``, если "
+"``keep_chat_unread`` равен ``True``."
+
+#: funpaybotengine.types.messages.Message.chat:1 of
+msgid "Get the chat of this message."
+msgstr "Возвращает чат этого сообщения."
+
+#: funpaybotengine.types.messages.Message.chat:3
+#: funpaybotengine.types.messages.Message.chat_page:3 of
+msgid ""
+"Whether to request the chat page again if it is already saved. Defaults to "
+"``False``."
+msgstr ""
+"Запрашивать ли страницу чата заново, если она уже сохранена. По умолчанию "
+"``False``."
+
+#: funpaybotengine.types.messages.Message.chat:5 of
+msgid ":class:`~funpaybotengine.types.chat.Chat` object."
+msgstr "Объект :class:`~funpaybotengine.types.chat.Chat`."
+
+#: funpaybotengine.types.messages.Message.chat_page:1 of
+msgid "Get the page of the chat of this message."
+msgstr "Возвращает страницу чата этого сообщения."
+
+#: funpaybotengine.types.messages.Message.sender_profile_page:1 of
+msgid "Get the profile page of the sender."
+msgstr "Возвращает страницу профиля отправителя."
+
+#: funpaybotengine.types.messages.Message.sender_profile_page:3 of
+msgid ""
+"Whether to request the profile page again if it is already saved. Defaults "
+"to ``False``."
+msgstr ""
+"Запрашивать ли страницу профиля заново, если она уже сохранена. По "
+"умолчанию ``False``."
+
+#: funpaybotengine.types.messages.Message.is_sent_by_bot:1 of
+msgid "Check whether the message was sent by the bound bot."
+msgstr "Проверяет, отправлено ли сообщение привязанным ботом."
+
+#: funpaybotengine.types.messages.Message.is_sent_by_bot:3 of
+msgid "Uses :meth:`~funpaybotengine.Bot.is_message_sent_by_bot`."
+msgstr "Использует :meth:`~funpaybotengine.Bot.is_message_sent_by_bot`."
+
+#: funpaybotengine.types.messages.Message.is_sent_by_bot:5 of
+msgid "``True`` if the message was sent by the bot, otherwise ``False``."
+msgstr "``True``, если сообщение отправлено ботом, иначе ``False``."
+
+#: funpaybotengine.types.messages.Message.mark_as_sent_by_bot:1 of
+msgid "Mark the message as sent or not sent by a bot."
+msgstr "Отмечает, что сообщение отправлено или не отправлено ботом."
+
+#: funpaybotengine.types.messages.Message.mark_as_sent_by_bot:3 of
+msgid ""
+"Bot to save the mark in the storage of. If ``None``, the bound bot is used."
+" Defaults to ``None``."
+msgstr ""
+"Бот, в хранилище которого сохраняется отметка. Если ``None``, используется "
+"привязанный бот. По умолчанию ``None``."
+
+#: funpaybotengine.types.messages.Message.mark_as_sent_by_bot:5 of
+msgid "Whether the message was sent by the bot. Defaults to ``True``."
+msgstr "Отправлено ли сообщение ботом. По умолчанию ``True``."
+
+#: funpaybotengine.types.messages.MessageMeta:1 of
+msgid "Message type and data mentioned in a system message."
+msgstr "Тип сообщения и данные, упомянутые в системном сообщении."
+
+#: funpaybotengine.types.messages.MessageMeta.type:1 of
+msgid "Message type."
+msgstr "Тип сообщения."
+
+#: funpaybotengine.types.messages.MessageMeta.order_id:1 of
+msgid "ID of the mentioned order."
+msgstr "ID упомянутого заказа."
+
+#: funpaybotengine.types.messages.MessageMeta.order_desc:1 of
+msgid "Description of the mentioned order."
+msgstr "Описание упомянутого заказа."
+
+#: funpaybotengine.types.messages.MessageMeta.seller_id:1 of
+msgid "ID of the mentioned seller."
+msgstr "ID упомянутого продавца."
+
+#: funpaybotengine.types.messages.MessageMeta.seller_username:1 of
+msgid "Username of the mentioned seller."
+msgstr "Имя упомянутого продавца."
+
+#: funpaybotengine.types.messages.MessageMeta.buyer_id:1 of
+msgid "ID of the mentioned buyer."
+msgstr "ID упомянутого покупателя."
+
+#: funpaybotengine.types.messages.MessageMeta.buyer_username:1 of
+msgid "Username of the mentioned buyer."
+msgstr "Имя упомянутого покупателя."
+
+#: funpaybotengine.types.messages.MessageMeta.admin_id:1 of
+msgid "ID of the mentioned admin."
+msgstr "ID упомянутого администратора."
+
+#: funpaybotengine.types.messages.MessageMeta.admin_username:1 of
+msgid "Username of the mentioned admin."
+msgstr "Имя упомянутого администратора."
+
+#: ../../source/api/types/new_api/account.rst:2
+msgid "Аккаунт"
+msgstr ""
+
+#: funpaybotengine.types.new_api.account.GetAccountAPIResponse:1 of
+msgid "Result of :class:`~funpaybotengine.methods.new_api.GetAccount`."
+msgstr "Результат :class:`~funpaybotengine.methods.new_api.GetAccount`."
+
+#: funpaybotengine.types.new_api.account.GetAccountAPIResponse.status:1
+#: funpaybotengine.types.new_api.order.GetOrdersAPIResponse.status:1 of
+msgid "Response status."
+msgstr "Статус ответа."
+
+#: funpaybotengine.types.new_api.account.GetAccountAPIResponse.data:1
+#: funpaybotengine.types.new_api.account.Account:1 of
+msgid "Account data."
+msgstr "Данные аккаунта."
+
+#: funpaybotengine.types.new_api.account.Account.avatar:1 of
+msgid "Avatar of the account, if any."
+msgstr "Аватар аккаунта, если он есть."
+
+#: funpaybotengine.types.new_api.account.Account.locale:1 of
+msgid "Locale of the account."
+msgstr "Локаль аккаунта."
+
+#: funpaybotengine.types.new_api.account.Account.created_at:1 of
+msgid "Time when the account was created."
+msgstr "Время создания аккаунта."
+
+#: funpaybotengine.types.new_api.account.Account.rating:1 of
+msgid "Rating of the account, if any."
+msgstr "Рейтинг аккаунта, если он есть."
+
+#: funpaybotengine.types.new_api.account.Account.currency:1 of
+msgid "Currency code of the account."
+msgstr "Код валюты аккаунта."
+
+#: funpaybotengine.types.new_api.account.Account.is_seller:1 of
+msgid "Whether the account is a seller."
+msgstr "Является ли аккаунт продавцом."
+
+#: funpaybotengine.types.new_api.account.Account.balances:1 of
+msgid "Balances by currency code."
+msgstr "Балансы по кодам валют."
+
+#: funpaybotengine.types.new_api.account.Account.deal:1
+#: funpaybotengine.types.pages.transactions_page.TransactionsPage.deals_balance:1
+#: of
+msgid "Deals balance."
+msgstr "Баланс сделок."
+
+#: funpaybotengine.types.new_api.account.Account.banned:1 of
+msgid "Whether the account is banned."
+msgstr "Заблокирован ли аккаунт."
+
+#: funpaybotengine.types.new_api.account.Account.ban:1 of
+msgid "Ban of the account, if any."
+msgstr "Блокировка аккаунта, если она есть."
+
+#: funpaybotengine.types.new_api.account.Account.session:1 of
+msgid "Session of the account."
+msgstr "Сессия аккаунта."
+
+#: funpaybotengine.types.new_api.account.Account.currency_enum:1 of
+msgid ""
+"Currency of the account as a :class:`~funpaybotengine.types.enums.Currency`"
+" object."
+msgstr ""
+"Валюта аккаунта в виде объекта "
+":class:`~funpaybotengine.types.enums.Currency`."
+
+#: funpaybotengine.types.new_api.account.AccountAvatar:1 of
+msgid "Avatar of an account."
+msgstr "Аватар аккаунта."
+
+#: funpaybotengine.types.new_api.account.AccountAvatar.small_url:1 of
+msgid "URL of the small avatar."
+msgstr "Ссылка на маленький аватар."
+
+#: funpaybotengine.types.new_api.account.AccountAvatar.large_url:1 of
+msgid "URL of the large avatar."
+msgstr "Ссылка на большой аватар."
+
+#: funpaybotengine.types.new_api.account.AccountBalance:1 of
+msgid "Balance in one currency."
+msgstr "Баланс в одной валюте."
+
+#: funpaybotengine.types.new_api.account.AccountDeal:1 of
+msgid "Deals balance of an account."
+msgstr "Баланс сделок аккаунта."
+
+#: funpaybotengine.types.new_api.account.AccountDeal.balances:1 of
+msgid "Balances by currency code. Only RUB has been seen."
+msgstr "Балансы по кодам валют. Пока встречался только RUB."
+
+#: funpaybotengine.types.new_api.account.AccountBan:1 of
+msgid "Ban of an account."
+msgstr "Блокировка аккаунта."
+
+#: funpaybotengine.types.new_api.account.AccountBan.reason:1 of
+msgid "Ban reason."
+msgstr "Причина блокировки."
+
+#: funpaybotengine.types.new_api.account.AccountBan.comment:1 of
+msgid "Comment on the ban."
+msgstr "Комментарий к блокировке."
+
+#: funpaybotengine.types.new_api.account.AccountBan.expires_at:1 of
+msgid "Time when the ban expires. ``None`` means a permanent ban."
+msgstr ""
+"Время окончания блокировки. ``None`` означает, что блокировка бессрочная."
+
+#: funpaybotengine.types.new_api.account.AccountSession:1 of
+msgid "Session of an account."
+msgstr "Сессия аккаунта."
+
+#: funpaybotengine.types.new_api.account.AccountSession.logout_url:1 of
+msgid "URL to log out of the account."
+msgstr "Ссылка для выхода из аккаунта."
+
+#: ../../source/api/types/new_api/order.rst:2
+#: ../../source/api/types/orders.rst:2
+msgid "Заказы"
+msgstr ""
+
+#: funpaybotengine.types.new_api.order.GetOrdersAPIResponse:1 of
+msgid "Result of :class:`~funpaybotengine.methods.new_api.GetOrders`."
+msgstr "Результат :class:`~funpaybotengine.methods.new_api.GetOrders`."
+
+#: funpaybotengine.types.new_api.order.GetOrdersAPIResponse.data:1 of
+msgid "Orders by order ID."
+msgstr "Заказы по их ID."
+
+#: funpaybotengine.types.new_api.order.OrderInfo:1 of
+msgid "Order."
+msgstr "Заказ."
+
+#: funpaybotengine.types.new_api.order.OrderInfo.game:1 of
+msgid "Category (game) of the order."
+msgstr "Категория (игра) заказа."
+
+#: funpaybotengine.types.new_api.order.OrderInfo.section:1 of
+msgid "Section of the order."
+msgstr "Раздел заказа."
+
+#: funpaybotengine.types.new_api.order.OrderInfo.buyer:1 of
+msgid "Buyer."
+msgstr "Покупатель."
+
+#: funpaybotengine.types.new_api.order.OrderInfo.seller:1 of
+msgid "Seller."
+msgstr "Продавец."
+
+#: funpaybotengine.types.new_api.order.OrderInfo.currency:1 of
+msgid "Currency code of the order."
+msgstr "Код валюты заказа."
+
+#: funpaybotengine.types.pages.order_page.OrderPage.order_total:1
+#: funpaybotengine.types.new_api.order.OrderInfo.amount:1
+#: funpaybotengine.types.orders.OrderPreview.total:1 of
+msgid "Order total."
+msgstr "Сумма заказа."
+
+#: funpaybotengine.types.new_api.order.OrderInfo.created_at:1 of
+msgid "Time when the order was created."
+msgstr "Время создания заказа."
+
+#: funpaybotengine.types.new_api.order.OrderInfo.paid_at:1 of
+msgid "Time when the order was paid, if it was."
+msgstr "Время оплаты заказа, если он был оплачен."
+
+#: funpaybotengine.types.new_api.order.OrderInfo.closed_at:1 of
+msgid "Time when the order was closed, if it was."
+msgstr "Время закрытия заказа, если он был закрыт."
+
+#: funpaybotengine.types.new_api.order.OrderInfo.refunded_at:1 of
+msgid "Time when the order was refunded, if it was."
+msgstr "Время возврата денег за заказ, если он был."
+
+#: funpaybotengine.types.new_api.order.OrderInfo.partially_refunded_at:1 of
+msgid "Time when the order was partially refunded, if it was."
+msgstr "Время частичного возврата денег за заказ, если он был."
+
+#: funpaybotengine.types.new_api.order.OrderInfo.status:1
+#: funpaybotengine.types.orders.OrderPreview.status:1
+#: funpaybotengine.types.pages.order_page.OrderPage.order_status:1 of
+msgid "Order status."
+msgstr "Статус заказа."
+
+#: funpaybotengine.types.new_api.order.OrderInfo.role:1 of
+msgid "Role of the account in the order."
+msgstr "Роль аккаунта в заказе."
+
+#: funpaybotengine.types.new_api.order.OrderInfo.chat:1 of
+msgid "Chat of the order."
+msgstr "Чат заказа."
+
+#: funpaybotengine.types.new_api.order.OrderInfo.review:1 of
+msgid "Review of the order, if any."
+msgstr "Отзыв о заказе, если он есть."
+
+#: funpaybotengine.types.new_api.order.OrderInfo.description:1 of
+msgid "Order description."
+msgstr "Описание заказа."
+
+#: funpaybotengine.types.new_api.order.OrderInfo.type_data:1 of
+msgid "Data that depends on the section type."
+msgstr "Данные, которые зависят от типа раздела."
+
+#: funpaybotengine.types.new_api.order.OrderInfo.order_status:1 of
+msgid ""
+"Order status as a :class:`~funpaybotengine.types.enums.OrderStatus` object."
+msgstr ""
+"Статус заказа в виде объекта "
+":class:`~funpaybotengine.types.enums.OrderStatus`."
+
+#: funpaybotengine.types.new_api.order.OrderInfo.order_type:1 of
+msgid ""
+"Order type as a :class:`~funpaybotengine.types.enums.OrderType` object."
+msgstr ""
+"Тип заказа в виде объекта :class:`~funpaybotengine.types.enums.OrderType`."
+
+#: funpaybotengine.types.new_api.order.OrderInfoGame:1 of
+msgid "Category (game) of an order."
+msgstr "Категория (игра) заказа."
+
+#: funpaybotengine.types.new_api.order.OrderInfoSection:1 of
+msgid "Section of an order."
+msgstr "Раздел заказа."
+
+#: funpaybotengine.types.new_api.order.OrderInfoSection.type_id:1 of
+msgid "Section type ID. Known values are ``'chip'`` and ``'lot'``."
+msgstr "ID типа раздела. Известные значения: ``'chip'`` и ``'lot'``."
+
+#: funpaybotengine.types.new_api.order.OrderInfoSection.local_id:1 of
+msgid "Section ID within its type."
+msgstr "ID раздела в пределах его типа."
+
+#: funpaybotengine.types.new_api.order.OrderInfoSection.type:1 of
+msgid ""
+"Section type as a :class:`~funpaybotengine.types.enums.SubcategoryType` "
+"object."
+msgstr ""
+"Тип раздела в виде объекта "
+":class:`~funpaybotengine.types.enums.SubcategoryType`."
+
+#: funpaybotengine.types.new_api.order.OrderInfoCounterparty:1 of
+msgid "Buyer or seller of an order."
+msgstr "Покупатель или продавец заказа."
+
+#: funpaybotengine.types.new_api.order.OrderInfoChat:1 of
+msgid "Chat of an order."
+msgstr "Чат заказа."
+
+#: funpaybotengine.types.new_api.order.OrderInfoChat.node_name:1
+#: funpaybotengine.types.updates.NodeInfo.name:1 of
+msgid "Chat name."
+msgstr "Название чата."
+
+#: funpaybotengine.types.new_api.order.OrderInfoReview:1 of
+msgid "Review of an order."
+msgstr "Отзыв о заказе."
+
+#: funpaybotengine.types.new_api.order.OrderInfoReview.text:1
+#: funpaybotengine.types.reviews.Review.text:1 of
+msgid "Review text."
+msgstr "Текст отзыва."
+
+#: funpaybotengine.types.new_api.order.OrderInfoReview.rating:1
+#: funpaybotengine.types.reviews.Review.rating:1 of
+msgid "Number of stars."
+msgstr "Количество звёзд."
+
+#: funpaybotengine.types.new_api.order.OrderInfoReview.reply:1
+#: funpaybotengine.types.reviews.Review.reply:1 of
+msgid "Reply of the seller."
+msgstr "Ответ продавца."
+
+#: funpaybotengine.types.new_api.order.OrderInfoReview.hidden:1 of
+msgid "Whether the review is hidden."
+msgstr "Скрыт ли отзыв."
+
+#: funpaybotengine.types.new_api.order.OrderInfoTypeData:1 of
+msgid "Order data that depends on the section type."
+msgstr "Данные заказа, которые зависят от типа раздела."
+
+#: funpaybotengine.types.new_api.order.OrderInfoTypeData.node:1 of
+msgid "Common (``lots``) subcategory, if any."
+msgstr "Обычная подкатегория (``lots``), если есть."
+
+#: funpaybotengine.types.new_api.order.OrderInfoTypeData.chip:1 of
+msgid "Currency (``chips``) subcategory, if any."
+msgstr "Подкатегория с игровой валютой (``chips``), если есть."
+
+#: funpaybotengine.types.offers.OfferFields.auto_delivery:1
+#: funpaybotengine.types.new_api.order.OrderInfoTypeData.auto_delivery:1
+#: funpaybotengine.types.offers.OfferPreview.auto_delivery:1
+#: funpaybotengine.types.pages.offer_page.OfferPage.auto_delivery:1 of
+msgid "Whether auto delivery is enabled."
+msgstr "Включена ли автовыдача."
+
+#: funpaybotengine.types.new_api.order.OrderInfoTypeData.secrets:1 of
+msgid "Automatically delivered items."
+msgstr "Автоматически выданные товары."
+
+#: funpaybotengine.types.offers.OfferFields.amount:1
+#: funpaybotengine.types.new_api.order.OrderInfoTypeData.amount:1 of
+msgid "Amount of goods."
+msgstr "Количество товара."
+
+#: funpaybotengine.types.new_api.order.OrderInfoTypeData.player:1 of
+msgid "Name of the player (character) to deliver the goods to."
+msgstr "Имя игрока (персонажа), которому нужно передать товар."
+
+#: funpaybotengine.types.new_api.order.OrderInfoTypeData.server:1 of
+msgid "Game server, if any."
+msgstr "Игровой сервер, если есть."
+
+#: funpaybotengine.types.new_api.order.OrderInfoTypeData.side:1 of
+msgid "Game side, if any."
+msgstr "Игровая сторона, если есть."
+
+#: funpaybotengine.types.new_api.order.OrderInfoNode:1 of
+msgid "Common (``lots``) subcategory of an order."
+msgstr "Обычная подкатегория (``lots``) заказа."
+
+#: funpaybotengine.types.new_api.order.OrderInfoChip:1 of
+msgid "Currency (``chips``) subcategory of an order."
+msgstr "Подкатегория с игровой валютой (``chips``) заказа."
+
+#: funpaybotengine.types.new_api.order.OrderInfoServer:1 of
+msgid "Game server of an order."
+msgstr "Игровой сервер заказа."
+
+#: funpaybotengine.types.offers.OfferFields.get_currency_amount:7
+#: funpaybotengine.types.offers.OfferFields.get_currency_price:7
+#: funpaybotengine.types.offers.OfferFields.get_currency_status:7
+#: funpaybotengine.types.new_api.order.OrderInfoServer.server_id:1 of
+msgid "Server ID."
+msgstr "ID сервера."
+
+#: funpaybotengine.types.new_api.order.OrderInfoServer.name:1 of
+msgid "Server name."
+msgstr "Название сервера."
+
+#: funpaybotengine.types.new_api.order.OrderInfoSide:1 of
+msgid "Game side of an order."
+msgstr "Игровая сторона заказа."
+
+#: funpaybotengine.types.offers.OfferFields.get_currency_amount:8
+#: funpaybotengine.types.offers.OfferFields.get_currency_price:8
+#: funpaybotengine.types.offers.OfferFields.get_currency_status:8
+#: funpaybotengine.types.new_api.order.OrderInfoSide.side_id:1 of
+msgid "Side ID."
+msgstr "ID стороны."
+
+#: funpaybotengine.types.new_api.order.OrderInfoSide.name:1 of
+msgid "Side name."
+msgstr "Название стороны."
+
+#: funpaybotengine.types.new_api.order.OrderInfoSecret:1 of
+msgid "Automatically delivered item of an order."
+msgstr "Автоматически выданный товар заказа."
+
+#: funpaybotengine.types.new_api.order.OrderInfoSecret.value:1 of
+msgid "Item content."
+msgstr "Содержимое товара."
+
+#: ../../source/api/types/offers.rst:2
+msgid "Лоты"
+msgstr ""
+
+#: funpaybotengine.types.offers.OfferPreview:1 of
+msgid "Offer preview."
+msgstr "Превью лота."
+
+#: funpaybotengine.types.offers.OfferPreview.is_pinned:1 of
+msgid "Whether the offer is pinned to the top of the list."
+msgstr "Закреплён ли лот вверху списка."
+
+#: funpaybotengine.types.offers.OfferPreview.title:1 of
+msgid "Offer title, if any."
+msgstr "Название лота, если оно есть."
+
+#: funpaybotengine.types.offers.OfferPreview.amount:1 of
+msgid "Amount of goods, if specified."
+msgstr "Количество товара, если оно указано."
+
+#: funpaybotengine.types.offers.OfferPreview.unit:1 of
+msgid "Unit of the amount, if specified."
+msgstr "Единица измерения количества, если она указана."
+
+#: funpaybotengine.types.offers.OfferFields.price:1
+#: funpaybotengine.types.offers.OfferPreview.price:1 of
+msgid "Offer price."
+msgstr "Цена лота."
+
+#: funpaybotengine.types.offers.OfferPreview.seller:1 of
+msgid "Seller of the offer. ``None`` if the offer is from a profile page."
+msgstr "Продавец лота. ``None``, если лот со страницы профиля."
+
+#: funpaybotengine.types.offers.OfferPreview.other_data:1 of
+msgid "Additional data of the offer, such as the server ID or the side ID."
+msgstr "Дополнительные данные лота, например ID сервера или стороны."
+
+#: funpaybotengine.types.offers.OfferPreview.other_data_names:1 of
+msgid ""
+"Human-readable names of the "
+":attr:`~funpaybotengine.types.offers.OfferPreview.other_data` values. Some "
+"values may have no name."
+msgstr ""
+"Названия значений из "
+":attr:`~funpaybotengine.types.offers.OfferPreview.other_data`. У некоторых "
+"значений может не быть названия."
+
+#: funpaybotengine.types.offers.OfferPreview.disabled:1 of
+msgid "Whether the offer is disabled."
+msgstr "Отключён ли лот."
+
+#: funpaybotengine.types.offers.OfferSeller:1 of
+msgid "Seller of an offer."
+msgstr "Продавец лота."
+
+#: funpaybotengine.types.offers.OfferSeller.id:1 of
+msgid "User ID of the seller."
+msgstr "ID продавца."
+
+#: funpaybotengine.types.offers.OfferSeller.username:1 of
+msgid "Username of the seller."
+msgstr "Имя продавца."
+
+#: funpaybotengine.types.offers.OfferSeller.online:1 of
+msgid "Whether the seller is online."
+msgstr "Находится ли продавец в сети."
+
+#: funpaybotengine.types.offers.OfferSeller.avatar_url:1 of
+msgid "URL of the seller avatar."
+msgstr "Ссылка на аватар продавца."
+
+#: funpaybotengine.types.offers.OfferSeller.registration_date_text:1 of
+msgid "Registration date of the seller (as human-readable text)."
+msgstr "Дата регистрации продавца (в виде текста)."
+
+#: funpaybotengine.types.offers.OfferSeller.rating:1 of
+msgid "Number of stars. ``0`` if the seller has no rating."
+msgstr "Количество звёзд. ``0``, если у продавца нет рейтинга."
+
+#: funpaybotengine.types.offers.OfferSeller.registration_timestamp:1 of
+msgid ""
+"Registration timestamp of the seller. ``0`` if the date cannot be parsed."
+msgstr ""
+"Время регистрации продавца в формате Unix timestamp. ``0``, если дату не "
+"удалось распознать."
+
+#: funpaybotengine.types.offers.OfferFields:1 of
+msgid ""
+"Базовые классы: "
+":py:class:`~funpaybotengine.types.base.FunPayMutableObject`, "
+":py:class:`~pydantic.main.BaseModel`"
+msgstr ""
+
+#: funpaybotengine.types.offers.OfferFields:1 of
+msgid "Form fields of an offer."
+msgstr "Поля формы лота."
+
+#: funpaybotengine.types.offers.OfferFields:3 of
+msgid ""
+"Fields should be changed through the properties of this class, because they"
+" convert the values to the format FunPay expects. A field without a "
+"property may be changed with "
+":meth:`~funpaybotengine.types.offers.OfferFields.set_field`."
+msgstr ""
+"Поля следует изменять через свойства этого класса, потому что они приводят "
+"значения к формату, который ожидает FunPay. Поле без свойства можно "
+"изменить с помощью "
+":meth:`~funpaybotengine.types.offers.OfferFields.set_field`."
+
+#: funpaybotengine.types.offers.OfferFields:7 of
+msgid ""
+"A field that is set to ``None`` is removed from "
+":attr:`~funpaybotengine.types.offers.OfferFields.fields_dict`."
+msgstr ""
+"Поле, которому присвоено значение ``None``, удаляется из "
+":attr:`~funpaybotengine.types.offers.OfferFields.fields_dict`."
+
+#: funpaybotengine.types.offers.OfferFields:10 of
+msgid "Example:"
+msgstr "Пример:"
+
+#: ../../source/api/types/offers.rst:24
+msgid "Устанавливает количество игровой валюты."
+msgstr ""
+
+#: ../../source/api/types/offers.rst:26 ../../source/api/types/offers.rst:38
+#: ../../source/api/types/offers.rst:50
+msgid "Только для лотов с игровой валютой (``chips``)."
+msgstr ""
+
+#: ../../source/api/types/offers.rst:28
+msgid "Название поля: ``offer[<server_id>][<side_id>][amount]``"
+msgstr ""
+
+#: ../../source/api/types/offers.rst:30 ../../source/api/types/offers.rst:42
+#: ../../source/api/types/offers.rst:54
+msgid "ID сервера."
+msgstr ""
+
+#: ../../source/api/types/offers.rst:31 ../../source/api/types/offers.rst:43
+#: ../../source/api/types/offers.rst:55
+msgid "ID стороны."
+msgstr ""
+
+#: ../../source/api/types/offers.rst:32
+msgid "Количество игровой валюты. Если ``None``, поле удаляется."
+msgstr ""
+
+#: ../../source/api/types/offers.rst:36
+msgid "Устанавливает цену игровой валюты."
+msgstr ""
+
+#: ../../source/api/types/offers.rst:40
+msgid "Название поля: ``offer[<server_id>][<side_id>][price]``"
+msgstr ""
+
+#: ../../source/api/types/offers.rst:44
+msgid "Цена игровой валюты. Если ``None``, поле удаляется."
+msgstr ""
+
+#: ../../source/api/types/offers.rst:48
+msgid "Включает или отключает лот с игровой валютой."
+msgstr ""
+
+#: ../../source/api/types/offers.rst:52
+msgid "Название поля: ``offer[<server_id>][<side_id>][active]``"
+msgstr ""
+
+#: ../../source/api/types/offers.rst:56
+msgid ""
+"``True`` включает лот, ``False`` отключает его. Если ``None``, поле "
+"удаляется."
+msgstr ""
+
+#: funpaybotengine.types.offers.OfferFields.fields_dict:1 of
+msgid "Values of the fields by field name."
+msgstr "Значения полей по их названиям."
+
+#: funpaybotengine.types.offers.OfferFields.fields_names:1 of
+msgid "Human-readable labels of the fields by field name."
+msgstr "Подписи полей по их названиям."
+
+#: funpaybotengine.types.offers.OfferFields.set_field:1 of
+msgid "Set or remove the raw value of a field."
+msgstr "Устанавливает или удаляет значение поля без преобразования."
+
+#: funpaybotengine.types.offers.OfferFields.set_field:3 of
+msgid "It should be used only for fields without a property."
+msgstr ""
+"Этот метод следует использовать только для полей, у которых нет свойства."
+
+#: funpaybotengine.types.offers.OfferFields.set_field:5 of
+msgid "Field name, such as ``'fields[summary][ru]'``."
+msgstr "Название поля, например ``'fields[summary][ru]'``."
+
+#: funpaybotengine.types.offers.OfferFields.set_field:6 of
+msgid ""
+"Value in the format that FunPay expects. If ``None``, the field is removed."
+msgstr ""
+"Значение в формате, который ожидает FunPay. Если ``None``, поле удаляется."
+
+#: funpaybotengine.types.offers.OfferFields.get_currency_amount:1 of
+msgid "Get the currency amount."
+msgstr "Возвращает количество игровой валюты."
+
+#: funpaybotengine.types.offers.OfferFields.category_id:3
+#: funpaybotengine.types.offers.OfferFields.get_currency_amount:3
+#: funpaybotengine.types.offers.OfferFields.get_currency_price:3
+#: funpaybotengine.types.offers.OfferFields.get_currency_status:3
+#: funpaybotengine.types.offers.OfferFields.min_sum:3 of
+msgid "Applicable for currency (``chips``) offers only."
+msgstr "Только для лотов с игровой валютой (``chips``)."
+
+#: funpaybotengine.types.offers.OfferFields.get_currency_amount:5 of
+msgid "Field name: ``offer[<server_id>][<side_id>][amount]``."
+msgstr "Название поля: ``offer[<server_id>][<side_id>][amount]``."
+
+#: funpaybotengine.types.offers.OfferFields.get_currency_amount:9 of
+msgid "Currency amount. ``None`` if it is not set."
+msgstr "Количество игровой валюты. ``None``, если оно не указано."
+
+#: funpaybotengine.types.offers.OfferFields.get_currency_price:1 of
+msgid "Get the currency price."
+msgstr "Возвращает цену игровой валюты."
+
+#: funpaybotengine.types.offers.OfferFields.get_currency_price:5 of
+msgid "Field name: ``offer[<server_id>][<side_id>][price]``."
+msgstr "Название поля: ``offer[<server_id>][<side_id>][price]``."
+
+#: funpaybotengine.types.offers.OfferFields.get_currency_price:9 of
+msgid "Currency price. ``None`` if it is not set."
+msgstr "Цена игровой валюты. ``None``, если она не указана."
+
+#: funpaybotengine.types.offers.OfferFields.get_currency_status:1 of
+msgid "Check whether the currency offer is active."
+msgstr "Проверяет, активен ли лот с игровой валютой."
+
+#: funpaybotengine.types.offers.OfferFields.get_currency_status:5 of
+msgid "Field name: ``offer[<server_id>][<side_id>][active]``."
+msgstr "Название поля: ``offer[<server_id>][<side_id>][active]``."
+
+#: funpaybotengine.types.offers.OfferFields.get_currency_status:9 of
+msgid "``True`` if the offer is active, otherwise ``False``."
+msgstr "``True``, если лот активен, иначе ``False``."
+
+#: funpaybotengine.types.offers.OfferFields.is_currency:1 of
+msgid "Whether these are the fields of a currency (``chips``) offer."
+msgstr "Относятся ли поля к лоту с игровой валютой (``chips``)."
+
+#: funpaybotengine.types.offers.OfferFields.is_common:1 of
+msgid "Whether these are the fields of a common (``lots``) offer."
+msgstr "Относятся ли поля к обычному лоту (``lots``)."
+
+#: funpaybotengine.types.offers.OfferFields.subcategory_id:3 of
+msgid ""
+"Field name: ``node_id`` for common offers, ``chip`` for currency offers."
+msgstr ""
+"Название поля: ``node_id`` для обычных лотов, ``chip`` для лотов с игровой "
+"валютой."
+
+#: funpaybotengine.types.offers.OfferFields.category_id:5 of
+msgid "Field name: ``game``."
+msgstr "Название поля: ``game``."
+
+#: funpaybotengine.types.offers.OfferFields.min_sum:1 of
+msgid "Minimum order total."
+msgstr "Минимальная сумма заказа."
+
+#: funpaybotengine.types.offers.OfferFields.min_sum:5 of
+msgid "Field name: ``chip_min_sum``."
+msgstr "Название поля: ``chip_min_sum``."
+
+#: funpaybotengine.types.offers.OfferFields.offer_id:1 of
+msgid ""
+"Offer ID. To create a new offer, it must be ``0`` and "
+":attr:`~funpaybotengine.types.offers.OfferFields.subcategory_id` must be "
+"set."
+msgstr ""
+"ID лота. Чтобы создать новый лот, нужно указать ``0`` и задать "
+":attr:`~funpaybotengine.types.offers.OfferFields.subcategory_id`."
+
+#: funpaybotengine.types.offers.OfferFields.active:3
+#: funpaybotengine.types.offers.OfferFields.amount:3
+#: funpaybotengine.types.offers.OfferFields.auto_delivery:3
+#: funpaybotengine.types.offers.OfferFields.deactivate_after_sale:3
+#: funpaybotengine.types.offers.OfferFields.desc_en:3
+#: funpaybotengine.types.offers.OfferFields.desc_ru:3
+#: funpaybotengine.types.offers.OfferFields.images:3
+#: funpaybotengine.types.offers.OfferFields.offer_id:4
+#: funpaybotengine.types.offers.OfferFields.payment_msg_en:3
+#: funpaybotengine.types.offers.OfferFields.payment_msg_ru:3
+#: funpaybotengine.types.offers.OfferFields.price:3
+#: funpaybotengine.types.offers.OfferFields.secrets:3
+#: funpaybotengine.types.offers.OfferFields.title_en:3
+#: funpaybotengine.types.offers.OfferFields.title_ru:3 of
+msgid "Applicable for common (``lots``) offers only."
+msgstr "Только для обычных лотов (``lots``)."
+
+#: funpaybotengine.types.offers.OfferFields.offer_id:6 of
+msgid "Field name: ``offer_id``."
+msgstr "Название поля: ``offer_id``."
+
+#: funpaybotengine.types.offers.OfferFields.title_ru:1 of
+msgid "Offer title (Russian)."
+msgstr "Название лота (на русском)."
+
+#: funpaybotengine.types.offers.OfferFields.title_ru:5 of
+msgid "Field name: ``fields[summary][ru]``."
+msgstr "Название поля: ``fields[summary][ru]``."
+
+#: funpaybotengine.types.offers.OfferFields.title_en:1 of
+msgid "Offer title (English)."
+msgstr "Название лота (на английском)."
+
+#: funpaybotengine.types.offers.OfferFields.title_en:5 of
+msgid "Field name: ``fields[summary][en]``."
+msgstr "Название поля: ``fields[summary][en]``."
+
+#: funpaybotengine.types.offers.OfferFields.desc_ru:1 of
+msgid "Offer description (Russian)."
+msgstr "Описание лота (на русском)."
+
+#: funpaybotengine.types.offers.OfferFields.desc_ru:5 of
+msgid "Field name: ``fields[desc][ru]``."
+msgstr "Название поля: ``fields[desc][ru]``."
+
+#: funpaybotengine.types.offers.OfferFields.desc_en:1 of
+msgid "Offer description (English)."
+msgstr "Описание лота (на английском)."
+
+#: funpaybotengine.types.offers.OfferFields.desc_en:5 of
+msgid "Field name: ``fields[desc][en]``."
+msgstr "Название поля: ``fields[desc][en]``."
+
+#: funpaybotengine.types.offers.OfferFields.payment_msg_ru:1 of
+msgid "Message sent to the buyer after payment (Russian)."
+msgstr "Сообщение покупателю после оплаты (на русском)."
+
+#: funpaybotengine.types.offers.OfferFields.payment_msg_ru:5 of
+msgid "Field name: ``fields[payment_msg][ru]``."
+msgstr "Название поля: ``fields[payment_msg][ru]``."
+
+#: funpaybotengine.types.offers.OfferFields.payment_msg_en:1 of
+msgid "Message sent to the buyer after payment (English)."
+msgstr "Сообщение покупателю после оплаты (на английском)."
+
+#: funpaybotengine.types.offers.OfferFields.payment_msg_en:5 of
+msgid "Field name: ``fields[payment_msg][en]``."
+msgstr "Название поля: ``fields[payment_msg][en]``."
+
+#: funpaybotengine.types.offers.OfferFields.images:1 of
+msgid "Image IDs."
+msgstr "ID изображений."
+
+#: funpaybotengine.types.offers.OfferFields.images:5 of
+msgid "Field name: ``fields[images]``."
+msgstr "Название поля: ``fields[images]``."
+
+#: funpaybotengine.types.offers.OfferFields.secrets:1 of
+msgid "Goods for auto delivery."
+msgstr "Товары для автовыдачи."
+
+#: funpaybotengine.types.offers.OfferFields.secrets:5 of
+msgid "Field name: ``fields[secrets]``."
+msgstr "Название поля: ``fields[secrets]``."
+
+#: funpaybotengine.types.offers.OfferFields.active:1 of
+msgid "Whether the offer is active."
+msgstr "Активен ли лот."
+
+#: funpaybotengine.types.offers.OfferFields.active:5 of
+msgid "Field name: ``active``."
+msgstr "Название поля: ``active``."
+
+#: funpaybotengine.types.offers.OfferFields.auto_delivery:5 of
+msgid "Field name: ``auto_delivery``."
+msgstr "Название поля: ``auto_delivery``."
+
+#: funpaybotengine.types.offers.OfferFields.deactivate_after_sale:1 of
+msgid "Whether the offer is deactivated after a sale."
+msgstr "Отключается ли лот после продажи."
+
+#: funpaybotengine.types.offers.OfferFields.deactivate_after_sale:5 of
+msgid "Field name: ``deactivate_after_sale``."
+msgstr "Название поля: ``deactivate_after_sale``."
+
+#: funpaybotengine.types.offers.OfferFields.price:5 of
+msgid "Field name: ``price``."
+msgstr "Название поля: ``price``."
+
+#: funpaybotengine.types.offers.OfferFields.amount:5 of
+msgid "Field name: ``amount``."
+msgstr "Название поля: ``amount``."
+
+#: funpaybotengine.types.orders.OrderPreview:1 of
+msgid "Order preview."
+msgstr "Превью заказа."
+
+#: funpaybotengine.types.orders.OrderPreview.date_text:1 of
+msgid "Order date (as human-readable text)."
+msgstr "Дата заказа (в виде текста)."
+
+#: funpaybotengine.types.orders.OrderPreview.title:1 of
+msgid "Order title."
+msgstr "Название заказа."
+
+#: funpaybotengine.types.orders.OrderPreview.category_text:1 of
+msgid "Category and subcategory of the order (as human-readable text)."
+msgstr "Категория и подкатегория заказа (в виде текста)."
+
+#: funpaybotengine.types.orders.OrderPreview.counterparty:1 of
+msgid "Buyer of a sale or seller of a purchase."
+msgstr "Покупатель, если это продажа, или продавец, если это покупка."
+
+#: funpaybotengine.types.orders.OrderPreview.type:1 of
+msgid "Order type."
+msgstr "Тип заказа."
+
+#: funpaybotengine.types.orders.OrderPreview.timestamp:1 of
+msgid "Order timestamp. ``0`` if the date cannot be parsed."
+msgstr ""
+"Время заказа в формате Unix timestamp. ``0``, если дату не удалось "
+"распознать."
+
+#: funpaybotengine.types.orders.OrderPreviewsBatch:1 of
+msgid "Batch of up to 100 sales or purchases."
+msgstr "Набор продаж или покупок, до 100 штук."
+
+#: funpaybotengine.types.orders.OrderPreviewsBatch.orders:1 of
+msgid "Orders of the batch, from the newest to the oldest."
+msgstr "Заказы, от новых к старым."
+
+#: funpaybotengine.types.orders.OrderPreviewsBatch.next_order_id:1 of
+msgid ""
+"ID of the order that the next batch starts from. ``None`` if this is the "
+"last batch."
+msgstr ""
+"ID заказа, с которого начинается следующий набор. ``None``, если это "
+"последний набор."
+
+#: funpaybotengine.types.orders.OrderPreviewsBatch.next_batch:1 of
+msgid "Get the next batch of orders with the same filters."
+msgstr "Возвращает следующий набор заказов с теми же фильтрами."
+
+#: funpaybotengine.types.orders.OrderPreviewsBatch.next_batch:5 of
+msgid "If this is the last batch or the order type is unknown."
+msgstr "Если это последний набор или тип заказов неизвестен."
+
+#: funpaybotengine.types.orders.OrderPreviewsBatch.order_id_filter:1 of
+msgid "Order ID filter that was applied while getting this batch, if any."
+msgstr ""
+"Фильтр по ID заказа, который был применён при получении этого набора, если "
+"он был."
+
+#: funpaybotengine.types.orders.OrderPreviewsBatch.buyer_username_filter:1 of
+msgid ""
+"Counterparty username filter that was applied while getting this batch, if "
+"any."
+msgstr ""
+"Фильтр по имени второй стороны заказа, который был применён при получении "
+"этого набора, если он был."
+
+#: funpaybotengine.types.orders.OrderPreviewsBatch.status_filter:1 of
+msgid "Order status filter that was applied while getting this batch, if any."
+msgstr ""
+"Фильтр по статусу заказа, который был применён при получении этого набора, "
+"если он был."
+
+#: funpaybotengine.types.orders.OrderPreviewsBatch.game_id_filter:1 of
+msgid ""
+"Category (game) ID filter that was applied while getting this batch, if "
+"any."
+msgstr ""
+"Фильтр по ID категории (игры), который был применён при получении этого "
+"набора, если он был."
+
+#: funpaybotengine.types.orders.OrderPreviewsBatch.other_filters:1 of
+msgid ""
+"Additional query parameters that were applied while getting this batch, if "
+"any."
+msgstr ""
+"Дополнительные параметры запроса, которые были применены при получении "
+"этого набора, если они были."
+
+#: funpaybotengine.types.orders.OrderPreviewsBatch.type:1 of
+msgid "Type of the orders in the batch."
+msgstr "Тип заказов в этом наборе."
+
+#: ../../source/api/types/pages/base.rst:2
+msgid "FunPayPage"
+msgstr ""
+
+#: funpaybotengine.types.pages.base.FunPayPage:1 of
+msgid "Base class for all FunPay pages."
+msgstr "Базовый класс для всех страниц FunPay."
+
+#: funpaybotengine.types.pages.base.FunPayPage.header:1 of
+msgid "Page header."
+msgstr "Шапка страницы."
+
+#: funpaybotengine.types.pages.base.FunPayPage.app_data:1 of
+msgid "App data."
+msgstr "Данные приложения."
+
+#: ../../source/api/types/pages/chat_page.rst:2
+msgid "ChatPage"
+msgstr ""
+
+#: funpaybotengine.types.pages.chat_page.ChatPage:1
+#: funpaybotengine.types.pages.main_page.MainPage:1
+#: funpaybotengine.types.pages.order_page.OrderPage:1
+#: funpaybotengine.types.pages.profile_page.ProfilePage:1
+#: funpaybotengine.types.pages.subcategory_page.SubcategoryPage:1
+#: funpaybotengine.types.pages.transactions_page.TransactionsPage:1 of
+msgid ""
+"Базовые классы: :py:class:`~funpaybotengine.types.pages.base.FunPayPage`, "
+":py:class:`~pydantic.main.BaseModel`"
+msgstr ""
+
+#: funpaybotengine.types.pages.chat_page.ChatPage:1 of
+msgid "Chat page (``https://funpay.com/chat/?node=<chat_id>``)."
+msgstr "Страница чата (``https://funpay.com/chat/?node=<chat_id>``)."
+
+#: funpaybotengine.types.pages.chat_page.ChatPage.chat_previews:1 of
+msgid "Previews of private chats."
+msgstr "Превью личных чатов."
+
+#: funpaybotengine.types.pages.chat_page.ChatPage.chat:1 of
+msgid "Opened chat."
+msgstr "Открытый чат."
+
+#: funpaybotengine.types.pages.chat_page.ChatPage.chat_info:1 of
+msgid "Information about the interlocutor in the opened chat."
+msgstr "Информация о собеседнике в открытом чате."
+
+#: ../../source/api/types/pages/index.rst:2
+msgid "Страницы"
+msgstr ""
+
+#: ../../source/api/types/pages/main_page.rst:2
+msgid "MainPage"
+msgstr ""
+
+#: funpaybotengine.types.pages.main_page.MainPage:1 of
+msgid "Main page (https://funpay.com)."
+msgstr "Главная страница (https://funpay.com)."
+
+#: funpaybotengine.types.pages.main_page.MainPage.last_categories:1 of
+msgid "Recently opened categories."
+msgstr "Недавно открытые категории."
+
+#: funpaybotengine.types.pages.main_page.MainPage.categories:1 of
+msgid "All categories."
+msgstr "Все категории."
+
+#: funpaybotengine.types.pages.main_page.MainPage.secret_chat:1 of
+msgid ""
+"Secret chat (ID: ``2``, name: ``'flood'``). ``None`` on the English version"
+" of the page."
+msgstr ""
+"Секретный чат (ID: ``2``, название: ``'flood'``). ``None`` в английской "
+"версии страницы."
+
+#: ../../source/api/types/pages/my_chips_page.rst:2
+msgid "MyChipsPage"
+msgstr ""
+
+#: funpaybotengine.types.pages.my_chips_page.MyChipsPage:1
+#: funpaybotengine.types.pages.my_offers_page.MyOffersPage:1
+#: funpaybotengine.types.pages.offer_page.OfferPage:1
+#: funpaybotengine.types.pages.settings_page.SettingsPage:1
+#: funpaybotengine.types.pages.sras_info_page.SrasInfoPage:1 of
+msgid ""
+"Базовые классы: :py:class:`~funpaybotengine.types.pages.base.FunPayPage`"
+msgstr ""
+
+#: funpaybotengine.types.pages.my_chips_page.MyChipsPage:1 of
+msgid ""
+"Page with the currency offers of the account in a subcategory "
+"(``https://funpay.com/chips/<subcategory_id>/trade``)."
+msgstr ""
+"Страница с лотами аккаунта с игровой валютой в подкатегории "
+"(``https://funpay.com/chips/<subcategory_id>/trade``)."
+
+#: funpaybotengine.types.pages.my_chips_page.MyChipsPage.category_id:1
+#: funpaybotengine.types.pages.my_offers_page.MyOffersPage.category_id:1 of
+msgid "Category ID, if the page has it."
+msgstr "ID категории, если он есть на странице."
+
+#: funpaybotengine.types.pages.my_chips_page.MyChipsPage.fields:1 of
+msgid "Fields of the offers."
+msgstr "Поля лотов."
+
+#: ../../source/api/types/pages/my_offers_page.rst:2
+msgid "MyOffersPage"
+msgstr ""
+
+#: funpaybotengine.types.pages.my_offers_page.MyOffersPage:1 of
+msgid ""
+"Page with the common offers of the account in a subcategory "
+"(``https://funpay.com/lots/<subcategory_id>/trade``)."
+msgstr ""
+"Страница с обычными лотами аккаунта в подкатегории "
+"(``https://funpay.com/lots/<subcategory_id>/trade``)."
+
+#: funpaybotengine.types.pages.my_offers_page.MyOffersPage.offers:1 of
+msgid "Offers of the account by offer ID."
+msgstr "Лоты аккаунта по их ID."
+
+#: ../../source/api/types/pages/offer_page.rst:2
+msgid "OfferPage"
+msgstr ""
+
+#: funpaybotengine.types.pages.offer_page.OfferPage:1 of
+msgid "Offer page (``https://funpay.com/<lots/chips>/offer?id=<offer_id>``)."
+msgstr ""
+"Страница лота (``https://funpay.com/<lots/chips>/offer?id=<offer_id>``)."
+
+#: funpaybotengine.types.pages.offer_page.OfferPage.subcategory_full_name:1 of
+msgid "Full name of the subcategory."
+msgstr "Полное название подкатегории."
+
+#: funpaybotengine.types.pages.offer_page.OfferPage.fields:1 of
+msgid "Values of the offer parameters by parameter name."
+msgstr "Значения параметров лота по их названиям."
+
+#: funpaybotengine.types.pages.offer_page.OfferPage.chat:1 of
+msgid "Chat with the seller."
+msgstr "Чат с продавцом."
+
+#: funpaybotengine.types.pages.offer_page.OfferPage.payment_options:1 of
+msgid "Payment options by ID."
+msgstr "Варианты оплаты по их ID."
+
+#: ../../source/api/types/pages/order_page.rst:2
+msgid "OrderPage"
+msgstr ""
+
+#: funpaybotengine.types.pages.order_page.OrderPage:1 of
+msgid "Order page (``https://funpay.com/orders/<order_id>/``)."
+msgstr "Страница заказа (``https://funpay.com/orders/<order_id>/``)."
+
+#: ../../source/api/types/pages/order_page.rst:13
+msgid "Отзыв о заказе."
+msgstr ""
+
+#: funpaybotengine.types.pages.order_page.OrderPage.delivered_goods:1 of
+msgid "Goods delivered automatically. ``None`` if there are none."
+msgstr "Автоматически выданные товары. ``None``, если их нет."
+
+#: funpaybotengine.types.pages.order_page.OrderPage.images:1 of
+msgid "URLs of the attached images. ``None`` if there are none."
+msgstr "Ссылки на прикреплённые изображения. ``None``, если их нет."
+
+#: funpaybotengine.types.pages.order_page.OrderPage.order_subcategory_id:1 of
+msgid "ID of the order subcategory."
+msgstr "ID подкатегории заказа."
+
+#: funpaybotengine.types.pages.order_page.OrderPage.order_subcategory_type:1 of
+msgid "Type of the order subcategory."
+msgstr "Тип подкатегории заказа."
+
+#: funpaybotengine.types.pages.order_page.OrderPage.data:1 of
+msgid ""
+"Values of the order parameters by parameter name, in the page language."
+msgstr "Значения параметров заказа по их названиям на языке страницы."
+
+#: funpaybotengine.types.pages.order_page.OrderPage.chat:1 of
+msgid "Chat with the counterparty."
+msgstr "Чат со второй стороной заказа."
+
+#: funpaybotengine.types.pages.order_page.OrderPage.short_description:1 of
+msgid "Short description (title) of the order."
+msgstr "Краткое описание (название) заказа."
+
+#: funpaybotengine.types.pages.order_page.OrderPage.full_description:1 of
+msgid "Detailed description of the order."
+msgstr "Подробное описание заказа."
+
+#: funpaybotengine.types.pages.order_page.OrderPage.amount:1 of
+msgid "Amount of goods in the order."
+msgstr "Количество товара в заказе."
+
+#: funpaybotengine.types.pages.order_page.OrderPage.open_date_text:1 of
+msgid "Date when the order was opened (as human-readable text)."
+msgstr "Дата открытия заказа (в виде текста)."
+
+#: funpaybotengine.types.pages.order_page.OrderPage.close_date_text:1 of
+msgid "Date when the order was closed (as human-readable text)."
+msgstr "Дата закрытия заказа (в виде текста)."
+
+#: funpaybotengine.types.pages.order_page.OrderPage.order_category_name:1
+#: funpaybotengine.types.reviews.Review.category_str:1 of
+msgid "Name of the order category."
+msgstr "Название категории заказа."
+
+#: funpaybotengine.types.pages.order_page.OrderPage.order_subcategory_name:1 of
+msgid "Name of the order subcategory."
+msgstr "Название подкатегории заказа."
+
+#: ../../source/api/types/pages/profile_page.rst:2
+msgid "ProfilePage"
+msgstr ""
+
+#: funpaybotengine.types.pages.profile_page.ProfilePage:1 of
+msgid "Profile page (``https://funpay.com/users/<user_id>/``)."
+msgstr "Страница профиля (``https://funpay.com/users/<user_id>/``)."
+
+#: funpaybotengine.types.pages.profile_page.ProfilePage.badge:1 of
+msgid "User badge."
+msgstr "Значок пользователя."
+
+#: funpaybotengine.types.pages.profile_page.ProfilePage.achievements:1 of
+msgid "User achievements."
+msgstr "Достижения пользователя."
+
+#: funpaybotengine.types.pages.profile_page.ProfilePage.registration_date_text:1
+#: of
+msgid "Registration date of the user (as human-readable text)."
+msgstr "Дата регистрации пользователя (в виде текста)."
+
+#: funpaybotengine.types.pages.profile_page.ProfilePage.rating:1 of
+msgid "User rating."
+msgstr "Рейтинг пользователя."
+
+#: funpaybotengine.types.pages.profile_page.ProfilePage.offers:1 of
+msgid "Offers of the user by subcategory type and subcategory ID."
+msgstr "Лоты пользователя по типу и ID подкатегории."
+
+#: funpaybotengine.types.pages.profile_page.ProfilePage.chat:1 of
+msgid "Chat with the user."
+msgstr "Чат с пользователем."
+
+#: funpaybotengine.types.pages.profile_page.ProfilePage.reviews:1 of
+msgid "First batch of the user reviews."
+msgstr "Первый набор отзывов о пользователе."
+
+#: ../../source/api/types/pages/settings_page.rst:2
+msgid "SettingsPage"
+msgstr ""
+
+#: funpaybotengine.types.pages.settings_page.SettingsPage:1 of
+msgid "Account settings page (https://funpay.com/account/settings)."
+msgstr "Страница настроек аккаунта (https://funpay.com/account/settings)."
+
+#: funpaybotengine.types.pages.settings_page.SettingsPage.settings:1
+#: funpaybotengine.types.settings.Settings:1 of
+msgid "Account settings."
+msgstr "Настройки аккаунта."
+
+#: ../../source/api/types/pages/sras_info_page.rst:2
+msgid "SrasInfoPage"
+msgstr ""
+
+#: funpaybotengine.types.pages.sras_info_page.SrasInfoPage:1 of
+msgid ""
+"Page with the limits on the seller rating shown in subcategories "
+"(https://funpay.com/sras/info)."
+msgstr ""
+"Страница с ограничениями рейтинга продавца, который показывается в "
+"подкатегориях (https://funpay.com/sras/info)."
+
+#: funpaybotengine.types.pages.sras_info_page.SrasInfoPage.restrictions:1 of
+msgid "Restrictions by subcategory type and subcategory ID."
+msgstr "Ограничения по типу и ID подкатегории."
+
+#: ../../source/api/types/pages/subcategory_page.rst:2
+msgid "SubcategoryPage"
+msgstr ""
+
+#: funpaybotengine.types.pages.subcategory_page.SubcategoryPage:1 of
+msgid ""
+"Subcategory page (``https://funpay.com/<lots/chips>/<subcategory_id>/``)."
+msgstr ""
+"Страница подкатегории "
+"(``https://funpay.com/<lots/chips>/<subcategory_id>/``)."
+
+#: funpaybotengine.types.pages.subcategory_page.SubcategoryPage.related_subcategories:1
+#: of
+msgid ""
+"Subcategories of the same category, including this one, if the page has "
+"them."
+msgstr "Подкатегории той же категории, включая эту, если они есть на странице."
+
+#: funpaybotengine.types.pages.subcategory_page.SubcategoryPage.offers:1 of
+msgid "Offers of the subcategory."
+msgstr "Лоты подкатегории."
+
+#: ../../source/api/types/pages/transactions_page.rst:2
+msgid "TransactionsPage"
+msgstr ""
+
+#: funpaybotengine.types.pages.transactions_page.TransactionsPage:1 of
+msgid ""
+"Page with the balance and transactions of the account "
+"(https://funpay.com/account/balance)."
+msgstr ""
+"Страница с балансом и транзакциями аккаунта "
+"(https://funpay.com/account/balance)."
+
+#: funpaybotengine.types.pages.transactions_page.TransactionsPage.rub_balance:1
+#: of
+msgid "RUB balance."
+msgstr "Баланс в RUB."
+
+#: funpaybotengine.types.pages.transactions_page.TransactionsPage.usd_balance:1
+#: of
+msgid "USD balance."
+msgstr "Баланс в USD."
+
+#: funpaybotengine.types.pages.transactions_page.TransactionsPage.eur_balance:1
+#: of
+msgid "EUR balance."
+msgstr "Баланс в EUR."
+
+#: funpaybotengine.types.pages.transactions_page.TransactionsPage.transactions:1
+#: of
+msgid "First batch of the transactions."
+msgstr "Первый набор транзакций."
+
+#: ../../source/api/types/reviews.rst:2
+msgid "Отзывы"
+msgstr ""
+
+#: funpaybotengine.types.reviews.Review:1 of
+msgid "Review from a profile page or an order page."
+msgstr "Отзыв со страницы профиля или страницы заказа."
+
+#: funpaybotengine.types.reviews.Review.order_total:1 of
+msgid "Approximate total of the order. FunPay may round it significantly."
+msgstr "Примерная сумма заказа. FunPay может сильно её округлять."
+
+#: funpaybotengine.types.reviews.Review.sender_username:1 of
+msgid "Username of the review author."
+msgstr "Имя автора отзыва."
+
+#: funpaybotengine.types.reviews.Review.sender_id:1 of
+msgid "ID of the review author."
+msgstr "ID автора отзыва."
+
+#: funpaybotengine.types.reviews.Review.sender_avatar_url:1 of
+msgid "URL of the avatar of the review author."
+msgstr "Ссылка на аватар автора отзыва."
+
+#: funpaybotengine.types.reviews.Review.date_text:1 of
+msgid ""
+"Relative date of the order in the page language, such as ``2 months ago``."
+msgstr ""
+"Относительная дата заказа на языке страницы, например ``2 месяца назад``."
+
+#: funpaybotengine.types.reviews.Review.timestamp:1 of
+msgid "Review timestamp. ``0`` if the date cannot be parsed."
+msgstr ""
+"Время отзыва в формате Unix timestamp. ``0``, если дату не удалось "
+"распознать."
+
+#: funpaybotengine.types.reviews.Review.timestamp:3 of
+msgid "Available only for reviews that the account received or wrote."
+msgstr "Доступно только для отзывов, которые получил или написал аккаунт."
+
+#: funpaybotengine.types.reviews.ReviewsBatch:1 of
+msgid "Batch of up to 25 reviews."
+msgstr "Набор отзывов, до 25 штук."
+
+#: funpaybotengine.types.reviews.ReviewsBatch.reviews:1 of
+msgid "Reviews of the batch, from the newest to the oldest."
+msgstr "Отзывы, от новых к старым."
+
+#: funpaybotengine.types.reviews.ReviewsBatch.user_id:1 of
+msgid "ID of the user who received the reviews."
+msgstr "ID пользователя, который получил отзывы."
+
+#: funpaybotengine.types.reviews.ReviewsBatch.filter:1 of
+msgid ""
+"Filter that was applied while getting this batch: a rating from ``'1'`` to "
+"``'5'`` or an empty string if there was no filter."
+msgstr ""
+"Фильтр, который был применён при получении этого набора: оценка от ``'1'`` "
+"до ``'5'`` или пустая строка, если фильтра не было."
+
+#: funpaybotengine.types.reviews.ReviewsBatch.next_review_id:1 of
+msgid ""
+"ID of the review that the next batch starts from. ``None`` if this is the "
+"last batch."
+msgstr ""
+"ID отзыва, с которого начинается следующий набор. ``None``, если это "
+"последний набор."
+
+#: funpaybotengine.types.reviews.ReviewsBatch.next_batch:1 of
+msgid "Get the next batch of reviews with the same filter."
+msgstr "Возвращает следующий набор отзывов с тем же фильтром."
+
+#: funpaybotengine.types.reviews.ReviewsBatch.next_batch:5 of
+msgid ""
+"If this is the last batch or "
+":attr:`~funpaybotengine.types.reviews.ReviewsBatch.user_id` is ``None``."
+msgstr ""
+"Если это последний набор или "
+":attr:`~funpaybotengine.types.reviews.ReviewsBatch.user_id` равен ``None``."
+
+#: ../../source/api/types/runner_requests.rst:2
+msgid "Запросы к раннеру"
+msgstr ""
+
+#: funpaybotengine.types.requests.runner.Action:1
+#: funpaybotengine.types.requests.runner.RequestableObject:1 of
+msgid ""
+"Базовые классы: :py:class:`~abc.ABC`, :py:class:`~pydantic.main.BaseModel`"
+msgstr ""
+
+#: funpaybotengine.types.requests.runner.RequestableObject:1 of
+msgid ""
+"Base class for all objects that can be requested from the runner with "
+":class:`~funpaybotengine.methods.RunnerRequest`."
+msgstr ""
+"Базовый класс для всех объектов, которые можно запросить у раннера с "
+"помощью :class:`~funpaybotengine.methods.RunnerRequest`."
+
+#: funpaybotengine.types.requests.runner.CPURequestObject.type:1
+#: funpaybotengine.types.requests.runner.ChatBookmarksRequestObject.type:1
+#: funpaybotengine.types.requests.runner.ChatCounterRequestObject.type:1
+#: funpaybotengine.types.requests.runner.NodeRequestObject.type:1
+#: funpaybotengine.types.requests.runner.OrdersCountersRequestObject.type:1
+#: funpaybotengine.types.requests.runner.RequestableObject.type:1
+#: funpaybotengine.types.updates.RunnerResponseObject.type:1 of
+msgid "Object type."
+msgstr "Тип объекта."
+
+#: funpaybotengine.types.requests.runner.ChatBookmarksRequestObject.as_data_dict:1
+#: funpaybotengine.types.requests.runner.ChatCounterRequestObject.as_data_dict:1
+#: funpaybotengine.types.requests.runner.OrdersCountersRequestObject.as_data_dict:1
+#: funpaybotengine.types.requests.runner.RequestableObject.as_data_dict:1 of
+msgid "Get the request data for FunPay."
+msgstr "Возвращает данные запроса для FunPay."
+
+#: funpaybotengine.types.requests.runner.ChatBookmarksRequestObject.as_data_dict:3
+#: funpaybotengine.types.requests.runner.ChatCounterRequestObject.as_data_dict:3
+#: funpaybotengine.types.requests.runner.OrdersCountersRequestObject.as_data_dict:3
+#: funpaybotengine.types.requests.runner.RequestableObject.as_data_dict:3 of
+msgid "Bot that makes the request."
+msgstr "Бот, который выполняет запрос."
+
+#: funpaybotengine.types.requests.runner.ChatBookmarksRequestObject.as_data_dict:4
+#: funpaybotengine.types.requests.runner.ChatCounterRequestObject.as_data_dict:4
+#: funpaybotengine.types.requests.runner.OrdersCountersRequestObject.as_data_dict:4
+#: funpaybotengine.types.requests.runner.RequestableObject.as_data_dict:4 of
+msgid "Dictionary with the request data."
+msgstr "Словарь с данными запроса."
+
+#: funpaybotengine.types.requests.runner.CPURequestObject:1
+#: funpaybotengine.types.requests.runner.ChatBookmarksRequestObject:1
+#: funpaybotengine.types.requests.runner.ChatCounterRequestObject:1
+#: funpaybotengine.types.requests.runner.NodeRequestObject:1
+#: funpaybotengine.types.requests.runner.OrdersCountersRequestObject:1 of
+msgid ""
+"Базовые классы: "
+":py:class:`~funpaybotengine.types.requests.runner.RequestableObject`, "
+":py:class:`~pydantic.main.BaseModel`"
+msgstr ""
+
+#: funpaybotengine.types.requests.runner.OrdersCountersRequestObject:1 of
+msgid "Request for the numbers of active orders of the account."
+msgstr "Запрос количества активных заказов аккаунта."
+
+#: funpaybotengine.types.requests.runner.CPURequestObject.runner_tag:1
+#: funpaybotengine.types.requests.runner.ChatBookmarksRequestObject.runner_tag:1
+#: funpaybotengine.types.requests.runner.ChatCounterRequestObject.runner_tag:1
+#: funpaybotengine.types.requests.runner.NodeRequestObject.runner_tag:1
+#: funpaybotengine.types.requests.runner.OrdersCountersRequestObject.runner_tag:1
+#: of
+msgid "Runner tag. Defaults to a random one."
+msgstr "Тег раннера. По умолчанию случайный."
+
+#: funpaybotengine.types.requests.runner.ChatCounterRequestObject:1 of
+msgid "Request for the number of unread chats of the account."
+msgstr "Запрос количества непрочитанных чатов аккаунта."
+
+#: funpaybotengine.types.requests.runner.ChatBookmarksRequestObject:1 of
+msgid "Request for the list of recent private chats of the account."
+msgstr "Запрос списка последних личных чатов аккаунта."
+
+#: funpaybotengine.types.requests.runner.ChatBookmarksRequestObject.data:1 of
+msgid ""
+"Pairs of a chat ID and the ID of its last message. It should be ``False``."
+msgstr ""
+"Пары из ID чата и ID его последнего сообщения. Следует использовать "
+"``False``."
+
+#: funpaybotengine.types.requests.runner.CPURequestObject:1 of
+msgid "Request for the offer that the specified user is currently viewing."
+msgstr "Запрос лота, который сейчас просматривает указанный пользователь."
+
+#: funpaybotengine.types.requests.runner.NodeRequestObject:1 of
+msgid "Request for the messages of the specified chat."
+msgstr "Запрос сообщений указанного чата."
+
+#: funpaybotengine.types.requests.runner.NodeRequestObject.data:1 of
+msgid ""
+"Message history parameters. If ``False``, the last 50 messages of the chat "
+"are returned."
+msgstr ""
+"Параметры истории сообщений. Если ``False``, возвращаются последние 50 "
+"сообщений чата."
+
+#: funpaybotengine.types.requests.runner.RequestNodeInfo:1
+#: funpaybotengine.types.requests.runner.SendingMessageData:1 of
+msgid "Базовые классы: :py:class:`~pydantic.main.BaseModel`"
+msgstr ""
+
+#: funpaybotengine.types.requests.runner.RequestNodeInfo:1 of
+msgid ""
+"Message history parameters of a "
+":class:`~funpaybotengine.types.requests.runner.NodeRequestObject`."
+msgstr ""
+"Параметры истории сообщений для "
+":class:`~funpaybotengine.types.requests.runner.NodeRequestObject`."
+
+#: funpaybotengine.types.requests.runner.RequestNodeInfo.after_message_id:1 of
+msgid ""
+"ID of the message after which messages are returned. If ``0``, the last "
+"messages of the chat are returned."
+msgstr ""
+"ID сообщения, после которого возвращаются сообщения. Если ``0``, "
+"возвращаются последние сообщения чата."
+
+#: funpaybotengine.types.requests.runner.RequestNodeInfo.show_avatar:1 of
+msgid ""
+"Whether the returned HTML includes user avatars. Applies to public chats "
+"only."
+msgstr ""
+"Есть ли в возвращаемом HTML аватары пользователей. Действует только для "
+"публичных чатов."
+
+#: funpaybotengine.types.requests.runner.RequestNodeInfo.content:1 of
+msgid "Message text. Always empty."
+msgstr "Текст сообщения. Всегда пустой."
+
+#: funpaybotengine.types.requests.runner.Action:1 of
+msgid ""
+"Base class for all actions that the runner can execute with "
+":class:`~funpaybotengine.methods.RunnerRequest`."
+msgstr ""
+"Базовый класс для всех действий, которые раннер может выполнить с помощью "
+":class:`~funpaybotengine.methods.RunnerRequest`."
+
+#: funpaybotengine.types.requests.runner.Action.action:1
+#: funpaybotengine.types.requests.runner.SendMessageAction.action:1 of
+msgid "Action type."
+msgstr "Тип действия."
+
+#: funpaybotengine.types.requests.runner.SendMessageAction:1 of
+msgid ""
+"Базовые классы: :py:class:`~funpaybotengine.types.requests.runner.Action`, "
+":py:class:`~pydantic.main.BaseModel`"
+msgstr ""
+
+#: funpaybotengine.types.requests.runner.SendMessageAction:1 of
+msgid "Action that sends a message to a chat."
+msgstr "Действие, которое отправляет сообщение в чат."
+
+#: funpaybotengine.types.requests.runner.SendMessageAction.message_data:1 of
+msgid "Message to send."
+msgstr "Сообщение, которое нужно отправить."
+
+#: funpaybotengine.types.requests.runner.SendingMessageData:1 of
+msgid ""
+"Message of a "
+":class:`~funpaybotengine.types.requests.runner.SendMessageAction`."
+msgstr ""
+"Сообщение для "
+":class:`~funpaybotengine.types.requests.runner.SendMessageAction`."
+
+#: funpaybotengine.types.requests.runner.SendingMessageData.chat_id:1 of
+msgid "ID or name of the chat to send the message to."
+msgstr "ID или название чата, в который отправляется сообщение."
+
+#: funpaybotengine.types.requests.runner.SendingMessageData.after_message_id:1
+#: of
+msgid "Has no effect."
+msgstr "Ни на что не влияет."
+
+#: funpaybotengine.types.requests.runner.SendingMessageData.message_text:1 of
+msgid "Text of the message. It should be empty when an image is sent."
+msgstr "Текст сообщения. При отправке изображения его следует оставить пустым."
+
+#: funpaybotengine.types.requests.runner.SendingMessageData.image_id:1 of
+msgid "ID of the image. It should be ``None`` when a text is sent."
+msgstr "ID изображения. При отправке текста следует оставить ``None``."
+
+#: ../../source/api/types/settings.rst:2
+msgid "Настройки"
+msgstr ""
+
+#: funpaybotengine.types.settings.Settings.telegram_username:1 of
+msgid "Username of the connected Telegram account."
+msgstr "Имя пользователя подключённого аккаунта Telegram."
+
+#: funpaybotengine.types.settings.Settings.telegram_notifications:1 of
+msgid "Whether Telegram notifications are enabled."
+msgstr "Включены ли уведомления в Telegram."
+
+#: funpaybotengine.types.settings.Settings.push_notifications:1 of
+msgid "Whether push notifications are enabled."
+msgstr "Включены ли push-уведомления."
+
+#: funpaybotengine.types.settings.Settings.email_notifications:1 of
+msgid "Whether email notifications are enabled."
+msgstr "Включены ли уведомления по электронной почте."
+
+#: funpaybotengine.types.settings.Settings.offers_hidden:1 of
+msgid "Whether the offers are hidden. Available only for sellers."
+msgstr "Скрыты ли лоты. Доступно только для продавцов."
+
+#: ../../source/api/types/sras.rst:2
+msgid "Ограничения SRAS"
+msgstr ""
+
+#: funpaybotengine.types.sras.SrasSectionRestriction:1 of
+msgid "Limit on the seller rating shown in a subcategory."
+msgstr "Ограничение рейтинга продавца, который показывается в подкатегории."
+
+#: funpaybotengine.types.sras.SrasSectionRestriction.max_rating:1 of
+msgid ""
+"Maximum number of stars that FunPay shows for the seller in this "
+"subcategory, even if the real rating is higher."
+msgstr ""
+"Максимальное количество звёзд, которое FunPay показывает у продавца в этой "
+"подкатегории, даже если его настоящий рейтинг выше."
+
+#: ../../source/api/types/updates.rst:2
+msgid "Ответы раннера"
+msgstr ""
+
+#: funpaybotengine.types.updates.RunnerResponse:1 of
+msgid "Result of :class:`~funpaybotengine.methods.RunnerRequest`."
+msgstr "Результат :class:`~funpaybotengine.methods.RunnerRequest`."
+
+#: funpaybotengine.types.updates.RunnerResponse:3 of
+msgid "A field is ``None`` if the response does not have such data."
+msgstr ""
+"Если в ответе нет каких-либо данных, соответствующее поле равно ``None``."
+
+#: funpaybotengine.types.updates.RunnerResponse.orders_counters:1
+#: funpaybotengine.types.updates.OrdersCounters:1 of
+msgid "Numbers of active orders."
+msgstr "Количество активных заказов."
+
+#: funpaybotengine.types.updates.ChatBookmarks.counter:1
+#: funpaybotengine.types.updates.ChatCounter.counter:1
+#: funpaybotengine.types.updates.RunnerResponse.chat_counter:1
+#: funpaybotengine.types.updates.ChatCounter:1 of
+msgid "Number of unread chats."
+msgstr "Количество непрочитанных чатов."
+
+#: funpaybotengine.types.updates.RunnerResponse.chat_bookmarks:1
+#: funpaybotengine.types.updates.ChatBookmarks:1 of
+msgid "List of recent private chats."
+msgstr "Список последних личных чатов."
+
+#: funpaybotengine.types.updates.RunnerResponse.cpu:1 of
+msgid "Offers that the requested users are currently viewing."
+msgstr "Лоты, которые сейчас просматривают запрошенные пользователи."
+
+#: funpaybotengine.types.updates.RunnerResponse.nodes:1 of
+msgid "Requested chats."
+msgstr "Запрошенные чаты."
+
+#: funpaybotengine.types.updates.RunnerResponse.unknown_objects:1 of
+msgid "Objects of unknown types."
+msgstr "Объекты неизвестных типов."
+
+#: funpaybotengine.types.updates.RunnerResponse.response:1 of
+msgid "Result of the action."
+msgstr "Результат действия."
+
+#: funpaybotengine.types.updates.RunnerResponse.timestamp:1 of
+msgid "Response timestamp."
+msgstr "Время ответа в формате Unix timestamp."
+
+#: funpaybotengine.types.updates.RunnerResponseObject:1 of
+msgid ""
+"Базовые классы: :py:class:`~funpaybotengine.types.base.FunPayObject`, "
+":py:class:`~pydantic.main.BaseModel`, :py:class:`~typing.Generic`\\ "
+"[:py:obj:`~funpaybotengine.types.updates.UpdateData`]"
+msgstr ""
+
+#: funpaybotengine.types.updates.RunnerResponseObject:1 of
+msgid ""
+"One object from a :class:`~funpaybotengine.types.updates.RunnerResponse`."
+msgstr "Один объект из :class:`~funpaybotengine.types.updates.RunnerResponse`."
+
+#: funpaybotengine.types.updates.RunnerResponseObject.id:1 of
+msgid "ID of the related user or chat."
+msgstr "ID связанного пользователя или чата."
+
+#: funpaybotengine.types.updates.RunnerResponseObject.tag:1 of
+msgid "Runner tag."
+msgstr "Тег раннера."
+
+#: funpaybotengine.types.updates.RunnerResponseObject.data:1 of
+msgid "Object data. ``False`` if FunPay returned no data."
+msgstr "Данные объекта. ``False``, если FunPay не вернул данные."
+
+#: funpaybotengine.types.updates.OrdersCounters.purchases:1 of
+msgid "Number of active purchases."
+msgstr "Количество активных покупок."
+
+#: funpaybotengine.types.updates.OrdersCounters.sales:1 of
+msgid "Number of active sales."
+msgstr "Количество активных продаж."
+
+#: funpaybotengine.types.updates.ChatBookmarks.latest_message_id:1
+#: funpaybotengine.types.updates.ChatCounter.latest_message_id:1 of
+msgid "ID of the latest unread message among all chats."
+msgstr "ID последнего непрочитанного сообщения среди всех чатов."
+
+#: funpaybotengine.types.updates.ChatBookmarks.order:1 of
+msgid "IDs of the chats in the order they are listed."
+msgstr "ID чатов в том порядке, в котором они идут в списке."
+
+#: funpaybotengine.types.updates.ChatBookmarks.chat_previews:1 of
+msgid "Chat previews."
+msgstr "Превью чатов."
+
+#: funpaybotengine.types.updates.ChatNode:1 of
+msgid "Chat with its messages."
+msgstr "Чат с его сообщениями."
+
+#: funpaybotengine.types.updates.ChatNode.node:1 of
+msgid "Chat information."
+msgstr "Информация о чате."
+
+#: funpaybotengine.types.updates.ChatNode.messages:1 of
+msgid "Chat messages."
+msgstr "Сообщения чата."
+
+#: funpaybotengine.types.updates.NodeInfo:1 of
+msgid ""
+"Chat information of a :class:`~funpaybotengine.types.updates.ChatNode`."
+msgstr "Информация о чате из :class:`~funpaybotengine.types.updates.ChatNode`."
+
+#: funpaybotengine.types.updates.ActionResponse:1 of
+msgid "Result of a runner action."
+msgstr "Результат действия раннера."
+
+#: funpaybotengine.types.updates.ActionResponse.error:1 of
+msgid "Error text, if the action failed."
+msgstr "Текст ошибки, если действие не удалось выполнить."
+
+#: ../../source/api/types/withdraw.rst:2
+msgid "Вывод средств"
+msgstr ""
+
+#: funpaybotengine.types.withdraw.WithdrawCalcResult:1 of
+msgid "Result of :class:`~funpaybotengine.methods.WithdrawCalc`."
+msgstr "Результат :class:`~funpaybotengine.methods.WithdrawCalc`."
+
+#: funpaybotengine.types.withdraw.WithdrawCalcResult:3 of
+msgid ""
+"Contains only the amount calculated by FunPay. The amount passed in the "
+"request is ``None``."
+msgstr ""
+"Содержит только сумму, которую рассчитал FunPay. Сумма, переданная в "
+"запросе, равна ``None``."
+
+#: funpaybotengine.types.withdraw.WithdrawCalcResult.amount_int:1 of
+msgid "Amount to be taken from the FunPay balance, if calculated."
+msgstr "Сумма, которая спишется с баланса FunPay, если она рассчитана."
+
+#: funpaybotengine.types.withdraw.WithdrawCalcResult.amount_ext:1 of
+msgid ""
+"Amount to be received in the wallet, with the fee deducted, if calculated."
+msgstr ""
+"Сумма, которая поступит на кошелёк за вычетом комиссии, если она "
+"рассчитана."

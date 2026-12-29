@@ -31,53 +31,44 @@ UpdateData = TypeVar('UpdateData')
 
 # ------ Simple objects ------
 class OrdersCounters(FunPayObject, BaseModel):
-    """Represents an order counters data from runner response."""
+    """Numbers of active orders."""
 
     purchases: int
-    """Active purchases amount."""
+    """Number of active purchases."""
+
     sales: int
-    """Active sales amount."""
+    """Number of active sales."""
 
 
 class ChatBookmarks(FunPayObject, BaseModel):
-    """Represents a chat bookmarks data from runner response."""
+    """List of recent private chats."""
 
     counter: int
-    """Unread chats amount."""
+    """Number of unread chats."""
 
     latest_message_id: int
-    """
-    ID of the latest unread message.
-
-    If there are new messages in multiple chats, 
-    this field contains the ID of the most recent message among all of them.
-    """
+    """ID of the latest unread message among all chats."""
 
     order: list[int]
-    """Order of chat previews (list of chats IDs)."""
+    """IDs of the chats in the order they are listed."""
 
     chat_previews: list[PrivateChatPreview]
-    """List of chat previews."""
+    """Chat previews."""
 
 
 class ChatCounter(FunPayObject, BaseModel):
-    """Represents a chat counter data from runner response."""
+    """Number of unread chats."""
 
     counter: int
-    """Unread chats amount."""
+    """Number of unread chats."""
 
     latest_message_id: int
-    """
-    ID of the latest unread message.
-
-    If there are new messages in multiple chats, 
-    this field contains the ID of the most recent message among all of them.
-    """
+    """ID of the latest unread message among all chats."""
 
 
 # ------ Nodes ------
 class NodeInfo(FunPayObject, BaseModel):
-    """Represents a chat info in chat data from runner response."""
+    """Chat information of a :class:`~funpaybotengine.types.updates.ChatNode`."""
 
     id: int
     """Chat ID."""
@@ -90,13 +81,13 @@ class NodeInfo(FunPayObject, BaseModel):
 
 
 class ChatNode(FunPayObject, BaseModel):
-    """Represents a chat data from runner response."""
+    """Chat with its messages."""
 
     node: NodeInfo
-    """Chat info."""
+    """Chat information."""
 
     messages: list[Message]
-    """List of messages."""
+    """Chat messages."""
 
     has_history: bool
     """Purpose is unknown."""  # todo
@@ -104,55 +95,59 @@ class ChatNode(FunPayObject, BaseModel):
 
 # ------ Response to action ------
 class ActionResponse(FunPayObject, BaseModel):
-    """Represents an action response data from runner response."""
+    """Result of a runner action."""
 
     error: str | None
-    """Error text, if an error occurred while processing a request."""
+    """Error text, if the action failed."""
 
 
 # ------ Update obj ------
 class RunnerResponseObject(FunPayObject, BaseModel, Generic[UpdateData]):
-    """Represents a single runner response object from runner response."""
+    """One object from a :class:`~funpaybotengine.types.updates.RunnerResponse`."""
 
     type: RunnerDataType
     """Object type."""
 
     id: int | str
-    """Related ID (user ID / chat ID / etc)."""
+    """ID of the related user or chat."""
 
     tag: str
     """Runner tag."""
 
     data: UpdateData | Literal[False]
-    """Runner object data."""
+    """Object data. ``False`` if FunPay returned no data."""
 
 
 class RunnerResponse(FunPayObject, BaseModel):
-    """Represents a runner response."""
+    """
+    Result of :class:`~funpaybotengine.methods.RunnerRequest`.
+
+    A field is ``None`` if the response does not have such data.
+    """
 
     orders_counters: RunnerResponseObject[OrdersCounters] | None
-    """Orders counters data."""
+    """Numbers of active orders."""
 
     chat_counter: RunnerResponseObject[ChatCounter] | None
-    """Chat counter data."""
+    """Number of unread chats."""
 
     chat_bookmarks: RunnerResponseObject[ChatBookmarks] | None
-    """Chat bookmarks data."""
+    """List of recent private chats."""
 
     cpu: tuple[RunnerResponseObject[CurrentlyViewingOfferInfo], ...] | None
-    """Currently viewing offer info."""
+    """Offers that the requested users are currently viewing."""
 
     nodes: tuple[RunnerResponseObject[ChatNode], ...] | None
-    """Nodes data."""
+    """Requested chats."""
 
     unknown_objects: tuple[Mapping[str, Any], ...] | None
-    """Datas with unknown type."""
+    """Objects of unknown types."""
 
     response: ActionResponse | None
-    """Action response."""
+    """Result of the action."""
 
     timestamp: int = None  # type: ignore  # before validator self.get_timestamp returns value
-    """Runner response timestamp (UTC)."""
+    """Response timestamp."""
 
     @field_validator('unknown_objects', mode='before')
     @classmethod

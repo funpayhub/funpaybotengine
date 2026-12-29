@@ -15,7 +15,7 @@ from funpaybotengine.types.common import MoneyValue, UserPreview
 
 
 class OrderPreview(FunPayObject, BaseModel):
-    """Represents an order preview."""
+    """Order preview."""
 
     def model_post_init(self, context: dict[Any, Any]) -> None:
         super().model_post_init(context)
@@ -36,7 +36,7 @@ class OrderPreview(FunPayObject, BaseModel):
     """Order title."""
 
     category_text: str
-    """Order category and subcategory text."""
+    """Category and subcategory of the order (as human-readable text)."""
 
     status: OrderStatus
     """Order status."""
@@ -45,18 +45,14 @@ class OrderPreview(FunPayObject, BaseModel):
     """Order total."""
 
     counterparty: UserPreview
-    """Associated counterparty info."""
+    """Buyer of a sale or seller of a purchase."""
 
     type: OrderType = OrderType.UNKNOWN
-    """Order preview type."""
+    """Order type."""
 
     @property
     def timestamp(self) -> int:
-        """
-        Order timestamp.
-
-        ``0``, if an error occurred while parsing.
-        """
+        """Order timestamp. ``0`` if the date cannot be parsed."""
         try:
             return parse_date_string(self.date_text)
         except ValueError:
@@ -64,25 +60,13 @@ class OrderPreview(FunPayObject, BaseModel):
 
 
 class OrderPreviewsBatch(FunPayObject):
-    """
-    Represents a single batch of order previews.
-
-    This batch contains a portion of all available order previews (typically 100),
-    along with metadata required to fetch the next batch.
-    """
+    """Batch of up to 100 sales or purchases."""
 
     orders: tuple[OrderPreview, ...]
-    """List of order previews included in this batch."""
+    """Orders of the batch, from the newest to the oldest."""
 
     next_order_id: str | None
-    """
-    ID of the next order to use as a cursor for pagination.
-
-    If present, this value should be included in the next request to fetch the 
-    following batch of order previews. 
-
-    If ``None``, there are no more orders to load.
-    """
+    """ID of the order that the next batch starts from. ``None`` if this is the last batch."""
 
     _type: OrderType = PrivateAttr(OrderType.UNKNOWN)
     _order_id_filter: str | None = PrivateAttr(None)
@@ -101,6 +85,13 @@ class OrderPreviewsBatch(FunPayObject):
         self._type = context.get('order_preview_type', OrderType.UNKNOWN)
 
     async def next_batch(self) -> OrderPreviewsBatch:
+        """
+        Get the next batch of orders with the same filters.
+
+        :return: :class:`~funpaybotengine.types.orders.OrderPreviewsBatch` object with orders from
+            the newest to the oldest.
+        :raises ValueError: If this is the last batch or the order type is unknown.
+        """
         if not self.next_order_id:
             raise ValueError('Last batch.')
         if self.type is OrderType.UNKNOWN:
@@ -129,24 +120,30 @@ class OrderPreviewsBatch(FunPayObject):
 
     @property
     def order_id_filter(self) -> str | None:
+        """Order ID filter that was applied while getting this batch, if any."""
         return self._order_id_filter
 
     @property
     def buyer_username_filter(self) -> str | None:
+        """Counterparty username filter that was applied while getting this batch, if any."""
         return self._buyer_username_filter
 
     @property
     def status_filter(self) -> OrderStatus | str | None:
+        """Order status filter that was applied while getting this batch, if any."""
         return self._status_filter
 
     @property
     def game_id_filter(self) -> int | None:
+        """Category (game) ID filter that was applied while getting this batch, if any."""
         return self._game_id_filter
 
     @property
     def other_filters(self) -> dict[str, str] | None:
+        """Additional query parameters that were applied while getting this batch, if any."""
         return self._other_filters
 
     @property
     def type(self) -> OrderType:
+        """Type of the orders in the batch."""
         return self._type

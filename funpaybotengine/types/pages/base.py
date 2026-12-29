@@ -11,7 +11,7 @@ from funpaybotengine.types.common_page_elements import AppData, PageHeader
 
 
 class FunPayPage(FunPayObject, BaseModel):
-    """Base class for FunPay pages."""
+    """Base class for all FunPay pages."""
 
     header: PageHeader
     """Page header."""
