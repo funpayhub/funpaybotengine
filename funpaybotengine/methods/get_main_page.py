@@ -14,9 +14,11 @@ from funpaybotengine.client.session import HTTPMethod
 
 class GetMainPage(FunPayMethod[MainPage]):
     """
-    Get the main page method (``https://funpay.com/``).
+    Get the main page.
 
-    Returns ``funpaybotengine.types.pages.MainPage`` obj.
+    :param change_locale: New FunPay language. If ``None``, the language does not change.
+        Defaults to ``None``.
+    :return: :class:`~funpaybotengine.types.pages.main_page.MainPage` object.
     """
 
     path = ''
@@ -28,8 +30,3 @@ class GetMainPage(FunPayMethod[MainPage]):
     model_to_build = MainPage
 
     change_locale: Language | None = None
-    """
-    Change locale to specified.
-    
-    Defaults to ``None``.
-    """

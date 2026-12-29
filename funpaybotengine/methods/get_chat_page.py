@@ -13,9 +13,10 @@ from funpaybotengine.types.pages.chat_page import ChatPage
 
 class GetChatPage(FunPayMethod[ChatPage]):
     """
-    Get chat method (``https://funpay.com/chat/history``).
+    Get the chat page.
 
-    Returns max. 50 messages before ``before_message_id``.
+    :param chat_id: Chat ID or name.
+    :return: :class:`~funpaybotengine.types.pages.chat_page.ChatPage` object.
     """
 
     path = 'chat/'
@@ -27,4 +28,3 @@ class GetChatPage(FunPayMethod[ChatPage]):
     model_to_build = ChatPage
 
     chat_id: int | str
-    """Chat ID."""

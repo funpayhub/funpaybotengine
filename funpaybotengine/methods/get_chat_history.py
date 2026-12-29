@@ -19,9 +19,13 @@ if TYPE_CHECKING:
 
 class GetChatHistory(FunPayJsonMethod[list[Message]]):
     """
-    Get chat history method (``https://funpay.com/chat/history``).
+    Get up to 100 messages from the chat history.
 
-    Returns max. 50 messages before ``before_message_id``.
+    :param chat_id: Chat ID or name.
+    :param before_message_id: Only messages with an ID lower than this one are returned.
+        Defaults to ``999999999999999999``, which returns the latest messages.
+    :return: List of :class:`~funpaybotengine.types.messages.Message` objects, from the
+        oldest to the newest.
     """
 
     path = 'chat/history'
@@ -33,17 +37,7 @@ class GetChatHistory(FunPayJsonMethod[list[Message]]):
     allow_uninitialized = True
 
     chat_id: int | str
-    """Chat ID."""
-
     before_message_id: int = 999999999999999999
-    """
-    Message ID to paginate history **backwards from** (exclusive).
-
-    Messages with IDs **less than** this one will be returned,
-    i.e. history will be fetched in reverse order *before* this message.
-
-    Defaults to ``999999999999999999``
-    """
 
     async def parse_result(self, response: RawResponse[Any]) -> list[ParserMessage]:
         data = await super().parse_result(response)

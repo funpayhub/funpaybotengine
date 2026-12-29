@@ -16,9 +16,10 @@ if TYPE_CHECKING:
 
 class DeleteReview(FunPayMethod[bool]):
     """
-    Delete a review / reply to review (``https://funpay.com/orders/reviewDelete``).
+    Delete the review or the review reply that the account left on an order.
 
-    Returns ``True``.
+    :param order_id: Order ID.
+    :return: ``True``.
     """
 
     path = 'orders/review'
@@ -27,7 +28,6 @@ class DeleteReview(FunPayMethod[bool]):
     headers = {'X-Requested-With': 'XMLHttpRequest'}
 
     order_id: str
-    """Reviewing order ID."""
 
     async def parse_result(self, response: RawResponse[Any]) -> bool:
         return True

@@ -14,6 +14,12 @@ if TYPE_CHECKING:
 
 
 class Get2faStatus(FunPayMethod[bool]):
+    """
+    Check whether two-factor authentication is enabled for the account.
+
+    :return: ``True`` if two-factor authentication is enabled, otherwise ``False``.
+    """
+
     path = 'security/twoFactorSetting'
     method = HTTPMethod.GET
 

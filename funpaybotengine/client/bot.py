@@ -543,6 +543,14 @@ class Bot:
         ).response_obj
 
     async def delete_review(self, order_id: str) -> bool:
+        """
+        Delete the review or the review reply that the account left on an order.
+
+        Uses :class:`~funpaybotengine.methods.DeleteReview`.
+
+        :param order_id: Order ID.
+        :return: ``True``.
+        """
         return (await DeleteReview(order_id=order_id).execute(self)).response_obj
 
     async def save_offer_fields(self, offer_fields: OfferFields) -> bool:
@@ -785,15 +793,15 @@ class Bot:
         before_message_id: int = 999999999999999999,
     ) -> list[Message]:
         """
-        Retrieves the 100 most recent messages in a chat,
-        sent before the specified message ID.
+        Get up to 100 messages from the chat history.
 
-        :param chat_id: Chat ID.
-        :param before_message_id: Message ID to paginate history **backwards from** (exclusive).
-            Messages with IDs **lower than** this one will be returned,
-            i.e. history will be fetched in reverse order *before* this message.
+        Uses :class:`~funpaybotengine.methods.GetChatHistory`.
 
-        :returns: A list of up to 100 ``Message`` objects, sorted from newest to oldest.
+        :param chat_id: Chat ID or name.
+        :param before_message_id: Only messages with an ID lower than this one are returned.
+            Defaults to ``999999999999999999``, which returns the latest messages.
+        :return: List of :class:`~funpaybotengine.types.messages.Message` objects, from the
+            oldest to the newest.
         """
         return (
             await GetChatHistory(chat_id=chat_id, before_message_id=before_message_id).execute(
@@ -974,15 +982,22 @@ class Bot:
     # ----- Page getters -----
     async def get_main_page(self) -> MainPage:
         """
-        Retrieves the FunPay main page.
+        Get the main page.
+
+        Uses :class:`~funpaybotengine.methods.GetMainPage`.
+
+        :return: :class:`~funpaybotengine.types.pages.main_page.MainPage` object.
         """
         return (await GetMainPage().execute(self)).response_obj
 
     async def get_chat_page(self, chat_id: int | str) -> ChatPage:
         """
-        Retrieves the chat page.
+        Get the chat page.
+
+        Uses :class:`~funpaybotengine.methods.GetChatPage`.
 
         :param chat_id: Chat ID or name.
+        :return: :class:`~funpaybotengine.types.pages.chat_page.ChatPage` object.
         """
         return (await GetChatPage(chat_id=chat_id).execute(self)).response_obj
 
@@ -1032,6 +1047,13 @@ class Bot:
         return (await self.get_settings_page()).settings
 
     async def get_2fa_status(self) -> bool:
+        """
+        Check whether two-factor authentication is enabled for the account.
+
+        Uses :class:`~funpaybotengine.methods.Get2faStatus`.
+
+        :return: ``True`` if two-factor authentication is enabled, otherwise ``False``.
+        """
         return (await Get2faStatus().execute(self)).response_obj
 
     async def check_banned(self) -> bool:
