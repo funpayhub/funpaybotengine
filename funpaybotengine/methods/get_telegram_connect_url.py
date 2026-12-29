@@ -16,7 +16,9 @@ if TYPE_CHECKING:
 
 class GetTelegramConnectURL(FunPayMethod[str]):
     """
-    Get telegram connect url via @funpaysmartbot (``https://funpay.com/account/linkTelegram``).
+    Get the URL that connects a Telegram account through ``@funpaysmartbot``.
+
+    :return: Connection URL.
     """
 
     path = 'account/linkTelegram'

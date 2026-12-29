@@ -16,9 +16,13 @@ from funpaybotengine.exceptions.method_exceptions import InvalidOfferFieldsError
 
 class SaveOfferFields(FunPayJsonMethod[bool]):
     """
-    Get offer fields method.
+    Create an offer or change an existing one.
 
-    Returns ``funpaybotengine.types.pages.OrderPage`` obj.
+    :param offer_fields: :class:`~funpaybotengine.types.offers.OfferFields` object with the
+        fields to save.
+    :return: ``True``.
+    :raises ~funpaybotengine.exceptions.method_exceptions.InvalidOfferFieldsError: If FunPay
+        does not accept the fields.
     """
 
     path = lambda m, *_: (

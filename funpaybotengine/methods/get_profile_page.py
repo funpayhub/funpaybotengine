@@ -13,9 +13,10 @@ from funpaybotengine.client.session import HTTPMethod
 
 class GetProfilePage(FunPayMethod[ProfilePage]):
     """
-    Get a profile page method (``https://funpay.com/users/<user_id>/``).
+    Get the profile page of a user.
 
-    Returns ``funpaybotengine.types.pages.ProfilePage`` obj.
+    :param user_id: User ID.
+    :return: :class:`~funpaybotengine.types.pages.profile_page.ProfilePage` object.
     """
 
     path = lambda m, *_: f'users/{m.user_id}/'
@@ -26,4 +27,3 @@ class GetProfilePage(FunPayMethod[ProfilePage]):
     model_to_build = ProfilePage
 
     user_id: int
-    """User ID."""

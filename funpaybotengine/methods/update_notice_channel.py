@@ -17,9 +17,11 @@ if TYPE_CHECKING:
 
 class UpdateNoticeChannel(FunPayMethod[bool]):
     """
-    Update notification channel status (``https://funpay.com/account/noticeChannel``).
+    Turn the notifications of a channel on or off.
 
-    Returns ``True``.
+    :param channel: :class:`~funpaybotengine.types.enums.NoticeChannel` object.
+    :param enabled: ``True`` turns the notifications on, ``False`` turns them off.
+    :return: ``True``.
     """
 
     path = 'account/noticeChannel'
@@ -28,10 +30,7 @@ class UpdateNoticeChannel(FunPayMethod[bool]):
     headers = {'X-Requested-With': 'XMLHttpRequest'}
 
     channel: NoticeChannel
-    """Notification channel."""
-
     enabled: bool
-    """Notification channel active status."""
 
     async def parse_result(self, response: RawResponse[Any]) -> bool:
         return True

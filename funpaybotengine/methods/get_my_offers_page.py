@@ -12,9 +12,10 @@ from funpaybotengine.client.session.http_methods import HTTPMethod
 
 class GetMyOffersPage(FunPayMethod[MyOffersPage]):
     """
-    Get personal lots page (``https://funpay.com/lots/<subcategory_id>/trade``).
+    Get the page with the account's common (``lots``) offers of the specified subcategory.
 
-    Returns ``funpaybotengine.types.pages.MyOffersPage``.
+    :param subcategory_id: Subcategory ID.
+    :return: :class:`~funpaybotengine.types.pages.my_offers_page.MyOffersPage` object.
     """
 
     path = lambda m, *_: f'lots/{m.subcategory_id}/trade'
@@ -23,4 +24,3 @@ class GetMyOffersPage(FunPayMethod[MyOffersPage]):
     model_to_build = MyOffersPage
 
     subcategory_id: int
-    """Subcategory ID."""

@@ -13,9 +13,10 @@ from funpaybotengine.client.session import HTTPMethod
 
 class GetOrderPage(FunPayMethod[OrderPage]):
     """
-    Get an order page method (``https://funpay.com/orders/<order_id>/``).
+    Get the order page.
 
-    Returns ``funpaybotengine.types.pages.OrderPage`` obj.
+    :param order_id: Order ID.
+    :return: :class:`~funpaybotengine.types.pages.order_page.OrderPage` object.
     """
 
     path = lambda m, *_: f'orders/{m.order_id}/'
@@ -24,4 +25,3 @@ class GetOrderPage(FunPayMethod[OrderPage]):
     model_to_build = OrderPage
 
     order_id: str
-    """Order ID."""

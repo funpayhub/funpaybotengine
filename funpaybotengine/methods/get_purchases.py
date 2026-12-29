@@ -48,9 +48,22 @@ def _construct_url(m: GetPurchases, *_: Any) -> str:
 
 class GetPurchases(FunPayMethod[OrderPreviewsBatch]):
     """
-    Get a purchases list (``https://funpay.com/orders/``).
+    Get up to 100 purchases of the account.
 
-    Returns ``funpaybotengine.types.OrderPreviewsBatch`` obj.
+    :param from_order_id: ID of the order to start from, such as
+        :attr:`~funpaybotengine.types.orders.OrderPreviewsBatch.next_order_id`. If ``None``,
+        starts from the latest order. Defaults to ``None``.
+    :param order_id_filter: Only the order with this ID is returned. Defaults to ``None``.
+    :param seller_username_filter: Only orders with this seller are returned. Defaults to
+        ``None``.
+    :param status_filter: Only orders with this status are returned. It may be an
+        :class:`~funpaybotengine.types.enums.OrderStatus` object or a FunPay value, such as
+        ``'paid'``. Defaults to ``None``.
+    :param game_id_filter: Only orders of the category (game) with this ID are returned.
+        Defaults to ``None``.
+    :param other_filters: Additional query parameters. Defaults to ``None``.
+    :return: :class:`~funpaybotengine.types.orders.OrderPreviewsBatch` object with orders from
+        the newest to the oldest.
     """
 
     path = _construct_url

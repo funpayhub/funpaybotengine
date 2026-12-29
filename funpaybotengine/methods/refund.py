@@ -17,9 +17,12 @@ if TYPE_CHECKING:
 
 class Refund(FunPayJsonMethod[bool]):
     """
-    Refund an order (``https://funpay.com/orders/refund``).
+    Refund an order.
 
-    Returns ``True``.
+    :param order_id: Order ID.
+    :return: ``True``.
+    :raises ~funpaybotengine.exceptions.action_exceptions.RefundError: If the order is not
+        refunded.
     """
 
     path = 'orders/refund'
@@ -28,7 +31,6 @@ class Refund(FunPayJsonMethod[bool]):
     headers = {'X-Requested-With': 'XMLHttpRequest'}
 
     order_id: str
-    """Order ID to refund."""
 
     async def parse_result(self, response: RawResponse[Any]) -> bool:
         try:

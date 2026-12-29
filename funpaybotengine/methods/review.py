@@ -26,9 +26,12 @@ async def make_data(method: Review, bot: Bot) -> dict[str, Any]:
 
 class Review(FunPayMethod[bool]):
     """
-    Leave / Edit a review / reply to review (``https://funpay.com/orders/review``).
+    Leave or edit a review or a review reply on an order.
 
-    Returns ``True``.
+    :param order_id: Order ID.
+    :param text: Text of the review or the reply.
+    :param rating: Number of stars, from ``1`` to ``5``. ``0`` means no rating.
+    :return: ``True``.
     """
 
     path = 'orders/review'
@@ -37,13 +40,8 @@ class Review(FunPayMethod[bool]):
     headers = {'X-Requested-With': 'XMLHttpRequest'}
 
     order_id: str
-    """Reviewing order ID."""
-
     text: str
-    """Review text."""
-
     rating: Literal[0, 1, 2, 3, 4, 5]
-    """Review rating."""
 
     async def parse_result(self, response: RawResponse[Any]) -> bool:
         return True

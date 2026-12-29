@@ -35,12 +35,19 @@ def make_data(m: WithdrawCalc, bot: Bot) -> dict[str, Any]:
 
 class WithdrawCalc(FunPayJsonMethod[WithdrawCalcResult]):
     """
-    Calculate a withdrawal amount (``https://funpay.com/withdraw/calc``).
+    Calculate the amount of a withdrawal.
 
-    Exactly one of ``amount_int`` / ``amount_ext`` must be specified:
-    FunPay calculates the other one and returns it.
+    Exactly one of ``amount_int`` and ``amount_ext`` must be set. FunPay calculates the other
+    one.
 
-    Returns ``funpaybotengine.types.WithdrawCalcResult`` obj.
+    :param currency_id: ID of the balance currency, such as ``'rub'``.
+    :param ext_currency_id: ID of the withdrawal method, such as ``'card_rub'`` or ``'fps'``.
+    :param wallet: Card, phone or wallet number to withdraw to.
+    :param amount_int: Amount to take from the FunPay balance. Defaults to ``None``.
+    :param amount_ext: Amount to receive in the wallet. Defaults to ``None``.
+    :return: :class:`~funpaybotengine.types.withdraw.WithdrawCalcResult` object with the
+        calculated amount.
+    :raises ValueError: If both amounts are set or both are ``None``.
     """
 
     path = 'withdraw/calc'
@@ -50,19 +57,10 @@ class WithdrawCalc(FunPayJsonMethod[WithdrawCalcResult]):
     model_to_build = WithdrawCalcResult
 
     currency_id: str
-    """Balance currency ID (e.g. ``'rub'``)."""
-
     ext_currency_id: str
-    """Withdrawal method ID (e.g. ``'card_rub'``, ``'fps'``)."""
-
     wallet: str
-    """Card / phone / wallet number to withdraw to."""
-
     amount_int: float | None = None
-    """Amount to debit from the FunPay balance. Mutually exclusive with ``amount_ext``."""
-
     amount_ext: float | None = None
-    """Amount to credit to the wallet. Mutually exclusive with ``amount_int``."""
 
     @model_validator(mode='after')
     def _check_amounts(self) -> Self:

@@ -20,9 +20,16 @@ if TYPE_CHECKING:
 
 class GetReviews(FunPayMethod[ReviewsBatch]):
     """
-    Get a reviews list of a user (``https://funpay.com/users/reviews``).
+    Get up to 25 reviews that a user received.
 
-    Returns ``funpaybotengine.types.ReviewsBatch`` obj.
+    :param user_id: User ID.
+    :param from_review_id: ID of the review to start from, such as
+        :attr:`~funpaybotengine.types.reviews.ReviewsBatch.next_review_id`. If empty, starts
+        from the latest review. Defaults to ``''``.
+    :param filter: Number of stars, from ``'1'`` to ``'5'``. If empty, all reviews are
+        returned. Defaults to ``''``.
+    :return: :class:`~funpaybotengine.types.reviews.ReviewsBatch` object with reviews from the
+        newest to the oldest.
     """
 
     path = 'users/reviews'

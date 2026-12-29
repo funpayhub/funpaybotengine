@@ -30,9 +30,16 @@ def make_data(m: GetTransactions, bot: Bot) -> dict[str, Any]:
 
 class GetTransactions(FunPayMethod[TransactionPreviewsBatch]):
     """
-    Get the main page method (``https://funpay.com/``).
+    Get up to 25 transactions of the account.
 
-    Returns ``funpaybotengine.types.pages.MainPage`` obj.
+    :param filter: :class:`~funpaybotengine.types.enums.TransactionFilter` object. Only
+        transactions of this type are returned. Defaults to
+        :attr:`~funpaybotengine.types.enums.TransactionFilter.ALL`.
+    :param from_transaction_id: ID of the transaction to start from, such as
+        :attr:`~funpaybotengine.types.finances.TransactionPreviewsBatch.next_transaction_id`.
+        If ``0``, starts from the latest transaction. Defaults to ``0``.
+    :return: :class:`~funpaybotengine.types.finances.TransactionPreviewsBatch` object with
+        transactions from the newest to the oldest.
     """
 
     path = 'users/transactions'

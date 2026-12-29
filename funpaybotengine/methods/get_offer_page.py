@@ -13,9 +13,11 @@ from funpaybotengine.client.session import HTTPMethod
 
 class GetOfferPage(FunPayMethod[OfferPage]):
     """
-    Get an order page method (``https://funpay.com/<lots/chips>/offer?id=<offer_id>``).
+    Get the offer page.
 
-    Returns ``funpaybotengine.types.pages.OfferPage`` obj.
+    :param offer_id: Offer ID. It must be an ``int`` for a common (``lots``) offer and a
+        ``str`` for a currency (``chips``) offer.
+    :return: :class:`~funpaybotengine.types.pages.offer_page.OfferPage` object.
     """
 
     path = lambda m, *_: ('lots' if isinstance(m.offer_id, int) else 'chips') + '/offer'

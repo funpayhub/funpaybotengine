@@ -40,9 +40,17 @@ async def make_data(method: RunnerRequest, bot: Bot) -> dict[str, str]:
 
 class RunnerRequest(FunPayMethod[RunnerResponse]):
     """
-    Get info from runner (``https://funpay.com/runner``).
+    Make a request to the runner.
 
-    Returns ``funpaybotengine.types.UpdatesPack`` obj.
+    :param objects_to_request: From 1 to 10
+        :class:`~funpaybotengine.types.requests.runner.RequestableObject` objects to get. If
+        ``False``, no objects are requested. Defaults to ``False``.
+    :param action: :class:`~funpaybotengine.types.requests.runner.Action` object to execute,
+        such as :class:`~funpaybotengine.types.requests.runner.SendMessageAction`. If
+        ``False``, no action is executed. Defaults to ``False``.
+    :return: :class:`~funpaybotengine.types.updates.RunnerResponse` object.
+    :raises ~funpaybotengine.exceptions.runner_exceptions.RunnerRequestError: If the action
+        fails.
     """
 
     path = 'runner/'

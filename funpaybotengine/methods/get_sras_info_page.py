@@ -13,10 +13,9 @@ from funpaybotengine.client.session.http_methods import HTTPMethod
 
 class GetSrasInfoPage(FunPayMethod[SrasInfoPage]):
     """
-    Get SRAS info page (``https://funpay.com/sras/info``).
+    Get the SRAS page with the seller rating restrictions of subcategories.
 
-    Returns seller rating restrictions per subcategory.
-    Returns ``funpaybotengine.types.pages.SrasInfoPage``.
+    :return: :class:`~funpaybotengine.types.pages.sras_info_page.SrasInfoPage` object.
     """
 
     path = 'sras/info'

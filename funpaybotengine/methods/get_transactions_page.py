@@ -12,7 +12,11 @@ from funpaybotengine.client.session import HTTPMethod
 
 
 class GetTransactionsPage(FunPayMethod[TransactionsPage]):
-    """Get the transactions page (``https://funpay.com/account/balance``)."""
+    """
+    Get the page with the balance and transactions of the account.
+
+    :return: :class:`~funpaybotengine.types.pages.transactions_page.TransactionsPage` object.
+    """
 
     path = 'account/balance'
     method = HTTPMethod.GET

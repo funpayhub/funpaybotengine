@@ -17,7 +17,10 @@ if TYPE_CHECKING:
 
 class UploadAvatar(FunPayMethod[bool]):
     """
-    Uploads new user avatar (``https://funpay.com/avatar``).
+    Upload a new avatar of the account.
+
+    :param file: Path to the image or :class:`~io.BytesIO` object with the image.
+    :return: ``True``.
     """
 
     path = 'file/avatar'
@@ -26,7 +29,6 @@ class UploadAvatar(FunPayMethod[bool]):
     headers = {'X-Requested-With': 'XMLHttpRequest'}
 
     file: str | BytesIO
-    """Image stream or path to image to upload."""
 
     def model_post_init(self, context: Any, /) -> None:
         if isinstance(self.file, str):

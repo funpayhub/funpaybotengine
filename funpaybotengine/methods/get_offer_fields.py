@@ -22,9 +22,14 @@ def gen_data(m: GetOfferFields, *_: Any) -> dict[str, Any]:
 
 class GetOfferFields(FunPayMethod[OfferFields]):
     """
-    Get offer fields method.
+    Get the fields of an existing offer or of a new one.
 
-    Returns ``funpaybotengine.types.pages.OrderPage`` obj.
+    :param subcategory_type: Subcategory type.
+    :param subcategory_id: Subcategory ID.
+    :param offer_id: ID of an existing common (``lots``) offer. If ``None``, the fields of a
+        new offer are returned. It has no effect for currency (``chips``) subcategories.
+        Defaults to ``None``.
+    :return: :class:`~funpaybotengine.types.offers.OfferFields` object.
     """
 
     path = lambda m, *_: (

@@ -19,6 +19,16 @@ if TYPE_CHECKING:
 
 
 class RaiseOffers(FunPayJsonMethod[RaiseOffersResponse]):
+    """
+    Raise the account's common (``lots``) offers of the specified category.
+
+    :param category_id: Category (game) ID.
+    :param subcategory_ids: IDs of the subcategories to raise offers in. There must be at least
+        one ID.
+    :return: :class:`~funpaybotengine.types.common.RaiseOffersResponse` object with the result
+        and the time until the next raise.
+    """
+
     path = 'lots/raise'
     method = HTTPMethod.POST
     data = lambda m, *_: {

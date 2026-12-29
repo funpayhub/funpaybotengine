@@ -16,9 +16,10 @@ if TYPE_CHECKING:
 
 class SetOffersHidden(FunPayMethod[bool]):
     """
-    Update offers hidden status (``https://funpay.com/trade/tradeLockSettings``).
+    Hide or show all offers of the account.
 
-    Returns ``True``.
+    :param hidden: ``True`` hides the offers, ``False`` shows them.
+    :return: ``True``.
     """
 
     path = 'trade/tradeLockSettings'
@@ -27,7 +28,6 @@ class SetOffersHidden(FunPayMethod[bool]):
     headers = {'X-Requested-With': 'XMLHttpRequest'}
 
     hidden: bool
-    """Offers hidden status."""
 
     async def parse_result(self, response: RawResponse[Any]) -> bool:
         return True

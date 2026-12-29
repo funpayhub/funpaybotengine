@@ -16,10 +16,13 @@ if TYPE_CHECKING:
 
 class Logout(FunPayMethod[bool]):
     """
-    Logout from current account (``https://funpay.com/account/logout``).
-    Makes current ``golden_key`` invalid.
+    Log out of the account.
 
-    Returns ``True``.
+    The golden key of the account becomes invalid.
+
+    :param logout_token: Logout token, such as
+        :attr:`~funpaybotengine.client.bot.Bot.logout_token`.
+    :return: ``True`` if FunPay deleted the golden key, otherwise ``False``.
     """
 
     path = 'account/logout'
@@ -28,7 +31,6 @@ class Logout(FunPayMethod[bool]):
     expected_status_codes = (200, 302)
 
     logout_token: str
-    """Logout token."""
 
     async def parse_result(self, response: RawResponse[Any]) -> bool:
         return response.cookies.get('golden_key') == 'deleted'

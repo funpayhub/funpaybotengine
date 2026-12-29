@@ -8,7 +8,7 @@ msgid ""
 msgstr ""
 "Project-Id-Version: funpaybotengine\n"
 "Report-Msgid-Bugs-To: \n"
-"POT-Creation-Date: 2026-12-29 11:34+0000\n"
+"POT-Creation-Date: 2026-12-29 11:53+0000\n"
 "PO-Revision-Date: YEAR-MO-DA HO:MI+ZONE\n"
 "Last-Translator: FULL NAME <EMAIL@ADDRESS>\n"
 "Language-Team: ru <LL@li.org>\n"
@@ -74,17 +74,14 @@ msgstr ""
 msgid "Bot session."
 msgstr "Сессия бота."
 
-#: funpaybotengine.client.bot.Bot.runner_request:1 of
-msgid "Makes request to the runner. :return: Runner response."
-msgstr "Отправляет запрос к раннеру. :return: Ответ раннера."
+#: funpaybotengine.client.bot.Bot.runner_request:1
+#: funpaybotengine.methods.runner_request.RunnerRequest:1 of
+msgid "Make a request to the runner."
+msgstr "Отправляет запрос раннеру."
 
-#: funpaybotengine.client.bot.Bot.upload_chat_image:1 of
-msgid "Uploads an image to FunPay servers for use in chat messages."
-msgstr "Загружает изображение на серверы FunPay для отправки в чат."
-
-#: funpaybotengine.client.bot.Bot.upload_chat_image:3 of
-msgid "The image can later be referenced in chat via its assigned image ID."
-msgstr "Затем изображение можно отправить в чат по присвоенному ему ID."
+#: funpaybotengine.client.bot.Bot.runner_request:3 of
+msgid "Uses :class:`~funpaybotengine.methods.RunnerRequest`."
+msgstr "Использует :class:`~funpaybotengine.methods.RunnerRequest`."
 
 #: ../../source/api/bot.rst ../../source/api/methods/base.rst
 #: ../../source/api/methods/base_json.rst
@@ -94,17 +91,54 @@ msgstr "Затем изображение можно отправить в ча�
 #: ../../source/api/methods/get_chat_history.rst
 #: ../../source/api/methods/get_chat_page.rst
 #: ../../source/api/methods/get_main_page.rst
+#: ../../source/api/methods/get_my_chips_page.rst
+#: ../../source/api/methods/get_my_offers_page.rst
+#: ../../source/api/methods/get_offer_fields.rst
+#: ../../source/api/methods/get_offer_page.rst
+#: ../../source/api/methods/get_order_page.rst
+#: ../../source/api/methods/get_profile_page.rst
+#: ../../source/api/methods/get_purchases.rst
+#: ../../source/api/methods/get_reviews.rst
+#: ../../source/api/methods/get_sales.rst
+#: ../../source/api/methods/get_subcategory_page.rst
+#: ../../source/api/methods/get_transactions.rst
+#: ../../source/api/methods/logout.rst ../../source/api/methods/mute_chat.rst
+#: ../../source/api/methods/raise_offers.rst
+#: ../../source/api/methods/refund.rst ../../source/api/methods/review.rst
+#: ../../source/api/methods/runner_request.rst
+#: ../../source/api/methods/save_offer_fields.rst
+#: ../../source/api/methods/set_offers_hidden.rst
+#: ../../source/api/methods/update_notice_channel.rst
+#: ../../source/api/methods/upload_avatar.rst
+#: ../../source/api/methods/upload_image.rst
+#: ../../source/api/methods/withdraw_calc.rst
 #: funpaybotengine.client.bot.Bot.get_chat_messages of
 msgid "Параметры"
 msgstr ""
 
-#: funpaybotengine.client.bot.Bot.upload_chat_image:5 of
-msgid "Path to the image file (as a string) or an in-memory"
-msgstr "Путь к файлу изображения (строка) или"
+#: funpaybotengine.client.bot.Bot.runner_request:5
+#: funpaybotengine.methods.runner_request.RunnerRequest:3 of
+msgid ""
+"From 1 to 10 "
+":class:`~funpaybotengine.types.requests.runner.RequestableObject` objects to"
+" get. If ``False``, no objects are requested. Defaults to ``False``."
+msgstr ""
+"От 1 до 10 объектов "
+":class:`~funpaybotengine.types.requests.runner.RequestableObject`, которые "
+"нужно получить. Если ``False``, объекты не запрашиваются. По умолчанию "
+"``False``."
 
-#: funpaybotengine.client.bot.Bot.upload_chat_image:6 of
-msgid "file-like object (``BytesIO``)."
-msgstr "файлоподобный объект в памяти (``BytesIO``)."
+#: funpaybotengine.client.bot.Bot.runner_request:8
+#: funpaybotengine.methods.runner_request.RunnerRequest:6 of
+msgid ""
+":class:`~funpaybotengine.types.requests.runner.Action` object to execute, "
+"such as :class:`~funpaybotengine.types.requests.runner.SendMessageAction`. "
+"If ``False``, no action is executed. Defaults to ``False``."
+msgstr ""
+"Объект :class:`~funpaybotengine.types.requests.runner.Action`, который нужно"
+" выполнить, например "
+":class:`~funpaybotengine.types.requests.runner.SendMessageAction`. Если "
+"``False``, действие не выполняется. По умолчанию ``False``."
 
 #: ../../source/api/bot.rst ../../source/api/methods/base.rst
 #: ../../source/api/methods/base_json.rst
@@ -116,13 +150,166 @@ msgstr "файлоподобный объект в памяти (``BytesIO``)."
 #: ../../source/api/methods/get_chat_history.rst
 #: ../../source/api/methods/get_chat_page.rst
 #: ../../source/api/methods/get_main_page.rst
+#: ../../source/api/methods/get_my_chips_page.rst
+#: ../../source/api/methods/get_my_offers_page.rst
+#: ../../source/api/methods/get_offer_fields.rst
+#: ../../source/api/methods/get_offer_page.rst
+#: ../../source/api/methods/get_order_page.rst
+#: ../../source/api/methods/get_profile_page.rst
+#: ../../source/api/methods/get_purchases.rst
+#: ../../source/api/methods/get_reviews.rst
+#: ../../source/api/methods/get_sales.rst
+#: ../../source/api/methods/get_settings_page.rst
+#: ../../source/api/methods/get_sras_info_page.rst
+#: ../../source/api/methods/get_subcategory_page.rst
+#: ../../source/api/methods/get_telegram_connect_url.rst
+#: ../../source/api/methods/get_transactions.rst
+#: ../../source/api/methods/get_transactions_page.rst
+#: ../../source/api/methods/logout.rst ../../source/api/methods/mute_chat.rst
+#: ../../source/api/methods/raise_offers.rst
+#: ../../source/api/methods/refund.rst ../../source/api/methods/review.rst
+#: ../../source/api/methods/runner_request.rst
+#: ../../source/api/methods/save_offer_fields.rst
+#: ../../source/api/methods/set_offers_hidden.rst
+#: ../../source/api/methods/update_notice_channel.rst
+#: ../../source/api/methods/upload_avatar.rst
+#: ../../source/api/methods/upload_image.rst
+#: ../../source/api/methods/withdraw_calc.rst
 #: funpaybotengine.client.bot.Bot.get_chat_messages of
 msgid "Результат"
 msgstr ""
 
-#: funpaybotengine.client.bot.Bot.upload_chat_image:8 of
-msgid "Unique FunPay image ID assigned to the uploaded image."
-msgstr "Уникальный ID, который FunPay присвоил загруженному изображению."
+#: funpaybotengine.client.bot.Bot.runner_request:11
+#: funpaybotengine.methods.runner_request.RunnerRequest:9 of
+msgid ":class:`~funpaybotengine.types.updates.RunnerResponse` object."
+msgstr "Объект :class:`~funpaybotengine.types.updates.RunnerResponse`."
+
+#: ../../source/api/bot.rst ../../source/api/methods/base.rst
+#: ../../source/api/methods/base_json.rst ../../source/api/methods/refund.rst
+#: ../../source/api/methods/runner_request.rst
+#: ../../source/api/methods/save_offer_fields.rst
+#: ../../source/api/methods/withdraw_calc.rst
+msgid "Исключение"
+msgstr ""
+
+#: funpaybotengine.client.bot.Bot.runner_request:12
+#: funpaybotengine.methods.runner_request.RunnerRequest:10 of
+msgid "If the action fails."
+msgstr "Если действие не удалось выполнить."
+
+#: funpaybotengine.client.bot.Bot.mute_chat:1
+#: funpaybotengine.methods.mute_chat.MuteChat:1 of
+msgid "Mute or unmute a chat."
+msgstr "Включает или отключает беззвучный режим чата."
+
+#: funpaybotengine.client.bot.Bot.mute_chat:3 of
+msgid "Uses :class:`~funpaybotengine.methods.MuteChat`."
+msgstr "Использует :class:`~funpaybotengine.methods.MuteChat`."
+
+#: funpaybotengine.client.bot.Bot.get_chat_messages:4
+#: funpaybotengine.client.bot.Bot.mute_chat:5
+#: funpaybotengine.methods.mute_chat.MuteChat:3 of
+msgid "Chat ID."
+msgstr "ID чата."
+
+#: funpaybotengine.client.bot.Bot.mute_chat:6
+#: funpaybotengine.methods.mute_chat.MuteChat:4 of
+msgid "``True`` mutes the chat, ``False`` unmutes it."
+msgstr "``True`` включает беззвучный режим, ``False`` отключает его."
+
+#: funpaybotengine.client.bot.Bot.delete_review:6
+#: funpaybotengine.client.bot.Bot.mute_chat:7
+#: funpaybotengine.client.bot.Bot.refund:6
+#: funpaybotengine.client.bot.Bot.review:8
+#: funpaybotengine.client.bot.Bot.save_offer_fields:7
+#: funpaybotengine.client.bot.Bot.set_email_notification_status:6
+#: funpaybotengine.client.bot.Bot.set_notification_status:7
+#: funpaybotengine.client.bot.Bot.set_offers_hidden:6
+#: funpaybotengine.client.bot.Bot.set_push_notification_status:6
+#: funpaybotengine.client.bot.Bot.set_telegram_notification_status:6
+#: funpaybotengine.client.bot.Bot.upload_avatar:6
+#: funpaybotengine.methods.delete_review.DeleteReview:4
+#: funpaybotengine.methods.mute_chat.MuteChat:5
+#: funpaybotengine.methods.refund.Refund:4
+#: funpaybotengine.methods.review.Review:6
+#: funpaybotengine.methods.save_offer_fields.SaveOfferFields:5
+#: funpaybotengine.methods.set_offers_hidden.SetOffersHidden:4
+#: funpaybotengine.methods.update_notice_channel.UpdateNoticeChannel:5
+#: funpaybotengine.methods.upload_avatar.UploadAvatar:4 of
+msgid "``True``."
+msgstr "``True``."
+
+#: funpaybotengine.client.bot.Bot.raise_offers:1
+#: funpaybotengine.methods.raise_offers.RaiseOffers:1 of
+msgid ""
+"Raise the account's common (``lots``) offers of the specified category."
+msgstr "Поднимает обычные лоты (``lots``) аккаунта из указанной категории."
+
+#: funpaybotengine.client.bot.Bot.raise_offers:3 of
+msgid "Uses :class:`~funpaybotengine.methods.RaiseOffers`."
+msgstr "Использует :class:`~funpaybotengine.methods.RaiseOffers`."
+
+#: funpaybotengine.client.bot.Bot.calc_chips:5
+#: funpaybotengine.client.bot.Bot.raise_offers:5
+#: funpaybotengine.methods.calc_chips.CalcChips:3
+#: funpaybotengine.methods.raise_offers.RaiseOffers:3 of
+msgid "Category (game) ID."
+msgstr "ID категории (игры)."
+
+#: funpaybotengine.client.bot.Bot.raise_offers:6 of
+msgid ""
+"IDs of the subcategories to raise offers in. If there are none, offers are "
+"raised in all common subcategories of the category."
+msgstr ""
+"ID подкатегорий, в которых нужно поднять лоты. Если их нет, лоты поднимаются"
+" во всех обычных подкатегориях категории."
+
+#: funpaybotengine.client.bot.Bot.raise_offers:8
+#: funpaybotengine.methods.raise_offers.RaiseOffers:6 of
+msgid ""
+":class:`~funpaybotengine.types.common.RaiseOffersResponse` object with the "
+"result and the time until the next raise."
+msgstr ""
+"Объект :class:`~funpaybotengine.types.common.RaiseOffersResponse` с "
+"результатом и временем до следующего поднятия."
+
+#: funpaybotengine.client.bot.Bot.raise_offers:10 of
+msgid ""
+"If ``subcategory_ids`` are not passed and the bot storage does not have the "
+"category."
+msgstr ""
+"Если ``subcategory_ids`` не переданы, а в хранилище бота нет этой категории."
+
+#: funpaybotengine.client.bot.Bot.upload_chat_image:1
+#: funpaybotengine.methods.upload_image.UploadImage:1 of
+msgid "Upload an image to use in chat messages."
+msgstr "Загружает изображение для сообщений в чате."
+
+#: funpaybotengine.client.bot.Bot.upload_chat_image:3 of
+msgid "Uses :class:`~funpaybotengine.methods.UploadImage`."
+msgstr "Использует :class:`~funpaybotengine.methods.UploadImage`."
+
+#: funpaybotengine.client.bot.Bot.upload_avatar:5
+#: funpaybotengine.client.bot.Bot.upload_chat_image:5
+#: funpaybotengine.methods.upload_avatar.UploadAvatar:3
+#: funpaybotengine.methods.upload_image.UploadImage:3 of
+msgid "Path to the image or :class:`~io.BytesIO` object with the image."
+msgstr "Путь к изображению или объект :class:`~io.BytesIO` с изображением."
+
+#: funpaybotengine.client.bot.Bot.upload_chat_image:6
+#: funpaybotengine.methods.upload_image.UploadImage:4 of
+msgid "Image ID for :meth:`~funpaybotengine.client.bot.Bot.send_message`."
+msgstr ""
+"ID изображения для :meth:`~funpaybotengine.client.bot.Bot.send_message`."
+
+#: funpaybotengine.client.bot.Bot.upload_avatar:1
+#: funpaybotengine.methods.upload_avatar.UploadAvatar:1 of
+msgid "Upload a new avatar of the account."
+msgstr "Загружает новый аватар аккаунта."
+
+#: funpaybotengine.client.bot.Bot.upload_avatar:3 of
+msgid "Uses :class:`~funpaybotengine.methods.UploadAvatar`."
+msgstr "Использует :class:`~funpaybotengine.methods.UploadAvatar`."
 
 #: funpaybotengine.client.bot.Bot.send_message:1 of
 msgid "Send a message to a chat."
@@ -130,42 +317,41 @@ msgstr "Отправляет сообщение в чат."
 
 #: funpaybotengine.client.bot.Bot.send_message:3 of
 msgid ""
-"You must provide **either** a text message or an image — not both. The "
-"image can be a file path (``str``), a file-like object (``BytesIO``), or "
-"an existing image ID (``int``)."
+"You must provide **either** a text message or an image — not both. The image"
+" can be a file path (``str``), a file-like object (``BytesIO``), or an "
+"existing image ID (``int``)."
 msgstr ""
-"Нужно передать **либо** текст сообщения, либо изображение, но не всё "
-"сразу. Изображением может быть путь к файлу (``str``), файлоподобный "
-"объект (``BytesIO``) или ID уже загруженного изображения (``int``)."
+"Нужно передать **либо** текст сообщения, либо изображение, но не всё сразу. "
+"Изображением может быть путь к файлу (``str``), файлоподобный объект "
+"(``BytesIO``) или ID уже загруженного изображения (``int``)."
 
 #: funpaybotengine.client.bot.Bot.send_message:8 of
 msgid ""
-"FunPay trims the message text, trims spaces and tabs around line breaks "
-"and replaces 3 or more consecutive line breaks with 2."
+"FunPay trims the message text, trims spaces and tabs around line breaks and "
+"replaces 3 or more consecutive line breaks with 2."
 msgstr ""
 "FunPay обрезает пробелы по краям текста сообщения, удаляет пробелы и "
-"табуляции вокруг переносов строк и заменяет 3 и более переноса подряд на "
-"2."
+"табуляции вокруг переносов строк и заменяет 3 и более переноса подряд на 2."
 
 #: funpaybotengine.client.bot.Bot.send_message:11 of
 msgid ""
 "If ``enforce_whitespaces`` is ``True`` (default: ``True``), this method "
-"keeps these whitespaces by inserting an empty tag ``[a][/a]`` (which "
-"FunPay removes) where they would be removed (see "
+"keeps these whitespaces by inserting an empty tag ``[a][/a]`` (which FunPay "
+"removes) where they would be removed (see "
 ":func:`~funpaybotengine.utils.enforce_message_text_whitespaces`)."
 msgstr ""
-"Если ``enforce_whitespaces`` равен ``True`` (по умолчанию: ``True``), "
-"метод сохраняет эти пробелы и переносы: там, где они были бы удалены, он "
-"вставляет пустой тег ``[a][/a]`` (FunPay его удаляет) (см. "
+"Если ``enforce_whitespaces`` равен ``True`` (по умолчанию: ``True``), метод "
+"сохраняет эти пробелы и переносы: там, где они были бы удалены, он вставляет"
+" пустой тег ``[a][/a]`` (FunPay его удаляет) (см. "
 ":func:`~funpaybotengine.utils.enforce_message_text_whitespaces`)."
 
 #: funpaybotengine.client.bot.Bot.send_message:17 of
 msgid ""
-"FunPay doesn't say which message was created, so it is the newest message "
-"of this account with the text most similar to the sent one, or the newest "
-"image of this account for an image. If another session (e.g. a browser) "
-"sent the same text or an image to the chat at the same moment, it may be "
-"that session's message."
+"FunPay doesn't say which message was created, so it is the newest message of"
+" this account with the text most similar to the sent one, or the newest "
+"image of this account for an image. If another session (e.g. a browser) sent"
+" the same text or an image to the chat at the same moment, it may be that "
+"session's message."
 msgstr ""
 "FunPay не сообщает, какое именно сообщение было создано. Поэтому "
 "возвращается самое новое сообщение этого аккаунта, текст которого больше "
@@ -206,22 +392,66 @@ msgstr "Было ли сообщение отправлено через :meth:`
 
 #: funpaybotengine.client.bot.Bot.is_message_sent_by_bot:3 of
 msgid ""
-"The runner may see a message before :meth:`send_message` gets the response"
-" with it. Such a message is recognized by its chat and its text as FunPay "
-"stores it (or by being an image) and marked as sent by the bot. If another"
-" session sent the same text (or an image) to the chat at the same moment, "
-"it may be recognized instead."
+"The runner may see a message before :meth:`send_message` gets the response "
+"with it. Such a message is recognized by its chat and its text as FunPay "
+"stores it (or by being an image) and marked as sent by the bot. If another "
+"session sent the same text (or an image) to the chat at the same moment, it "
+"may be recognized instead."
 msgstr ""
 "Раннер может увидеть сообщение раньше, чем :meth:`send_message` получит "
-"ответ с ним. Такое сообщение распознаётся по чату и по тексту в том виде, "
-"в котором его хранит FunPay (или по тому, что это изображение), и "
-"помечается как отправленное ботом. Если в тот же момент другая сессия "
-"отправила в этот чат такой же текст (или изображение), вместо него может "
-"быть распознано её сообщение."
+"ответ с ним. Такое сообщение распознаётся по чату и по тексту в том виде, в "
+"котором его хранит FunPay (или по тому, что это изображение), и помечается "
+"как отправленное ботом. Если в тот же момент другая сессия отправила в этот "
+"чат такой же текст (или изображение), вместо него может быть распознано её "
+"сообщение."
 
 #: funpaybotengine.client.bot.Bot.is_message_sent_by_bot:8 of
 msgid "A message of any chat."
 msgstr "Сообщение из любого чата."
+
+#: funpaybotengine.client.bot.Bot.refund:1
+#: funpaybotengine.methods.refund.Refund:1 of
+msgid "Refund an order."
+msgstr "Возвращает деньги за заказ."
+
+#: funpaybotengine.client.bot.Bot.refund:3 of
+msgid "Uses :class:`~funpaybotengine.methods.Refund`."
+msgstr "Использует :class:`~funpaybotengine.methods.Refund`."
+
+#: funpaybotengine.client.bot.Bot.delete_review:5
+#: funpaybotengine.client.bot.Bot.get_order_page:5
+#: funpaybotengine.client.bot.Bot.refund:5
+#: funpaybotengine.client.bot.Bot.review:5
+#: funpaybotengine.methods.delete_review.DeleteReview:3
+#: funpaybotengine.methods.get_order_page.GetOrderPage:3
+#: funpaybotengine.methods.refund.Refund:3
+#: funpaybotengine.methods.review.Review:3 of
+msgid "Order ID."
+msgstr "ID заказа."
+
+#: funpaybotengine.client.bot.Bot.refund:7
+#: funpaybotengine.methods.refund.Refund:5 of
+msgid "If the order is not refunded."
+msgstr "Если вернуть деньги за заказ не удалось."
+
+#: funpaybotengine.client.bot.Bot.review:1
+#: funpaybotengine.methods.review.Review:1 of
+msgid "Leave or edit a review or a review reply on an order."
+msgstr "Оставляет или изменяет отзыв или ответ на отзыв к заказу."
+
+#: funpaybotengine.client.bot.Bot.review:3 of
+msgid "Uses :class:`~funpaybotengine.methods.Review`."
+msgstr "Использует :class:`~funpaybotengine.methods.Review`."
+
+#: funpaybotengine.client.bot.Bot.review:6
+#: funpaybotengine.methods.review.Review:4 of
+msgid "Text of the review or the reply."
+msgstr "Текст отзыва или ответа."
+
+#: funpaybotengine.client.bot.Bot.review:7
+#: funpaybotengine.methods.review.Review:5 of
+msgid "Number of stars, from ``1`` to ``5``. ``0`` means no rating."
+msgstr "Количество звёзд, от ``1`` до ``5``. ``0`` означает, что оценки нет."
 
 #: funpaybotengine.client.bot.Bot.delete_review:1
 #: funpaybotengine.methods.delete_review.DeleteReview:1 of
@@ -233,15 +463,28 @@ msgstr "Удаляет отзыв или ответ на отзыв, котор�
 msgid "Uses :class:`~funpaybotengine.methods.DeleteReview`."
 msgstr "Использует :class:`~funpaybotengine.methods.DeleteReview`."
 
-#: funpaybotengine.client.bot.Bot.delete_review:5
-#: funpaybotengine.methods.delete_review.DeleteReview:3 of
-msgid "Order ID."
-msgstr "ID заказа."
+#: funpaybotengine.client.bot.Bot.save_offer_fields:1
+#: funpaybotengine.methods.save_offer_fields.SaveOfferFields:1 of
+msgid "Create an offer or change an existing one."
+msgstr "Создаёт лот или изменяет существующий."
 
-#: funpaybotengine.client.bot.Bot.delete_review:6
-#: funpaybotengine.methods.delete_review.DeleteReview:4 of
-msgid "``True``."
-msgstr "``True``."
+#: funpaybotengine.client.bot.Bot.save_offer_fields:3 of
+msgid "Uses :class:`~funpaybotengine.methods.SaveOfferFields`."
+msgstr "Использует :class:`~funpaybotengine.methods.SaveOfferFields`."
+
+#: funpaybotengine.client.bot.Bot.save_offer_fields:5
+#: funpaybotengine.methods.save_offer_fields.SaveOfferFields:3 of
+msgid ""
+":class:`~funpaybotengine.types.offers.OfferFields` object with the fields to"
+" save."
+msgstr ""
+"Объект :class:`~funpaybotengine.types.offers.OfferFields` с полями, которые "
+"нужно сохранить."
+
+#: funpaybotengine.client.bot.Bot.save_offer_fields:8
+#: funpaybotengine.methods.save_offer_fields.SaveOfferFields:6 of
+msgid "If FunPay does not accept the fields."
+msgstr "Если FunPay не принимает поля."
 
 #: funpaybotengine.client.bot.Bot.calc_chips:1
 #: funpaybotengine.methods.calc_chips.CalcChips:1 of
@@ -253,11 +496,6 @@ msgstr ""
 #: funpaybotengine.client.bot.Bot.calc_chips:3 of
 msgid "Uses :class:`~funpaybotengine.methods.CalcChips`."
 msgstr "Использует :class:`~funpaybotengine.methods.CalcChips`."
-
-#: funpaybotengine.client.bot.Bot.calc_chips:5
-#: funpaybotengine.methods.calc_chips.CalcChips:3 of
-msgid "Category (game) ID."
-msgstr "ID категории (игры)."
 
 #: funpaybotengine.client.bot.Bot.calc_chips:6
 #: funpaybotengine.client.bot.Bot.calc_lots:6
@@ -274,60 +512,160 @@ msgid ""
 ":class:`~funpaybotengine.types.calc.CalcResult` with the price for each "
 "payment method (fee included) and the minimum price."
 msgstr ""
-":class:`~funpaybotengine.types.calc.CalcResult` с ценой для каждого "
-"способа оплаты (с учётом комиссии) и минимальной ценой."
+":class:`~funpaybotengine.types.calc.CalcResult` с ценой для каждого способа "
+"оплаты (с учётом комиссии) и минимальной ценой."
 
 #: funpaybotengine.client.bot.Bot.calc_lots:1
 #: funpaybotengine.methods.calc_lots.CalcLots:1 of
 msgid "Calculate buyer prices for a common (``lots``) offer."
-msgstr ""
-"Рассчитывает, сколько заплатит покупатель за обычный лот (``lots``)."
+msgstr "Рассчитывает, сколько заплатит покупатель за обычный лот (``lots``)."
 
 #: funpaybotengine.client.bot.Bot.calc_lots:3 of
 msgid "Uses :class:`~funpaybotengine.methods.CalcLots`."
 msgstr "Использует :class:`~funpaybotengine.methods.CalcLots`."
 
 #: funpaybotengine.client.bot.Bot.calc_lots:5
-#: funpaybotengine.methods.calc_lots.CalcLots:3 of
+#: funpaybotengine.client.bot.Bot.get_my_chips_page:5
+#: funpaybotengine.client.bot.Bot.get_my_offers_page:5
+#: funpaybotengine.client.bot.Bot.get_subcategory_page:6
+#: funpaybotengine.methods.calc_lots.CalcLots:3
+#: funpaybotengine.methods.get_my_chips_page.GetMyChipsPage:3
+#: funpaybotengine.methods.get_my_offers_page.GetMyOffersPage:3
+#: funpaybotengine.methods.get_offer_fields.GetOfferFields:4
+#: funpaybotengine.methods.get_subcategory_page.GetSubcategoryPage:4 of
 msgid "Subcategory ID."
 msgstr "ID подкатегории."
 
-#: funpaybotengine.client.bot.Bot.calc_withdraw:1 of
-msgid "Calculate a withdrawal amount."
+#: funpaybotengine.client.bot.Bot.calc_withdraw:1
+#: funpaybotengine.methods.withdraw_calc.WithdrawCalc:1 of
+msgid "Calculate the amount of a withdrawal."
 msgstr "Рассчитывает сумму вывода средств."
 
 #: funpaybotengine.client.bot.Bot.calc_withdraw:3 of
+msgid "Uses :class:`~funpaybotengine.methods.WithdrawCalc`."
+msgstr "Использует :class:`~funpaybotengine.methods.WithdrawCalc`."
+
+#: funpaybotengine.client.bot.Bot.calc_withdraw:5
+#: funpaybotengine.methods.withdraw_calc.WithdrawCalc:3 of
 msgid ""
-"Exactly one of ``amount_int`` / ``amount_ext`` must be specified: FunPay "
-"calculates the other one and returns it."
+"Exactly one of ``amount_int`` and ``amount_ext`` must be set. FunPay "
+"calculates the other one."
 msgstr ""
-"Нужно указать ровно один из параметров ``amount_int`` / ``amount_ext``: "
-"второй FunPay рассчитает и вернёт."
+"Должен быть указан ровно один из параметров ``amount_int`` и ``amount_ext``."
+" Второй рассчитывает FunPay."
 
-#: funpaybotengine.client.bot.Bot.calc_withdraw:6 of
-msgid "balance currency ID (e.g. ``'rub'``)."
-msgstr "ID валюты баланса (например, ``'rub'``)."
+#: funpaybotengine.client.bot.Bot.calc_withdraw:8
+#: funpaybotengine.methods.withdraw_calc.WithdrawCalc:6 of
+msgid "ID of the balance currency, such as ``'rub'``."
+msgstr "ID валюты баланса, например ``'rub'``."
 
-#: funpaybotengine.client.bot.Bot.calc_withdraw:7 of
-msgid "withdrawal method ID (e.g. ``'card_rub'``, ``'fps'``)."
-msgstr "ID способа вывода (например, ``'card_rub'``, ``'fps'``)."
+#: funpaybotengine.client.bot.Bot.calc_withdraw:9
+#: funpaybotengine.methods.withdraw_calc.WithdrawCalc:7 of
+msgid "ID of the withdrawal method, such as ``'card_rub'`` or ``'fps'``."
+msgstr "ID способа вывода, например ``'card_rub'`` или ``'fps'``."
 
-#: funpaybotengine.client.bot.Bot.calc_withdraw:8 of
-msgid "card / phone / wallet number to withdraw to."
+#: funpaybotengine.client.bot.Bot.calc_withdraw:11
+#: funpaybotengine.methods.withdraw_calc.WithdrawCalc:8 of
+msgid "Card, phone or wallet number to withdraw to."
 msgstr "Номер карты, телефона или кошелька, на который выводятся средства."
 
-#: funpaybotengine.client.bot.Bot.calc_withdraw:9 of
-msgid "amount to debit from the FunPay balance."
-msgstr "Сумма, которая будет списана с баланса FunPay."
+#: funpaybotengine.client.bot.Bot.calc_withdraw:12
+#: funpaybotengine.methods.withdraw_calc.WithdrawCalc:9 of
+msgid "Amount to take from the FunPay balance. Defaults to ``None``."
+msgstr "Сумма, которая спишется с баланса FunPay. По умолчанию ``None``."
 
-#: funpaybotengine.client.bot.Bot.calc_withdraw:10 of
-msgid "amount to credit to the wallet."
-msgstr "Сумма, которая поступит на кошелёк."
+#: funpaybotengine.client.bot.Bot.calc_withdraw:13
+#: funpaybotengine.methods.withdraw_calc.WithdrawCalc:10 of
+msgid "Amount to receive in the wallet. Defaults to ``None``."
+msgstr "Сумма, которая поступит на кошелёк. По умолчанию ``None``."
+
+#: funpaybotengine.client.bot.Bot.calc_withdraw:14
+#: funpaybotengine.methods.withdraw_calc.WithdrawCalc:11 of
+msgid ""
+":class:`~funpaybotengine.types.withdraw.WithdrawCalcResult` object with the "
+"calculated amount."
+msgstr ""
+"Объект :class:`~funpaybotengine.types.withdraw.WithdrawCalcResult` с "
+"рассчитанной суммой."
+
+#: funpaybotengine.client.bot.Bot.calc_withdraw:16
+#: funpaybotengine.methods.withdraw_calc.WithdrawCalc:13 of
+msgid "If both amounts are set or both are ``None``."
+msgstr "Если указаны обе суммы или обе равны ``None``."
+
+#: funpaybotengine.client.bot.Bot.logout:1
+#: funpaybotengine.methods.logout.Logout:1 of
+msgid "Log out of the account."
+msgstr "Выходит из аккаунта."
+
+#: funpaybotengine.client.bot.Bot.logout:3 of
+msgid "Uses :class:`~funpaybotengine.methods.Logout`."
+msgstr "Использует :class:`~funpaybotengine.methods.Logout`."
+
+#: funpaybotengine.client.bot.Bot.logout:5
+#: funpaybotengine.methods.logout.Logout:3 of
+msgid "The golden key of the account becomes invalid."
+msgstr "Golden key аккаунта становится недействительным."
+
+#: funpaybotengine.client.bot.Bot.logout:7
+#: funpaybotengine.methods.logout.Logout:7 of
+msgid "``True`` if FunPay deleted the golden key, otherwise ``False``."
+msgstr "``True``, если FunPay удалил golden key, иначе ``False``."
+
+#: funpaybotengine.client.bot.Bot.set_notification_status:1
+#: funpaybotengine.methods.update_notice_channel.UpdateNoticeChannel:1 of
+msgid "Turn the notifications of a channel on or off."
+msgstr "Включает или отключает уведомления в канале."
+
+#: funpaybotengine.client.bot.Bot.set_email_notification_status:3
+#: funpaybotengine.client.bot.Bot.set_notification_status:3
+#: funpaybotengine.client.bot.Bot.set_push_notification_status:3
+#: funpaybotengine.client.bot.Bot.set_telegram_notification_status:3 of
+msgid "Uses :class:`~funpaybotengine.methods.UpdateNoticeChannel`."
+msgstr "Использует :class:`~funpaybotengine.methods.UpdateNoticeChannel`."
+
+#: funpaybotengine.client.bot.Bot.set_email_notification_status:5
+#: funpaybotengine.client.bot.Bot.set_notification_status:5
+#: funpaybotengine.client.bot.Bot.set_push_notification_status:5
+#: funpaybotengine.client.bot.Bot.set_telegram_notification_status:5
+#: funpaybotengine.methods.update_notice_channel.UpdateNoticeChannel:4 of
+msgid "``True`` turns the notifications on, ``False`` turns them off."
+msgstr "``True`` включает уведомления, ``False`` отключает их."
+
+#: funpaybotengine.client.bot.Bot.set_notification_status:6
+#: funpaybotengine.methods.update_notice_channel.UpdateNoticeChannel:3 of
+msgid ":class:`~funpaybotengine.types.enums.NoticeChannel` object."
+msgstr "Объект :class:`~funpaybotengine.types.enums.NoticeChannel`."
+
+#: funpaybotengine.client.bot.Bot.set_telegram_notification_status:1 of
+msgid "Turn Telegram notifications on or off."
+msgstr "Включает или отключает уведомления в Telegram."
+
+#: funpaybotengine.client.bot.Bot.set_push_notification_status:1 of
+msgid "Turn push notifications on or off."
+msgstr "Включает или отключает push-уведомления."
+
+#: funpaybotengine.client.bot.Bot.set_email_notification_status:1 of
+msgid "Turn email notifications on or off."
+msgstr "Включает или отключает уведомления по электронной почте."
+
+#: funpaybotengine.client.bot.Bot.set_offers_hidden:1
+#: funpaybotengine.methods.set_offers_hidden.SetOffersHidden:1 of
+msgid "Hide or show all offers of the account."
+msgstr "Скрывает или показывает все лоты аккаунта."
+
+#: funpaybotengine.client.bot.Bot.set_offers_hidden:3 of
+msgid "Uses :class:`~funpaybotengine.methods.SetOffersHidden`."
+msgstr "Использует :class:`~funpaybotengine.methods.SetOffersHidden`."
+
+#: funpaybotengine.client.bot.Bot.set_offers_hidden:5
+#: funpaybotengine.methods.set_offers_hidden.SetOffersHidden:3 of
+msgid "``True`` hides the offers, ``False`` shows them."
+msgstr "``True`` скрывает лоты, ``False`` показывает их."
 
 #: funpaybotengine.client.bot.Bot.get_currently_viewing_offer:1 of
 msgid "Returns the last offer that the user has seen recently"
-msgstr ""
-"Возвращает последний лот, который недавно просматривал пользователь."
+msgstr "Возвращает последний лот, который недавно просматривал пользователь."
 
 #: funpaybotengine.client.bot.Bot.get_unread_chats_amount:1 of
 msgid "Returns the amount of unread chats"
@@ -343,21 +681,17 @@ msgstr "Возвращает список превью последних чат
 
 #: funpaybotengine.client.bot.Bot.get_chat_messages:1 of
 msgid ""
-"Retrieves the 100 most recent messages in a chat, sent after the specified"
-" message ID."
+"Retrieves the 100 most recent messages in a chat, sent after the specified "
+"message ID."
 msgstr ""
 "Возвращает 100 последних сообщений чата, отправленных после сообщения с "
 "указанным ID."
 
-#: funpaybotengine.client.bot.Bot.get_chat_messages:4 of
-msgid "Chat ID."
-msgstr "ID чата."
-
 #: funpaybotengine.client.bot.Bot.get_chat_messages:5 of
 msgid ""
-"Message ID to paginate history **forwards from** (exclusive). Messages "
-"with IDs **greater than** this one will be returned, i.e. history will be "
-"fetched in forward order *after* this message."
+"Message ID to paginate history **forwards from** (exclusive). Messages with "
+"IDs **greater than** this one will be returned, i.e. history will be fetched"
+" in forward order *after* this message."
 msgstr ""
 "ID сообщения, **от которого** история загружается **вперёд** (не включая "
 "само сообщение). Вернутся сообщения, ID которых **больше** указанного, то "
@@ -371,12 +705,28 @@ msgstr "Кортеж (chat_id, after_message_id)."
 msgid ""
 "A dictionary [chat_id, list] or a list of up to 100 ``Message`` objects,"
 msgstr ""
-"Словарь [chat_id, list] или список, содержащий до 100 объектов "
-"``Message``,"
+"Словарь [chat_id, list] или список, содержащий до 100 объектов ``Message``,"
 
 #: funpaybotengine.client.bot.Bot.get_chat_messages:12 of
 msgid "sorted from oldest to newest."
 msgstr "отсортированных от старых к новым."
+
+#: funpaybotengine.client.bot.Bot.get_telegram_connect_url:1
+#: funpaybotengine.methods.get_telegram_connect_url.GetTelegramConnectURL:1 of
+msgid ""
+"Get the URL that connects a Telegram account through ``@funpaysmartbot``."
+msgstr ""
+"Возвращает ссылку для подключения аккаунта Telegram через "
+"``@funpaysmartbot``."
+
+#: funpaybotengine.client.bot.Bot.get_telegram_connect_url:3 of
+msgid "Uses :class:`~funpaybotengine.methods.GetTelegramConnectURL`."
+msgstr "Использует :class:`~funpaybotengine.methods.GetTelegramConnectURL`."
+
+#: funpaybotengine.client.bot.Bot.get_telegram_connect_url:5
+#: funpaybotengine.methods.get_telegram_connect_url.GetTelegramConnectURL:3 of
+msgid "Connection URL."
+msgstr "Ссылка для подключения."
 
 #: funpaybotengine.client.bot.Bot.get_chat_history:1
 #: funpaybotengine.methods.get_chat_history.GetChatHistory:1 of
@@ -406,141 +756,238 @@ msgstr ""
 #: funpaybotengine.client.bot.Bot.get_chat_history:8
 #: funpaybotengine.methods.get_chat_history.GetChatHistory:6 of
 msgid ""
-"List of :class:`~funpaybotengine.types.messages.Message` objects, from the"
-" oldest to the newest."
+"List of :class:`~funpaybotengine.types.messages.Message` objects, from the "
+"oldest to the newest."
 msgstr ""
-"Список объектов :class:`~funpaybotengine.types.messages.Message`, от "
-"старых к новым."
+"Список объектов :class:`~funpaybotengine.types.messages.Message`, от старых "
+"к новым."
 
-#: funpaybotengine.client.bot.Bot.get_sales:1 of
-msgid "Fetch the latest 100 sales, optionally filtered by various criteria."
-msgstr ""
-"Возвращает 100 последних продаж. Их можно отфильтровать по разным "
-"критериям."
+#: funpaybotengine.client.bot.Bot.get_sales:1
+#: funpaybotengine.methods.get_sales.GetSales:1 of
+msgid "Get up to 100 sales of the account."
+msgstr "Возвращает до 100 продаж аккаунта."
 
 #: funpaybotengine.client.bot.Bot.get_sales:3 of
+msgid "Uses :class:`~funpaybotengine.methods.GetSales`."
+msgstr "Использует :class:`~funpaybotengine.methods.GetSales`."
+
+#: funpaybotengine.client.bot.Bot.get_purchases:5
+#: funpaybotengine.client.bot.Bot.get_sales:5
+#: funpaybotengine.methods.get_purchases.GetPurchases:3
+#: funpaybotengine.methods.get_sales.GetSales:3 of
 msgid ""
-"If ``from_order_id`` is provided, the method retrieves sales after the "
-"specified order ID, enabling pagination."
+"ID of the order to start from, such as "
+":attr:`~funpaybotengine.types.orders.OrderPreviewsBatch.next_order_id`. If "
+"``None``, starts from the latest order. Defaults to ``None``."
 msgstr ""
-"Если указан ``from_order_id``, метод возвращает продажи после заказа с "
-"этим ID. Так можно получать продажи постранично."
+"ID заказа, с которого нужно начать, например "
+":attr:`~funpaybotengine.types.orders.OrderPreviewsBatch.next_order_id`. Если"
+" ``None``, список начинается с последнего заказа. По умолчанию ``None``."
 
-#: funpaybotengine.client.bot.Bot.get_purchases:6
-#: funpaybotengine.client.bot.Bot.get_sales:6 of
-msgid "Optional. The order ID to start pagination from (inclusive)."
-msgstr ""
-"Необязательно. ID заказа, с которого начинается страница (включительно)."
+#: funpaybotengine.client.bot.Bot.get_purchases:8
+#: funpaybotengine.client.bot.Bot.get_sales:8
+#: funpaybotengine.methods.get_purchases.GetPurchases:6
+#: funpaybotengine.methods.get_sales.GetSales:6 of
+msgid "Only the order with this ID is returned. Defaults to ``None``."
+msgstr "Возвращается только заказ с этим ID. По умолчанию ``None``."
 
-#: funpaybotengine.client.bot.Bot.get_sales:7 of
-msgid "Optional. Only return the sale with this exact order ID."
-msgstr "Необязательно. Вернуть только продажу с этим ID заказа."
+#: funpaybotengine.client.bot.Bot.get_sales:9
+#: funpaybotengine.methods.get_sales.GetSales:7 of
+msgid "Only orders with this buyer are returned. Defaults to ``None``."
+msgstr "Возвращаются только заказы с этим покупателем. По умолчанию ``None``."
 
-#: funpaybotengine.client.bot.Bot.get_sales:8 of
-msgid "Optional. Only include sales from this seller."
-msgstr "Необязательно. Вернуть только продажи этому покупателю."
-
-#: funpaybotengine.client.bot.Bot.get_sales:9 of
+#: funpaybotengine.client.bot.Bot.get_purchases:11
+#: funpaybotengine.client.bot.Bot.get_sales:11
+#: funpaybotengine.methods.get_purchases.GetPurchases:9
+#: funpaybotengine.methods.get_sales.GetSales:9 of
 msgid ""
-"Optional. Only include sales with the specified status. Can be an "
-"`OrderStatus` enum or a string."
+"Only orders with this status are returned. It may be an "
+":class:`~funpaybotengine.types.enums.OrderStatus` object or a FunPay value, "
+"such as ``'paid'``. Defaults to ``None``."
 msgstr ""
-"Необязательно. Вернуть только продажи с указанным статусом. Можно передать"
-" значение `OrderStatus` или строку."
+"Возвращаются только заказы с этим статусом. Это может быть объект "
+":class:`~funpaybotengine.types.enums.OrderStatus` или значение FunPay, "
+"например ``'paid'``. По умолчанию ``None``."
 
-#: funpaybotengine.client.bot.Bot.get_sales:11 of
-msgid "Optional. Only include sales related to this game ID."
-msgstr ""
-"Необязательно. Вернуть только продажи, относящиеся к игре с этим ID."
-
-#: funpaybotengine.client.bot.Bot.get_purchases:12
-#: funpaybotengine.client.bot.Bot.get_sales:12 of
-msgid "Optional. A dictionary of additional filters to apply."
-msgstr "Необязательно. Словарь с дополнительными фильтрами."
-
-#: funpaybotengine.client.bot.Bot.get_sales:14 of
+#: funpaybotengine.client.bot.Bot.get_purchases:14
+#: funpaybotengine.client.bot.Bot.get_sales:14
+#: funpaybotengine.methods.get_purchases.GetPurchases:12
+#: funpaybotengine.methods.get_sales.GetSales:12 of
 msgid ""
-"A batch of order previews (``OrderPreviewsBatch``) matching the specified "
-"criteria."
+"Only orders of the category (game) with this ID are returned. Defaults to "
+"``None``."
 msgstr ""
-"Набор превью заказов (``OrderPreviewsBatch``), подходящих под указанные "
-"критерии."
+"Возвращаются только заказы из категории (игры) с этим ID. По умолчанию "
+"``None``."
 
-#: funpaybotengine.client.bot.Bot.get_purchases:1 of
+#: funpaybotengine.client.bot.Bot.get_purchases:16
+#: funpaybotengine.client.bot.Bot.get_sales:16
+#: funpaybotengine.methods.get_purchases.GetPurchases:14
+#: funpaybotengine.methods.get_sales.GetSales:14 of
+msgid "Additional query parameters. Defaults to ``None``."
+msgstr "Дополнительные параметры запроса. По умолчанию ``None``."
+
+#: funpaybotengine.client.bot.Bot.get_purchases:17
+#: funpaybotengine.client.bot.Bot.get_sales:17
+#: funpaybotengine.methods.get_purchases.GetPurchases:15
+#: funpaybotengine.methods.get_sales.GetSales:15 of
 msgid ""
-"Fetch the latest 100 purchases, optionally filtered by various criteria."
+":class:`~funpaybotengine.types.orders.OrderPreviewsBatch` object with orders"
+" from the newest to the oldest."
 msgstr ""
-"Возвращает 100 последних покупок. Их можно отфильтровать по разным "
-"критериям."
+"Объект :class:`~funpaybotengine.types.orders.OrderPreviewsBatch` с заказами "
+"от новых к старым."
+
+#: funpaybotengine.client.bot.Bot.get_purchases:1
+#: funpaybotengine.methods.get_purchases.GetPurchases:1 of
+msgid "Get up to 100 purchases of the account."
+msgstr "Возвращает до 100 покупок аккаунта."
 
 #: funpaybotengine.client.bot.Bot.get_purchases:3 of
-msgid ""
-"If ``from_order_id`` is provided, the method retrieves purchases after the"
-" specified order ID, enabling pagination."
-msgstr ""
-"Если указан ``from_order_id``, метод возвращает покупки после заказа с "
-"этим ID. Так можно получать покупки постранично."
+msgid "Uses :class:`~funpaybotengine.methods.GetPurchases`."
+msgstr "Использует :class:`~funpaybotengine.methods.GetPurchases`."
 
-#: funpaybotengine.client.bot.Bot.get_purchases:7 of
-msgid "Optional. Only return the purchase with this exact order ID."
-msgstr "Необязательно. Вернуть только покупку с этим ID заказа."
+#: funpaybotengine.client.bot.Bot.get_purchases:9
+#: funpaybotengine.methods.get_purchases.GetPurchases:7 of
+msgid "Only orders with this seller are returned. Defaults to ``None``."
+msgstr "Возвращаются только заказы с этим продавцом. По умолчанию ``None``."
 
-#: funpaybotengine.client.bot.Bot.get_purchases:8 of
-msgid "Optional. Only include purchases from this seller."
-msgstr "Необязательно. Вернуть только покупки у этого продавца."
-
-#: funpaybotengine.client.bot.Bot.get_purchases:9 of
-msgid ""
-"Optional. Only include purchases with the specified status. Can be an "
-"`OrderStatus` enum or a string."
-msgstr ""
-"Необязательно. Вернуть только покупки с указанным статусом. Можно передать"
-" значение `OrderStatus` или строку."
-
-#: funpaybotengine.client.bot.Bot.get_purchases:11 of
-msgid "Optional. Only include purchases related to this game ID."
-msgstr ""
-"Необязательно. Вернуть только покупки, относящиеся к игре с этим ID."
-
-#: funpaybotengine.client.bot.Bot.get_purchases:14 of
-msgid ""
-"A batch of purchase previews (``OrderPreviewsBatch``) matching the "
-"specified criteria."
-msgstr ""
-"Набор превью покупок (``OrderPreviewsBatch``), подходящих под указанные "
-"критерии."
-
-#: funpaybotengine.client.bot.Bot.get_reviews:1 of
-msgid "Fetch a batch of reviews left for the given user."
-msgstr "Возвращает набор отзывов об указанном пользователе."
+#: funpaybotengine.client.bot.Bot.get_reviews:1
+#: funpaybotengine.methods.get_reviews.GetReviews:1 of
+msgid "Get up to 25 reviews that a user received."
+msgstr "Возвращает до 25 отзывов, которые получил пользователь."
 
 #: funpaybotengine.client.bot.Bot.get_reviews:3 of
+msgid "Uses :class:`~funpaybotengine.methods.GetReviews`."
+msgstr "Использует :class:`~funpaybotengine.methods.GetReviews`."
+
+#: funpaybotengine.client.bot.Bot.get_profile_page:5
+#: funpaybotengine.client.bot.Bot.get_reviews:5
+#: funpaybotengine.methods.get_profile_page.GetProfilePage:3
+#: funpaybotengine.methods.get_reviews.GetReviews:3 of
+msgid "User ID."
+msgstr "ID пользователя."
+
+#: funpaybotengine.client.bot.Bot.get_reviews:6
+#: funpaybotengine.methods.get_reviews.GetReviews:4 of
 msgid ""
-"If ``from_review_id`` is provided, the method retrieves reviews after the "
-"specified review ID, enabling pagination."
+"ID of the review to start from, such as "
+":attr:`~funpaybotengine.types.reviews.ReviewsBatch.next_review_id`. If "
+"empty, starts from the latest review. Defaults to ``''``."
 msgstr ""
-"Если указан ``from_review_id``, метод возвращает отзывы после отзыва с "
-"этим ID. Так можно получать отзывы постранично."
+"ID отзыва, с которого нужно начать, например "
+":attr:`~funpaybotengine.types.reviews.ReviewsBatch.next_review_id`. Если "
+"строка пустая, список начинается с последнего отзыва. По умолчанию ``''``."
 
-#: funpaybotengine.client.bot.Bot.get_reviews:6 of
-msgid "ID of the user whose reviews to fetch."
-msgstr "ID пользователя, отзывы о котором нужно получить."
-
-#: funpaybotengine.client.bot.Bot.get_reviews:7 of
-msgid "Optional. The review ID to start pagination from."
-msgstr "Необязательно. ID отзыва, с которого начинается страница."
-
-#: funpaybotengine.client.bot.Bot.get_reviews:8 of
+#: funpaybotengine.client.bot.Bot.get_reviews:9
+#: funpaybotengine.methods.get_reviews.GetReviews:7 of
 msgid ""
-"Optional. Rating filter: ``''`` for all reviews, or ``'1'`` ... ``'5'`` to"
-" only include reviews with the given amount of stars."
+"Number of stars, from ``'1'`` to ``'5'``. If empty, all reviews are "
+"returned. Defaults to ``''``."
 msgstr ""
-"Необязательно. Фильтр по оценке: ``''`` — все отзывы, ``'1'`` ... ``'5'`` "
-"— только отзывы с указанным количеством звёзд."
+"Количество звёзд, от ``'1'`` до ``'5'``. Если строка пустая, возвращаются "
+"все отзывы. По умолчанию ``''``."
 
-#: funpaybotengine.client.bot.Bot.get_reviews:11 of
-msgid "A batch of reviews (``ReviewsBatch``)."
-msgstr "Набор отзывов (``ReviewsBatch``)."
+#: funpaybotengine.client.bot.Bot.get_reviews:11
+#: funpaybotengine.methods.get_reviews.GetReviews:9 of
+msgid ""
+":class:`~funpaybotengine.types.reviews.ReviewsBatch` object with reviews "
+"from the newest to the oldest."
+msgstr ""
+"Объект :class:`~funpaybotengine.types.reviews.ReviewsBatch` с отзывами от "
+"новых к старым."
+
+#: funpaybotengine.client.bot.Bot.get_offer_fields:1
+#: funpaybotengine.methods.get_offer_fields.GetOfferFields:1 of
+msgid "Get the fields of an existing offer or of a new one."
+msgstr "Возвращает поля существующего или нового лота."
+
+#: funpaybotengine.client.bot.Bot.get_offer_fields:3 of
+msgid "Uses :class:`~funpaybotengine.methods.GetOfferFields`."
+msgstr "Использует :class:`~funpaybotengine.methods.GetOfferFields`."
+
+#: funpaybotengine.client.bot.Bot.get_offer_fields:5 of
+msgid ""
+"One of these must be passed: ``subcategory_type`` with ``subcategory_id``, "
+"``subcategory`` or ``offer_id``."
+msgstr ""
+"Должно быть передано одно из следующего: ``subcategory_type`` вместе с "
+"``subcategory_id``, ``subcategory`` или ``offer_id``."
+
+#: funpaybotengine.client.bot.Bot.get_offer_fields:8 of
+msgid "Subcategory type. Defaults to ``None``."
+msgstr "Тип подкатегории. По умолчанию ``None``."
+
+#: funpaybotengine.client.bot.Bot.get_offer_fields:9 of
+msgid "Subcategory ID. Defaults to ``None``."
+msgstr "ID подкатегории. По умолчанию ``None``."
+
+#: funpaybotengine.client.bot.Bot.get_offer_fields:10 of
+msgid ""
+":class:`~funpaybotengine.types.categories.Subcategory` object. It may "
+"replace ``subcategory_type`` and ``subcategory_id``. Defaults to ``None``."
+msgstr ""
+"Объект :class:`~funpaybotengine.types.categories.Subcategory`. Он может "
+"заменить ``subcategory_type`` и ``subcategory_id``. По умолчанию ``None``."
+
+#: funpaybotengine.client.bot.Bot.get_offer_fields:12
+#: funpaybotengine.methods.get_offer_fields.GetOfferFields:5 of
+msgid ""
+"ID of an existing common (``lots``) offer. If ``None``, the fields of a new "
+"offer are returned. It has no effect for currency (``chips``) subcategories."
+" Defaults to ``None``."
+msgstr ""
+"ID существующего обычного лота (``lots``). Если ``None``, возвращаются поля "
+"нового лота. Не действует для подкатегорий с игровой валютой (``chips``). По"
+" умолчанию ``None``."
+
+#: funpaybotengine.client.bot.Bot.get_offer_fields:15
+#: funpaybotengine.methods.get_offer_fields.GetOfferFields:8 of
+msgid ":class:`~funpaybotengine.types.offers.OfferFields` object."
+msgstr "Объект :class:`~funpaybotengine.types.offers.OfferFields`."
+
+#: funpaybotengine.client.bot.Bot.get_offer_fields:16 of
+msgid "If none of these arguments are passed."
+msgstr "Если ни один из этих аргументов не передан."
+
+#: funpaybotengine.client.bot.Bot.get_transactions:1
+#: funpaybotengine.methods.get_transactions.GetTransactions:1 of
+msgid "Get up to 25 transactions of the account."
+msgstr "Возвращает до 25 транзакций аккаунта."
+
+#: funpaybotengine.client.bot.Bot.get_transactions:3 of
+msgid "Uses :class:`~funpaybotengine.methods.GetTransactions`."
+msgstr "Использует :class:`~funpaybotengine.methods.GetTransactions`."
+
+#: funpaybotengine.client.bot.Bot.get_transactions:5
+#: funpaybotengine.methods.get_transactions.GetTransactions:6 of
+msgid ""
+"ID of the transaction to start from, such as "
+":attr:`~funpaybotengine.types.finances.TransactionPreviewsBatch.next_transaction_id`."
+" If ``0``, starts from the latest transaction. Defaults to ``0``."
+msgstr ""
+"ID транзакции, с которой нужно начать, например "
+":attr:`~funpaybotengine.types.finances.TransactionPreviewsBatch.next_transaction_id`."
+" Если ``0``, список начинается с последней транзакции. По умолчанию ``0``."
+
+#: funpaybotengine.client.bot.Bot.get_transactions:8 of
+msgid ""
+":class:`~funpaybotengine.types.enums.TransactionFilter` object or its value."
+" Only transactions of this type are returned. Defaults to "
+":attr:`~funpaybotengine.types.enums.TransactionFilter.ALL`."
+msgstr ""
+"Объект :class:`~funpaybotengine.types.enums.TransactionFilter` или его "
+"значение. Возвращаются только транзакции этого типа. По умолчанию "
+":attr:`~funpaybotengine.types.enums.TransactionFilter.ALL`."
+
+#: funpaybotengine.client.bot.Bot.get_transactions:11
+#: funpaybotengine.methods.get_transactions.GetTransactions:9 of
+msgid ""
+":class:`~funpaybotengine.types.finances.TransactionPreviewsBatch` object "
+"with transactions from the newest to the oldest."
+msgstr ""
+"Объект :class:`~funpaybotengine.types.finances.TransactionPreviewsBatch` с "
+"транзакциями от новых к старым."
 
 #: funpaybotengine.client.bot.Bot.get_main_page:1
 #: funpaybotengine.methods.get_main_page.GetMainPage:1 of
@@ -570,13 +1017,182 @@ msgstr "Использует :class:`~funpaybotengine.methods.GetChatPage`."
 msgid ":class:`~funpaybotengine.types.pages.chat_page.ChatPage` object."
 msgstr "Объект :class:`~funpaybotengine.types.pages.chat_page.ChatPage`."
 
-#: funpaybotengine.client.bot.Bot.get_sras_info_page:1 of
+#: funpaybotengine.client.bot.Bot.get_profile_page:1
+#: funpaybotengine.methods.get_profile_page.GetProfilePage:1 of
+msgid "Get the profile page of a user."
+msgstr "Возвращает страницу профиля пользователя."
+
+#: funpaybotengine.client.bot.Bot.get_profile_page:3 of
+msgid "Uses :class:`~funpaybotengine.methods.GetProfilePage`."
+msgstr "Использует :class:`~funpaybotengine.methods.GetProfilePage`."
+
+#: funpaybotengine.client.bot.Bot.get_profile_page:6
+#: funpaybotengine.methods.get_profile_page.GetProfilePage:4 of
+msgid ":class:`~funpaybotengine.types.pages.profile_page.ProfilePage` object."
+msgstr ""
+"Объект :class:`~funpaybotengine.types.pages.profile_page.ProfilePage`."
+
+#: funpaybotengine.client.bot.Bot.get_subcategory_page:1
+#: funpaybotengine.methods.get_subcategory_page.GetSubcategoryPage:1 of
+msgid "Get the subcategory page."
+msgstr "Возвращает страницу подкатегории."
+
+#: funpaybotengine.client.bot.Bot.get_subcategory_page:3 of
+msgid "Uses :class:`~funpaybotengine.methods.GetSubcategoryPage`."
+msgstr "Использует :class:`~funpaybotengine.methods.GetSubcategoryPage`."
+
+#: funpaybotengine.client.bot.Bot.get_subcategory_page:5
+#: funpaybotengine.methods.get_offer_fields.GetOfferFields:3
+#: funpaybotengine.methods.get_subcategory_page.GetSubcategoryPage:3 of
+msgid "Subcategory type."
+msgstr "Тип подкатегории."
+
+#: funpaybotengine.client.bot.Bot.get_subcategory_page:7
+#: funpaybotengine.methods.get_subcategory_page.GetSubcategoryPage:5 of
 msgid ""
-"Retrieves the SRAS info page with seller rating restrictions per "
+":class:`~funpaybotengine.types.pages.subcategory_page.SubcategoryPage` "
+"object."
+msgstr ""
+"Объект "
+":class:`~funpaybotengine.types.pages.subcategory_page.SubcategoryPage`."
+
+#: funpaybotengine.client.bot.Bot.get_offer_page:1
+#: funpaybotengine.methods.get_offer_page.GetOfferPage:1 of
+msgid "Get the offer page."
+msgstr "Возвращает страницу лота."
+
+#: funpaybotengine.client.bot.Bot.get_offer_page:3 of
+msgid "Uses :class:`~funpaybotengine.methods.GetOfferPage`."
+msgstr "Использует :class:`~funpaybotengine.methods.GetOfferPage`."
+
+#: funpaybotengine.client.bot.Bot.get_offer_page:5
+#: funpaybotengine.methods.get_offer_page.GetOfferPage:3 of
+msgid ""
+"Offer ID. It must be an ``int`` for a common (``lots``) offer and a ``str`` "
+"for a currency (``chips``) offer."
+msgstr ""
+"ID лота. Он должен быть ``int`` для обычного лота (``lots``) и ``str`` для "
+"лота с игровой валютой (``chips``)."
+
+#: funpaybotengine.client.bot.Bot.get_offer_page:7
+#: funpaybotengine.methods.get_offer_page.GetOfferPage:5 of
+msgid ":class:`~funpaybotengine.types.pages.offer_page.OfferPage` object."
+msgstr "Объект :class:`~funpaybotengine.types.pages.offer_page.OfferPage`."
+
+#: funpaybotengine.client.bot.Bot.get_my_offers_page:1
+#: funpaybotengine.methods.get_my_offers_page.GetMyOffersPage:1 of
+msgid ""
+"Get the page with the account's common (``lots``) offers of the specified "
 "subcategory."
 msgstr ""
-"Возвращает страницу SRAS с информацией об ограничениях по рейтингу "
-"продавца для каждой подкатегории."
+"Возвращает страницу с обычными лотами (``lots``) аккаунта из указанной "
+"подкатегории."
+
+#: funpaybotengine.client.bot.Bot.get_my_offers_page:3 of
+msgid "Uses :class:`~funpaybotengine.methods.GetMyOffersPage`."
+msgstr "Использует :class:`~funpaybotengine.methods.GetMyOffersPage`."
+
+#: funpaybotengine.client.bot.Bot.get_my_offers_page:6
+#: funpaybotengine.methods.get_my_offers_page.GetMyOffersPage:4 of
+msgid ""
+":class:`~funpaybotengine.types.pages.my_offers_page.MyOffersPage` object."
+msgstr ""
+"Объект :class:`~funpaybotengine.types.pages.my_offers_page.MyOffersPage`."
+
+#: funpaybotengine.client.bot.Bot.get_my_chips_page:1
+#: funpaybotengine.methods.get_my_chips_page.GetMyChipsPage:1 of
+msgid ""
+"Get the page with the account's currency (``chips``) offers of the specified"
+" subcategory."
+msgstr ""
+"Возвращает страницу с лотами аккаунта с игровой валютой (``chips``) из "
+"указанной подкатегории."
+
+#: funpaybotengine.client.bot.Bot.get_my_chips_page:3 of
+msgid "Uses :class:`~funpaybotengine.methods.GetMyChipsPage`."
+msgstr "Использует :class:`~funpaybotengine.methods.GetMyChipsPage`."
+
+#: funpaybotengine.client.bot.Bot.get_my_chips_page:6
+#: funpaybotengine.methods.get_my_chips_page.GetMyChipsPage:4 of
+msgid ""
+":class:`~funpaybotengine.types.pages.my_chips_page.MyChipsPage` object."
+msgstr ""
+"Объект :class:`~funpaybotengine.types.pages.my_chips_page.MyChipsPage`."
+
+#: funpaybotengine.client.bot.Bot.get_order_page:1
+#: funpaybotengine.methods.get_order_page.GetOrderPage:1 of
+msgid "Get the order page."
+msgstr "Возвращает страницу заказа."
+
+#: funpaybotengine.client.bot.Bot.get_order_page:3 of
+msgid "Uses :class:`~funpaybotengine.methods.GetOrderPage`."
+msgstr "Использует :class:`~funpaybotengine.methods.GetOrderPage`."
+
+#: funpaybotengine.client.bot.Bot.get_order_page:6
+#: funpaybotengine.methods.get_order_page.GetOrderPage:4 of
+msgid ":class:`~funpaybotengine.types.pages.order_page.OrderPage` object."
+msgstr "Объект :class:`~funpaybotengine.types.pages.order_page.OrderPage`."
+
+#: funpaybotengine.client.bot.Bot.get_sras_info_page:1
+#: funpaybotengine.methods.get_sras_info_page.GetSrasInfoPage:1 of
+msgid ""
+"Get the SRAS page with the seller rating restrictions of subcategories."
+msgstr ""
+"Возвращает страницу SRAS с ограничениями подкатегорий по рейтингу продавца."
+
+#: funpaybotengine.client.bot.Bot.get_sras_info_page:3 of
+msgid "Uses :class:`~funpaybotengine.methods.GetSrasInfoPage`."
+msgstr "Использует :class:`~funpaybotengine.methods.GetSrasInfoPage`."
+
+#: funpaybotengine.client.bot.Bot.get_sras_info_page:5
+#: funpaybotengine.methods.get_sras_info_page.GetSrasInfoPage:3 of
+msgid ""
+":class:`~funpaybotengine.types.pages.sras_info_page.SrasInfoPage` object."
+msgstr ""
+"Объект :class:`~funpaybotengine.types.pages.sras_info_page.SrasInfoPage`."
+
+#: funpaybotengine.client.bot.Bot.get_settings_page:1
+#: funpaybotengine.methods.get_settings_page.GetSettingsPage:1 of
+msgid "Get the account settings page."
+msgstr "Возвращает страницу настроек аккаунта."
+
+#: funpaybotengine.client.bot.Bot.get_settings:3
+#: funpaybotengine.client.bot.Bot.get_settings_page:3 of
+msgid "Uses :class:`~funpaybotengine.methods.GetSettingsPage`."
+msgstr "Использует :class:`~funpaybotengine.methods.GetSettingsPage`."
+
+#: funpaybotengine.client.bot.Bot.get_settings_page:5
+#: funpaybotengine.methods.get_settings_page.GetSettingsPage:3 of
+msgid ""
+":class:`~funpaybotengine.types.pages.settings_page.SettingsPage` object."
+msgstr ""
+"Объект :class:`~funpaybotengine.types.pages.settings_page.SettingsPage`."
+
+#: funpaybotengine.client.bot.Bot.get_transactions_page:1
+#: funpaybotengine.methods.get_transactions_page.GetTransactionsPage:1 of
+msgid "Get the page with the balance and transactions of the account."
+msgstr "Возвращает страницу с балансом и транзакциями аккаунта."
+
+#: funpaybotengine.client.bot.Bot.get_transactions_page:3 of
+msgid "Uses :class:`~funpaybotengine.methods.GetTransactionsPage`."
+msgstr "Использует :class:`~funpaybotengine.methods.GetTransactionsPage`."
+
+#: funpaybotengine.client.bot.Bot.get_transactions_page:5
+#: funpaybotengine.methods.get_transactions_page.GetTransactionsPage:3 of
+msgid ""
+":class:`~funpaybotengine.types.pages.transactions_page.TransactionsPage` "
+"object."
+msgstr ""
+"Объект "
+":class:`~funpaybotengine.types.pages.transactions_page.TransactionsPage`."
+
+#: funpaybotengine.client.bot.Bot.get_settings:1 of
+msgid "Get the account settings."
+msgstr "Возвращает настройки аккаунта."
+
+#: funpaybotengine.client.bot.Bot.get_settings:5 of
+msgid ":class:`~funpaybotengine.types.settings.Settings` object."
+msgstr "Объект :class:`~funpaybotengine.types.settings.Settings`."
 
 #: funpaybotengine.client.bot.Bot.get_2fa_status:1
 #: funpaybotengine.methods.get_2fa_status.Get2faStatus:1 of
@@ -589,8 +1205,7 @@ msgstr "Использует :class:`~funpaybotengine.methods.Get2faStatus`."
 
 #: funpaybotengine.client.bot.Bot.get_2fa_status:5
 #: funpaybotengine.methods.get_2fa_status.Get2faStatus:3 of
-msgid ""
-"``True`` if two-factor authentication is enabled, otherwise ``False``."
+msgid "``True`` if two-factor authentication is enabled, otherwise ``False``."
 msgstr ""
 "``True``, если двухфакторная аутентификация включена, иначе ``False``."
 
@@ -623,9 +1238,8 @@ msgstr "Базовый класс для всех методов FunPay API."
 #: funpaybotengine.methods.base.FunPayMethod:3 of
 msgid ""
 "Subclasses must describe API requests and the objects that these requests "
-"return. They must define "
-":attr:`~funpaybotengine.methods.FunPayMethod.path` and "
-":attr:`~funpaybotengine.methods.FunPayMethod.method`. They must also "
+"return. They must define :attr:`~funpaybotengine.methods.FunPayMethod.path` "
+"and :attr:`~funpaybotengine.methods.FunPayMethod.method`. They must also "
 "override :attr:`~funpaybotengine.methods.FunPayMethod.model_to_build` or "
 ":meth:`~funpaybotengine.methods.FunPayMethod.transform_result`."
 msgstr ""
@@ -633,9 +1247,8 @@ msgstr ""
 "запросы возвращают. Они должны определить "
 ":attr:`~funpaybotengine.methods.FunPayMethod.path` и "
 ":attr:`~funpaybotengine.methods.FunPayMethod.method`. Они также должны "
-"переопределить "
-":attr:`~funpaybotengine.methods.FunPayMethod.model_to_build` или "
-":meth:`~funpaybotengine.methods.FunPayMethod.transform_result`."
+"переопределить :attr:`~funpaybotengine.methods.FunPayMethod.model_to_build` "
+"или :meth:`~funpaybotengine.methods.FunPayMethod.transform_result`."
 
 #: funpaybotengine.methods.base.FunPayMethod:9 of
 msgid ""
@@ -650,10 +1263,10 @@ msgstr ""
 ":attr:`~funpaybotengine.methods.FunPayMethod.path`, "
 ":attr:`~funpaybotengine.methods.FunPayMethod.headers`, "
 ":attr:`~funpaybotengine.methods.FunPayMethod.data` и "
-":attr:`~funpaybotengine.methods.FunPayMethod.context` могут быть значением"
-" или функцией. Функция может быть синхронной или асинхронной. Она должна "
-"принимать объект метода и объект :class:`~funpaybotengine.client.bot.Bot` "
-"и должна возвращать значение."
+":attr:`~funpaybotengine.methods.FunPayMethod.context` могут быть значением "
+"или функцией. Функция может быть синхронной или асинхронной. Она должна "
+"принимать объект метода и объект :class:`~funpaybotengine.client.bot.Bot` и "
+"должна возвращать значение."
 
 #: ../../docstring funpaybotengine.methods.base.FunPayMethod.<lambda>:1 of
 msgid "Additional request headers."
@@ -674,8 +1287,8 @@ msgstr "Данные запроса."
 
 #: ../../docstring funpaybotengine.methods.base.FunPayMethod.<lambda>:3 of
 msgid ""
-"A GET request sends it as query parameters. A POST request sends it as the"
-" body."
+"A GET request sends it as query parameters. A POST request sends it as the "
+"body."
 msgstr ""
 "В GET-запросе передаются как параметры строки запроса, в POST-запросе — в "
 "теле запроса."
@@ -724,8 +1337,8 @@ msgstr "Может ли анонимный бот выполнить этот м
 msgid "Defaults to ``False``."
 msgstr "По умолчанию ``False``."
 
-#: ../../docstring
-#: funpaybotengine.methods.FunPayMethod.allow_uninitialized:1 of
+#: ../../docstring funpaybotengine.methods.FunPayMethod.allow_uninitialized:1
+#: of
 msgid "Whether an uninitialized bot can execute this method."
 msgstr "Может ли неинициализированный бот выполнить этот метод."
 
@@ -779,12 +1392,12 @@ msgstr "Локаль запроса."
 #: ../../docstring funpaybotengine.methods.FunPayMethod.locale:3 of
 msgid ""
 "It overrides the locale of the bot. It has no effect if "
-":attr:`~funpaybotengine.methods.FunPayMethod.ignore_locale` is ``True`` or"
-" if the method URL is absolute."
+":attr:`~funpaybotengine.methods.FunPayMethod.ignore_locale` is ``True`` or "
+"if the method URL is absolute."
 msgstr ""
 "Переопределяет локаль бота. Не действует, если "
-":attr:`~funpaybotengine.methods.FunPayMethod.ignore_locale` равен ``True``"
-" или если URL метода абсолютный."
+":attr:`~funpaybotengine.methods.FunPayMethod.ignore_locale` равен ``True`` "
+"или если URL метода абсолютный."
 
 #: ../../docstring funpaybotengine.methods.FunPayMethod.timeout:1 of
 msgid "Total request timeout in seconds."
@@ -794,20 +1407,18 @@ msgstr "Общий таймаут запроса в секундах."
 msgid "Defaults to ``10.0``."
 msgstr "По умолчанию ``10.0``."
 
-#: ../../docstring funpaybotengine.methods.FunPayMethod.send_data_as_json:1
-#: of
+#: ../../docstring funpaybotengine.methods.FunPayMethod.send_data_as_json:1 of
 msgid ""
-"Whether to send :attr:`~funpaybotengine.methods.FunPayMethod.data` as a "
-"JSON body instead of a form."
+"Whether to send :attr:`~funpaybotengine.methods.FunPayMethod.data` as a JSON"
+" body instead of a form."
 msgstr ""
 "Отправлять ли :attr:`~funpaybotengine.methods.FunPayMethod.data` в теле "
 "запроса как JSON, а не как форму."
 
-#: ../../docstring funpaybotengine.methods.FunPayMethod.send_data_as_json:4
-#: of
+#: ../../docstring funpaybotengine.methods.FunPayMethod.send_data_as_json:4 of
 msgid ""
-"Affects POST requests only. A JSON body does not include the CSRF token of"
-" the bot."
+"Affects POST requests only. A JSON body does not include the CSRF token of "
+"the bot."
 msgstr ""
 "Действует только для POST-запросов. CSRF-токен бота в JSON не добавляется."
 
@@ -829,13 +1440,12 @@ msgstr "Возвращает настройки парсера."
 
 #: funpaybotengine.methods.base.FunPayMethod.get_parser_options:3 of
 msgid ""
-":attr:`~funpaybotengine.methods.FunPayMethod.parser_options`, or the "
-"default options of "
-":attr:`~funpaybotengine.methods.FunPayMethod.parser_cls`. ``None`` if both"
-" are not set."
+":attr:`~funpaybotengine.methods.FunPayMethod.parser_options`, or the default"
+" options of :attr:`~funpaybotengine.methods.FunPayMethod.parser_cls`. "
+"``None`` if both are not set."
 msgstr ""
-":attr:`~funpaybotengine.methods.FunPayMethod.parser_options` или настройки"
-" :attr:`~funpaybotengine.methods.FunPayMethod.parser_cls` по умолчанию. "
+":attr:`~funpaybotengine.methods.FunPayMethod.parser_options` или настройки "
+":attr:`~funpaybotengine.methods.FunPayMethod.parser_cls` по умолчанию. "
 "``None``, если не задано ни то, ни другое."
 
 #: funpaybotengine.methods.base.FunPayMethod.parse_result:1 of
@@ -885,24 +1495,16 @@ msgid ""
 "Subclasses must override this method if the result is not a "
 ":attr:`~funpaybotengine.methods.FunPayMethod.model_to_build` object."
 msgstr ""
-"Дочерние классы должны переопределить этот метод, если результат не "
-"является объектом "
-":attr:`~funpaybotengine.methods.FunPayMethod.model_to_build`."
+"Дочерние классы должны переопределить этот метод, если результат не является"
+" объектом :attr:`~funpaybotengine.methods.FunPayMethod.model_to_build`."
 
 #: funpaybotengine.methods.base.FunPayMethod.transform_result:7 of
-msgid ""
-"Result of :meth:`~funpaybotengine.methods.FunPayMethod.parse_result`."
-msgstr ""
-"Результат :meth:`~funpaybotengine.methods.FunPayMethod.parse_result`."
+msgid "Result of :meth:`~funpaybotengine.methods.FunPayMethod.parse_result`."
+msgstr "Результат :meth:`~funpaybotengine.methods.FunPayMethod.parse_result`."
 
 #: funpaybotengine.methods.base.FunPayMethod.transform_result:10 of
 msgid ":attr:`~funpaybotengine.methods.FunPayMethod.model_to_build` object."
-msgstr ""
-"Объект :attr:`~funpaybotengine.methods.FunPayMethod.model_to_build`."
-
-#: ../../source/api/methods/base.rst ../../source/api/methods/base_json.rst
-msgid "Исключение"
-msgstr ""
+msgstr "Объект :attr:`~funpaybotengine.methods.FunPayMethod.model_to_build`."
 
 #: funpaybotengine.methods.base.FunPayMethod.transform_result:11 of
 msgid ""
@@ -960,8 +1562,8 @@ msgid ""
 "Value of :attr:`~funpaybotengine.methods.FunPayMethod.path`, without the "
 "locale and the domain added."
 msgstr ""
-"Значение :attr:`~funpaybotengine.methods.FunPayMethod.path` без добавления"
-" локали и домена."
+"Значение :attr:`~funpaybotengine.methods.FunPayMethod.path` без добавления "
+"локали и домена."
 
 #: funpaybotengine.methods.base.FunPayMethod.get_headers:1 of
 msgid "Get the additional request headers."
@@ -997,8 +1599,8 @@ msgid ""
 "object in "
 ":attr:`~funpaybotengine.client.session.base.Response.response_obj`."
 msgstr ""
-":class:`~funpaybotengine.client.session.base.Response`, в котором итоговый"
-" объект находится в "
+":class:`~funpaybotengine.client.session.base.Response`, в котором итоговый "
+"объект находится в "
 ":attr:`~funpaybotengine.client.session.base.Response.response_obj`."
 
 #: ../../source/api/methods/base.rst:19
@@ -1011,6 +1613,32 @@ msgstr ""
 #: ../../source/api/methods/get_chat_history.rst:8
 #: ../../source/api/methods/get_chat_page.rst:8
 #: ../../source/api/methods/get_main_page.rst:8
+#: ../../source/api/methods/get_my_chips_page.rst:8
+#: ../../source/api/methods/get_my_offers_page.rst:8
+#: ../../source/api/methods/get_offer_fields.rst:8
+#: ../../source/api/methods/get_offer_page.rst:8
+#: ../../source/api/methods/get_order_page.rst:8
+#: ../../source/api/methods/get_profile_page.rst:8
+#: ../../source/api/methods/get_purchases.rst:8
+#: ../../source/api/methods/get_reviews.rst:8
+#: ../../source/api/methods/get_sales.rst:8
+#: ../../source/api/methods/get_settings_page.rst:8
+#: ../../source/api/methods/get_sras_info_page.rst:8
+#: ../../source/api/methods/get_subcategory_page.rst:8
+#: ../../source/api/methods/get_telegram_connect_url.rst:8
+#: ../../source/api/methods/get_transactions.rst:8
+#: ../../source/api/methods/get_transactions_page.rst:8
+#: ../../source/api/methods/logout.rst:8
+#: ../../source/api/methods/mute_chat.rst:8
+#: ../../source/api/methods/raise_offers.rst:8
+#: ../../source/api/methods/refund.rst:8 ../../source/api/methods/review.rst:8
+#: ../../source/api/methods/runner_request.rst:8
+#: ../../source/api/methods/save_offer_fields.rst:8
+#: ../../source/api/methods/set_offers_hidden.rst:8
+#: ../../source/api/methods/update_notice_channel.rst:8
+#: ../../source/api/methods/upload_avatar.rst:8
+#: ../../source/api/methods/upload_image.rst:8
+#: ../../source/api/methods/withdraw_calc.rst:8
 msgid "Исходный код"
 msgstr ""
 
@@ -1031,8 +1659,8 @@ msgstr "Базовый класс для методов FunPay API, которы
 
 #: funpaybotengine.methods.base.FunPayJsonMethod:3 of
 msgid ""
-"It does not use :attr:`~funpaybotengine.methods.FunPayMethod.parser_cls` "
-"and :attr:`~funpaybotengine.methods.FunPayMethod.parser_options`."
+"It does not use :attr:`~funpaybotengine.methods.FunPayMethod.parser_cls` and"
+" :attr:`~funpaybotengine.methods.FunPayMethod.parser_options`."
 msgstr ""
 "Не использует :attr:`~funpaybotengine.methods.FunPayMethod.parser_cls` и "
 ":attr:`~funpaybotengine.methods.FunPayMethod.parser_options`."
@@ -1070,7 +1698,13 @@ msgstr ""
 
 #: funpaybotengine.methods.check_banned.CheckBanned:1
 #: funpaybotengine.methods.delete_review.DeleteReview:1
-#: funpaybotengine.methods.get_2fa_status.Get2faStatus:1 of
+#: funpaybotengine.methods.get_2fa_status.Get2faStatus:1
+#: funpaybotengine.methods.logout.Logout:1
+#: funpaybotengine.methods.mute_chat.MuteChat:1
+#: funpaybotengine.methods.review.Review:1
+#: funpaybotengine.methods.set_offers_hidden.SetOffersHidden:1
+#: funpaybotengine.methods.update_notice_channel.UpdateNoticeChannel:1
+#: funpaybotengine.methods.upload_avatar.UploadAvatar:1 of
 msgid ""
 "Базовые классы: :class:`~funpaybotengine.methods.FunPayMethod`\\ "
 "[:py:class:`bool`]"
@@ -1116,11 +1750,259 @@ msgstr ""
 
 #: funpaybotengine.methods.get_main_page.GetMainPage:3 of
 msgid ""
-"New FunPay language. If ``None``, the language does not change. Defaults "
-"to ``None``."
+"New FunPay language. If ``None``, the language does not change. Defaults to "
+"``None``."
 msgstr ""
 "Новый язык FunPay. Если ``None``, язык не меняется. По умолчанию ``None``."
 
+#: ../../source/api/methods/get_my_chips_page.rst:2
+msgid "GetMyChipsPage"
+msgstr ""
+
+#: funpaybotengine.methods.get_my_chips_page.GetMyChipsPage:1 of
+msgid ""
+"Базовые классы: :class:`~funpaybotengine.methods.FunPayMethod`\\ "
+"[:py:class:`~funpaybotengine.types.pages.my_chips_page.MyChipsPage`]"
+msgstr ""
+
+#: ../../source/api/methods/get_my_offers_page.rst:2
+msgid "GetMyOffersPage"
+msgstr ""
+
+#: funpaybotengine.methods.get_my_offers_page.GetMyOffersPage:1 of
+msgid ""
+"Базовые классы: :class:`~funpaybotengine.methods.FunPayMethod`\\ "
+"[:py:class:`~funpaybotengine.types.pages.my_offers_page.MyOffersPage`]"
+msgstr ""
+
+#: ../../source/api/methods/get_offer_fields.rst:2
+msgid "GetOfferFields"
+msgstr ""
+
+#: funpaybotengine.methods.get_offer_fields.GetOfferFields:1 of
+msgid ""
+"Базовые классы: :class:`~funpaybotengine.methods.FunPayMethod`\\ "
+"[:py:class:`~funpaybotengine.types.offers.OfferFields`]"
+msgstr ""
+
+#: ../../source/api/methods/get_offer_page.rst:2
+msgid "GetOfferPage"
+msgstr ""
+
+#: funpaybotengine.methods.get_offer_page.GetOfferPage:1 of
+msgid ""
+"Базовые классы: :class:`~funpaybotengine.methods.FunPayMethod`\\ "
+"[:py:class:`~funpaybotengine.types.pages.offer_page.OfferPage`]"
+msgstr ""
+
+#: ../../source/api/methods/get_order_page.rst:2
+msgid "GetOrderPage"
+msgstr ""
+
+#: funpaybotengine.methods.get_order_page.GetOrderPage:1 of
+msgid ""
+"Базовые классы: :class:`~funpaybotengine.methods.FunPayMethod`\\ "
+"[:py:class:`~funpaybotengine.types.pages.order_page.OrderPage`]"
+msgstr ""
+
+#: ../../source/api/methods/get_profile_page.rst:2
+msgid "GetProfilePage"
+msgstr ""
+
+#: funpaybotengine.methods.get_profile_page.GetProfilePage:1 of
+msgid ""
+"Базовые классы: :class:`~funpaybotengine.methods.FunPayMethod`\\ "
+"[:py:class:`~funpaybotengine.types.pages.profile_page.ProfilePage`]"
+msgstr ""
+
+#: ../../source/api/methods/get_purchases.rst:2
+msgid "GetPurchases"
+msgstr ""
+
+#: funpaybotengine.methods.get_purchases.GetPurchases:1
+#: funpaybotengine.methods.get_sales.GetSales:1 of
+msgid ""
+"Базовые классы: :class:`~funpaybotengine.methods.FunPayMethod`\\ "
+"[:py:class:`~funpaybotengine.types.orders.OrderPreviewsBatch`]"
+msgstr ""
+
+#: ../../source/api/methods/get_reviews.rst:2
+msgid "GetReviews"
+msgstr ""
+
+#: funpaybotengine.methods.get_reviews.GetReviews:1 of
+msgid ""
+"Базовые классы: :class:`~funpaybotengine.methods.FunPayMethod`\\ "
+"[:py:class:`~funpaybotengine.types.reviews.ReviewsBatch`]"
+msgstr ""
+
+#: ../../source/api/methods/get_sales.rst:2
+msgid "GetSales"
+msgstr ""
+
+#: ../../source/api/methods/get_settings_page.rst:2
+msgid "GetSettingsPage"
+msgstr ""
+
+#: funpaybotengine.methods.get_settings_page.GetSettingsPage:1 of
+msgid ""
+"Базовые классы: :class:`~funpaybotengine.methods.FunPayMethod`\\ "
+"[:py:class:`~funpaybotengine.types.pages.settings_page.SettingsPage`]"
+msgstr ""
+
+#: ../../source/api/methods/get_sras_info_page.rst:2
+msgid "GetSrasInfoPage"
+msgstr ""
+
+#: funpaybotengine.methods.get_sras_info_page.GetSrasInfoPage:1 of
+msgid ""
+"Базовые классы: :class:`~funpaybotengine.methods.FunPayMethod`\\ "
+"[:py:class:`~funpaybotengine.types.pages.sras_info_page.SrasInfoPage`]"
+msgstr ""
+
+#: ../../source/api/methods/get_subcategory_page.rst:2
+msgid "GetSubcategoryPage"
+msgstr ""
+
+#: funpaybotengine.methods.get_subcategory_page.GetSubcategoryPage:1 of
+msgid ""
+"Базовые классы: :class:`~funpaybotengine.methods.FunPayMethod`\\ "
+"[:py:class:`~funpaybotengine.types.pages.subcategory_page.SubcategoryPage`]"
+msgstr ""
+
+#: ../../source/api/methods/get_telegram_connect_url.rst:2
+msgid "GetTelegramConnectURL"
+msgstr ""
+
+#: funpaybotengine.methods.get_telegram_connect_url.GetTelegramConnectURL:1 of
+msgid ""
+"Базовые классы: :class:`~funpaybotengine.methods.FunPayMethod`\\ "
+"[:py:class:`str`]"
+msgstr ""
+
+#: ../../source/api/methods/get_transactions.rst:2
+msgid "GetTransactions"
+msgstr ""
+
+#: funpaybotengine.methods.get_transactions.GetTransactions:1 of
+msgid ""
+"Базовые классы: :class:`~funpaybotengine.methods.FunPayMethod`\\ "
+"[:py:class:`~funpaybotengine.types.finances.TransactionPreviewsBatch`]"
+msgstr ""
+
+#: funpaybotengine.methods.get_transactions.GetTransactions:3 of
+msgid ""
+":class:`~funpaybotengine.types.enums.TransactionFilter` object. Only "
+"transactions of this type are returned. Defaults to "
+":attr:`~funpaybotengine.types.enums.TransactionFilter.ALL`."
+msgstr ""
+"Объект :class:`~funpaybotengine.types.enums.TransactionFilter`. Возвращаются"
+" только транзакции этого типа. По умолчанию "
+":attr:`~funpaybotengine.types.enums.TransactionFilter.ALL`."
+
+#: ../../source/api/methods/get_transactions_page.rst:2
+msgid "GetTransactionsPage"
+msgstr ""
+
+#: funpaybotengine.methods.get_transactions_page.GetTransactionsPage:1 of
+msgid ""
+"Базовые классы: :class:`~funpaybotengine.methods.FunPayMethod`\\ "
+"[:py:class:`~funpaybotengine.types.pages.transactions_page.TransactionsPage`]"
+msgstr ""
+
 #: ../../source/api/methods/index.rst:2
 msgid "Методы"
+msgstr ""
+
+#: ../../source/api/methods/logout.rst:2
+msgid "Logout"
+msgstr ""
+
+#: funpaybotengine.methods.logout.Logout:5 of
+msgid ""
+"Logout token, such as :attr:`~funpaybotengine.client.bot.Bot.logout_token`."
+msgstr ""
+"Токен для выхода из аккаунта, например "
+":attr:`~funpaybotengine.client.bot.Bot.logout_token`."
+
+#: ../../source/api/methods/mute_chat.rst:2
+msgid "MuteChat"
+msgstr ""
+
+#: ../../source/api/methods/raise_offers.rst:2
+msgid "RaiseOffers"
+msgstr ""
+
+#: funpaybotengine.methods.raise_offers.RaiseOffers:1 of
+msgid ""
+"Базовые классы: :class:`~funpaybotengine.methods.FunPayJsonMethod`\\ "
+"[:py:class:`~funpaybotengine.types.common.RaiseOffersResponse`]"
+msgstr ""
+
+#: funpaybotengine.methods.raise_offers.RaiseOffers:4 of
+msgid ""
+"IDs of the subcategories to raise offers in. There must be at least one ID."
+msgstr ""
+"ID подкатегорий, в которых нужно поднять лоты. Должен быть указан хотя бы "
+"один ID."
+
+#: ../../source/api/methods/refund.rst:2
+msgid "Refund"
+msgstr ""
+
+#: funpaybotengine.methods.refund.Refund:1
+#: funpaybotengine.methods.save_offer_fields.SaveOfferFields:1 of
+msgid ""
+"Базовые классы: :class:`~funpaybotengine.methods.FunPayJsonMethod`\\ "
+"[:py:class:`bool`]"
+msgstr ""
+
+#: ../../source/api/methods/review.rst:2
+msgid "Review"
+msgstr ""
+
+#: ../../source/api/methods/runner_request.rst:2
+msgid "RunnerRequest"
+msgstr ""
+
+#: funpaybotengine.methods.runner_request.RunnerRequest:1 of
+msgid ""
+"Базовые классы: :class:`~funpaybotengine.methods.FunPayMethod`\\ "
+"[:py:class:`~funpaybotengine.types.updates.RunnerResponse`]"
+msgstr ""
+
+#: ../../source/api/methods/save_offer_fields.rst:2
+msgid "SaveOfferFields"
+msgstr ""
+
+#: ../../source/api/methods/set_offers_hidden.rst:2
+msgid "SetOffersHidden"
+msgstr ""
+
+#: ../../source/api/methods/update_notice_channel.rst:2
+msgid "UpdateNoticeChannel"
+msgstr ""
+
+#: ../../source/api/methods/upload_avatar.rst:2
+msgid "UploadAvatar"
+msgstr ""
+
+#: ../../source/api/methods/upload_image.rst:2
+msgid "UploadImage"
+msgstr ""
+
+#: funpaybotengine.methods.upload_image.UploadImage:1 of
+msgid ""
+"Базовые классы: :class:`~funpaybotengine.methods.FunPayJsonMethod`\\ "
+"[:py:class:`int`]"
+msgstr ""
+
+#: ../../source/api/methods/withdraw_calc.rst:2
+msgid "WithdrawCalc"
+msgstr ""
+
+#: funpaybotengine.methods.withdraw_calc.WithdrawCalc:1 of
+msgid ""
+"Базовые классы: :class:`~funpaybotengine.methods.FunPayJsonMethod`\\ "
+"[:py:class:`~funpaybotengine.types.withdraw.WithdrawCalcResult`]"
 msgstr ""

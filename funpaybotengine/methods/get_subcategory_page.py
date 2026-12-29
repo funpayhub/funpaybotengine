@@ -14,9 +14,11 @@ from funpaybotengine.client.session import HTTPMethod
 
 class GetSubcategoryPage(FunPayMethod[SubcategoryPage]):
     """
-    Get a subcategory page method (``https://funpay.com/<lots/chips>/<subcategory_id>/``).
+    Get the subcategory page.
 
-    Returns ``funpaybotengine.types.pages.SubcategoryPage`` obj.
+    :param type: Subcategory type.
+    :param subcategory_id: Subcategory ID.
+    :return: :class:`~funpaybotengine.types.pages.subcategory_page.SubcategoryPage` object.
     """
 
     path = lambda m, *_: f'{m.type.url_alias}/{m.subcategory_id}'
@@ -27,7 +29,4 @@ class GetSubcategoryPage(FunPayMethod[SubcategoryPage]):
     model_to_build = SubcategoryPage
 
     type: SubcategoryType
-    """Subcategory type."""
-
     subcategory_id: int
-    """Subcategory ID."""

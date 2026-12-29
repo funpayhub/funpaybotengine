@@ -17,9 +17,10 @@ if TYPE_CHECKING:
 
 class UploadImage(FunPayJsonMethod[int]):
     """
-    Uploads chat image (``https://funpay.com/``).
+    Upload an image to use in chat messages.
 
-    Returns image ID (``int``).
+    :param file: Path to the image or :class:`~io.BytesIO` object with the image.
+    :return: Image ID for :meth:`~funpaybotengine.client.bot.Bot.send_message`.
     """
 
     path = 'file/addChatImage'
@@ -28,7 +29,6 @@ class UploadImage(FunPayJsonMethod[int]):
     headers = {'X-Requested-With': 'XMLHttpRequest'}
 
     file: str | BytesIO
-    """Image stream or path to image to upload."""
 
     def model_post_init(self, context: Any, /) -> None:
         if isinstance(self.file, str):

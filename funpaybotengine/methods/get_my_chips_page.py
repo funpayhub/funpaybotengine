@@ -12,9 +12,10 @@ from funpaybotengine.client.session.http_methods import HTTPMethod
 
 class GetMyChipsPage(FunPayMethod[MyChipsPage]):
     """
-    Get personal chips page (``https://funpay.com/chips/<subcategory_id>/trade``).
+    Get the page with the account's currency (``chips``) offers of the specified subcategory.
 
-    Returns ``funpaybotengine.types.pages.MyChipsPage``.
+    :param subcategory_id: Subcategory ID.
+    :return: :class:`~funpaybotengine.types.pages.my_chips_page.MyChipsPage` object.
     """
 
     path = lambda m, *_: f'chips/{m.subcategory_id}/trade'
@@ -23,4 +24,3 @@ class GetMyChipsPage(FunPayMethod[MyChipsPage]):
     model_to_build = MyChipsPage
 
     subcategory_id: int
-    """Subcategory ID."""

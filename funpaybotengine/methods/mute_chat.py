@@ -14,6 +14,14 @@ if TYPE_CHECKING:
 
 
 class MuteChat(FunPayMethod[bool]):
+    """
+    Mute or unmute a chat.
+
+    :param chat_id: Chat ID.
+    :param mute: ``True`` mutes the chat, ``False`` unmutes it.
+    :return: ``True``.
+    """
+
     path = 'chat/mute'
     method = HTTPMethod.POST
     data = lambda m, *_: {'node_id': m.chat_id, 'mute': int(m.mute)}

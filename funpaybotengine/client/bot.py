@@ -336,8 +336,19 @@ class Bot:
         action: Action | Literal[False] = False,
     ) -> RunnerResponse:
         """
-        Makes request to the runner.
-        :return: Runner response.
+        Make a request to the runner.
+
+        Uses :class:`~funpaybotengine.methods.RunnerRequest`.
+
+        :param objects_to_request: From 1 to 10
+            :class:`~funpaybotengine.types.requests.runner.RequestableObject` objects to get.
+            If ``False``, no objects are requested. Defaults to ``False``.
+        :param action: :class:`~funpaybotengine.types.requests.runner.Action` object to
+            execute, such as :class:`~funpaybotengine.types.requests.runner.SendMessageAction`.
+            If ``False``, no action is executed. Defaults to ``False``.
+        :return: :class:`~funpaybotengine.types.updates.RunnerResponse` object.
+        :raises ~funpaybotengine.exceptions.runner_exceptions.RunnerRequestError: If the action
+            fails.
         """
         return (
             await RunnerRequest(
@@ -348,9 +359,31 @@ class Bot:
 
     # ----- Actions -----
     async def mute_chat(self, chat_id: int, mute: bool) -> bool:
+        """
+        Mute or unmute a chat.
+
+        Uses :class:`~funpaybotengine.methods.MuteChat`.
+
+        :param chat_id: Chat ID.
+        :param mute: ``True`` mutes the chat, ``False`` unmutes it.
+        :return: ``True``.
+        """
         return (await MuteChat(chat_id=chat_id, mute=mute).execute(self)).response_obj
 
     async def raise_offers(self, category_id: int, *subcategory_ids: int) -> RaiseOffersResponse:
+        """
+        Raise the account's common (``lots``) offers of the specified category.
+
+        Uses :class:`~funpaybotengine.methods.RaiseOffers`.
+
+        :param category_id: Category (game) ID.
+        :param subcategory_ids: IDs of the subcategories to raise offers in. If there are none,
+            offers are raised in all common subcategories of the category.
+        :return: :class:`~funpaybotengine.types.common.RaiseOffersResponse` object with the
+            result and the time until the next raise.
+        :raises ValueError: If ``subcategory_ids`` are not passed and the bot storage does not
+            have the category.
+        """
         if not subcategory_ids:
             category = await self.storage.get_category(category_id)
             if category is None:
@@ -367,18 +400,24 @@ class Bot:
 
     async def upload_chat_image(self, file: str | BytesIO) -> int:
         """
-        Uploads an image to FunPay servers for use in chat messages.
+        Upload an image to use in chat messages.
 
-        The image can later be referenced in chat via its assigned image ID.
+        Uses :class:`~funpaybotengine.methods.UploadImage`.
 
-        :param file: Path to the image file (as a string) or an in-memory
-        file-like object (``BytesIO``).
-
-        :return: Unique FunPay image ID assigned to the uploaded image.
+        :param file: Path to the image or :class:`~io.BytesIO` object with the image.
+        :return: Image ID for :meth:`~funpaybotengine.client.bot.Bot.send_message`.
         """
         return (await UploadImage(file=file).execute(self)).response_obj
 
     async def upload_avatar(self, file: str | BytesIO) -> bool:
+        """
+        Upload a new avatar of the account.
+
+        Uses :class:`~funpaybotengine.methods.UploadAvatar`.
+
+        :param file: Path to the image or :class:`~io.BytesIO` object with the image.
+        :return: ``True``.
+        """
         return (await UploadAvatar(file=file).execute(self)).response_obj
 
     @overload
@@ -535,9 +574,29 @@ class Bot:
         return False
 
     async def refund(self, order_id: str) -> bool:
+        """
+        Refund an order.
+
+        Uses :class:`~funpaybotengine.methods.Refund`.
+
+        :param order_id: Order ID.
+        :return: ``True``.
+        :raises ~funpaybotengine.exceptions.action_exceptions.RefundError: If the order is not
+            refunded.
+        """
         return (await Refund(order_id=order_id).execute(self)).response_obj
 
     async def review(self, order_id: str, text: str, rating: Literal[0, 1, 2, 3, 4, 5]) -> bool:
+        """
+        Leave or edit a review or a review reply on an order.
+
+        Uses :class:`~funpaybotengine.methods.Review`.
+
+        :param order_id: Order ID.
+        :param text: Text of the review or the reply.
+        :param rating: Number of stars, from ``1`` to ``5``. ``0`` means no rating.
+        :return: ``True``.
+        """
         return (
             await Review(order_id=order_id, text=text, rating=rating).execute(self)
         ).response_obj
@@ -554,6 +613,17 @@ class Bot:
         return (await DeleteReview(order_id=order_id).execute(self)).response_obj
 
     async def save_offer_fields(self, offer_fields: OfferFields) -> bool:
+        """
+        Create an offer or change an existing one.
+
+        Uses :class:`~funpaybotengine.methods.SaveOfferFields`.
+
+        :param offer_fields: :class:`~funpaybotengine.types.offers.OfferFields` object with the
+            fields to save.
+        :return: ``True``.
+        :raises ~funpaybotengine.exceptions.method_exceptions.InvalidOfferFieldsError: If
+            FunPay does not accept the fields.
+        """
         return (await SaveOfferFields(offer_fields=offer_fields).execute(self)).response_obj
 
     async def calc_chips(self, game_id: int, price: float) -> CalcResult:
@@ -593,16 +663,22 @@ class Bot:
         amount_ext: float | None = None,
     ) -> WithdrawCalcResult:
         """
-        Calculate a withdrawal amount.
+        Calculate the amount of a withdrawal.
 
-        Exactly one of ``amount_int`` / ``amount_ext`` must be specified:
-        FunPay calculates the other one and returns it.
+        Uses :class:`~funpaybotengine.methods.WithdrawCalc`.
 
-        :param currency_id: balance currency ID (e.g. ``'rub'``).
-        :param ext_currency_id: withdrawal method ID (e.g. ``'card_rub'``, ``'fps'``).
-        :param wallet: card / phone / wallet number to withdraw to.
-        :param amount_int: amount to debit from the FunPay balance.
-        :param amount_ext: amount to credit to the wallet.
+        Exactly one of ``amount_int`` and ``amount_ext`` must be set. FunPay calculates the
+        other one.
+
+        :param currency_id: ID of the balance currency, such as ``'rub'``.
+        :param ext_currency_id: ID of the withdrawal method, such as ``'card_rub'`` or
+            ``'fps'``.
+        :param wallet: Card, phone or wallet number to withdraw to.
+        :param amount_int: Amount to take from the FunPay balance. Defaults to ``None``.
+        :param amount_ext: Amount to receive in the wallet. Defaults to ``None``.
+        :return: :class:`~funpaybotengine.types.withdraw.WithdrawCalcResult` object with the
+            calculated amount.
+        :raises ValueError: If both amounts are set or both are ``None``.
         """
         return (
             await WithdrawCalc(
@@ -615,17 +691,43 @@ class Bot:
         ).response_obj
 
     async def logout(self) -> bool:
+        """
+        Log out of the account.
+
+        Uses :class:`~funpaybotengine.methods.Logout`.
+
+        The golden key of the account becomes invalid.
+
+        :return: ``True`` if FunPay deleted the golden key, otherwise ``False``.
+        """
         if self._logout_token is None:
             await self.update()
 
         return (await Logout(logout_token=self._logout_token).execute(self)).response_obj
 
     async def set_notification_status(self, enabled: bool, channel: NoticeChannel) -> bool:
+        """
+        Turn the notifications of a channel on or off.
+
+        Uses :class:`~funpaybotengine.methods.UpdateNoticeChannel`.
+
+        :param enabled: ``True`` turns the notifications on, ``False`` turns them off.
+        :param channel: :class:`~funpaybotengine.types.enums.NoticeChannel` object.
+        :return: ``True``.
+        """
         return (
             await UpdateNoticeChannel(enabled=enabled, channel=channel).execute(self)
         ).response_obj
 
     async def set_telegram_notification_status(self, enabled: bool) -> bool:
+        """
+        Turn Telegram notifications on or off.
+
+        Uses :class:`~funpaybotengine.methods.UpdateNoticeChannel`.
+
+        :param enabled: ``True`` turns the notifications on, ``False`` turns them off.
+        :return: ``True``.
+        """
         return (
             await UpdateNoticeChannel(enabled=enabled, channel=NoticeChannel.TELEGRAM).execute(
                 self,
@@ -633,11 +735,27 @@ class Bot:
         ).response_obj
 
     async def set_push_notification_status(self, enabled: bool) -> bool:
+        """
+        Turn push notifications on or off.
+
+        Uses :class:`~funpaybotengine.methods.UpdateNoticeChannel`.
+
+        :param enabled: ``True`` turns the notifications on, ``False`` turns them off.
+        :return: ``True``.
+        """
         return (
             await UpdateNoticeChannel(enabled=enabled, channel=NoticeChannel.PUSH).execute(self)
         ).response_obj
 
     async def set_email_notification_status(self, enabled: bool) -> bool:
+        """
+        Turn email notifications on or off.
+
+        Uses :class:`~funpaybotengine.methods.UpdateNoticeChannel`.
+
+        :param enabled: ``True`` turns the notifications on, ``False`` turns them off.
+        :return: ``True``.
+        """
         return (
             await UpdateNoticeChannel(enabled=enabled, channel=NoticeChannel.EMAIL).execute(
                 self,
@@ -645,6 +763,14 @@ class Bot:
         ).response_obj
 
     async def set_offers_hidden(self, hidden: bool) -> bool:
+        """
+        Hide or show all offers of the account.
+
+        Uses :class:`~funpaybotengine.methods.SetOffersHidden`.
+
+        :param hidden: ``True`` hides the offers, ``False`` shows them.
+        :return: ``True``.
+        """
         return (await SetOffersHidden(hidden=hidden).execute(self)).response_obj
 
     # ----- Runner shortcuts -----
@@ -785,6 +911,13 @@ class Bot:
 
     # ----- Getters -----
     async def get_telegram_connect_url(self) -> str:
+        """
+        Get the URL that connects a Telegram account through ``@funpaysmartbot``.
+
+        Uses :class:`~funpaybotengine.methods.GetTelegramConnectURL`.
+
+        :return: Connection URL.
+        """
         return (await GetTelegramConnectURL().execute(self)).response_obj
 
     async def get_chat_history(
@@ -819,21 +952,24 @@ class Bot:
         other_filters: dict[str, str] | None = None,
     ) -> OrderPreviewsBatch:
         """
-        Fetch the latest 100 sales, optionally filtered by various criteria.
+        Get up to 100 sales of the account.
 
-        If ``from_order_id`` is provided,
-        the method retrieves sales after the specified order ID, enabling pagination.
+        Uses :class:`~funpaybotengine.methods.GetSales`.
 
-        :param from_order_id: Optional. The order ID to start pagination from (inclusive).
-        :param order_id_filter: Optional. Only return the sale with this exact order ID.
-        :param buyer_username_filter: Optional. Only include sales from this seller.
-        :param status_filter: Optional. Only include sales with the specified status.
-            Can be an `OrderStatus` enum or a string.
-        :param game_id_filter: Optional. Only include sales related to this game ID.
-        :param other_filters: Optional. A dictionary of additional filters to apply.
-
-        :return: A batch of order previews (``OrderPreviewsBatch``)
-            matching the specified criteria.
+        :param from_order_id: ID of the order to start from, such as
+            :attr:`~funpaybotengine.types.orders.OrderPreviewsBatch.next_order_id`. If
+            ``None``, starts from the latest order. Defaults to ``None``.
+        :param order_id_filter: Only the order with this ID is returned. Defaults to ``None``.
+        :param buyer_username_filter: Only orders with this buyer are returned. Defaults to
+            ``None``.
+        :param status_filter: Only orders with this status are returned. It may be an
+            :class:`~funpaybotengine.types.enums.OrderStatus` object or a FunPay value, such as
+            ``'paid'``. Defaults to ``None``.
+        :param game_id_filter: Only orders of the category (game) with this ID are returned.
+            Defaults to ``None``.
+        :param other_filters: Additional query parameters. Defaults to ``None``.
+        :return: :class:`~funpaybotengine.types.orders.OrderPreviewsBatch` object with orders
+            from the newest to the oldest.
         """
         method = GetSales(
             from_order_id=from_order_id,
@@ -856,21 +992,24 @@ class Bot:
         other_filters: dict[str, str] | None = None,
     ) -> OrderPreviewsBatch:
         """
-        Fetch the latest 100 purchases, optionally filtered by various criteria.
+        Get up to 100 purchases of the account.
 
-        If ``from_order_id`` is provided,
-        the method retrieves purchases after the specified order ID, enabling pagination.
+        Uses :class:`~funpaybotengine.methods.GetPurchases`.
 
-        :param from_order_id: Optional. The order ID to start pagination from (inclusive).
-        :param order_id_filter: Optional. Only return the purchase with this exact order ID.
-        :param seller_username_filter: Optional. Only include purchases from this seller.
-        :param status_filter: Optional. Only include purchases with the specified status.
-            Can be an `OrderStatus` enum or a string.
-        :param game_id_filter: Optional. Only include purchases related to this game ID.
-        :param other_filters: Optional. A dictionary of additional filters to apply.
-
-        :return: A batch of purchase previews (``OrderPreviewsBatch``)
-            matching the specified criteria.
+        :param from_order_id: ID of the order to start from, such as
+            :attr:`~funpaybotengine.types.orders.OrderPreviewsBatch.next_order_id`. If
+            ``None``, starts from the latest order. Defaults to ``None``.
+        :param order_id_filter: Only the order with this ID is returned. Defaults to ``None``.
+        :param seller_username_filter: Only orders with this seller are returned. Defaults to
+            ``None``.
+        :param status_filter: Only orders with this status are returned. It may be an
+            :class:`~funpaybotengine.types.enums.OrderStatus` object or a FunPay value, such as
+            ``'paid'``. Defaults to ``None``.
+        :param game_id_filter: Only orders of the category (game) with this ID are returned.
+            Defaults to ``None``.
+        :param other_filters: Additional query parameters. Defaults to ``None``.
+        :return: :class:`~funpaybotengine.types.orders.OrderPreviewsBatch` object with orders
+            from the newest to the oldest.
         """
         method = GetPurchases(
             from_order_id=from_order_id,
@@ -890,17 +1029,18 @@ class Bot:
         filter: str = '',
     ) -> ReviewsBatch:
         """
-        Fetch a batch of reviews left for the given user.
+        Get up to 25 reviews that a user received.
 
-        If ``from_review_id`` is provided, the method retrieves reviews after the
-        specified review ID, enabling pagination.
+        Uses :class:`~funpaybotengine.methods.GetReviews`.
 
-        :param user_id: ID of the user whose reviews to fetch.
-        :param from_review_id: Optional. The review ID to start pagination from.
-        :param filter: Optional. Rating filter: ``''`` for all reviews,
-            or ``'1'`` ... ``'5'`` to only include reviews with the given amount of stars.
-
-        :return: A batch of reviews (``ReviewsBatch``).
+        :param user_id: User ID.
+        :param from_review_id: ID of the review to start from, such as
+            :attr:`~funpaybotengine.types.reviews.ReviewsBatch.next_review_id`. If empty,
+            starts from the latest review. Defaults to ``''``.
+        :param filter: Number of stars, from ``'1'`` to ``'5'``. If empty, all reviews are
+            returned. Defaults to ``''``.
+        :return: :class:`~funpaybotengine.types.reviews.ReviewsBatch` object with reviews from
+            the newest to the oldest.
         """
         return (
             await GetReviews(
@@ -944,6 +1084,24 @@ class Bot:
         subcategory: Subcategory | None = None,
         offer_id: int | None = None,
     ) -> OfferFields:
+        """
+        Get the fields of an existing offer or of a new one.
+
+        Uses :class:`~funpaybotengine.methods.GetOfferFields`.
+
+        One of these must be passed: ``subcategory_type`` with ``subcategory_id``,
+        ``subcategory`` or ``offer_id``.
+
+        :param subcategory_type: Subcategory type. Defaults to ``None``.
+        :param subcategory_id: Subcategory ID. Defaults to ``None``.
+        :param subcategory: :class:`~funpaybotengine.types.categories.Subcategory` object. It
+            may replace ``subcategory_type`` and ``subcategory_id``. Defaults to ``None``.
+        :param offer_id: ID of an existing common (``lots``) offer. If ``None``, the fields of
+            a new offer are returned. It has no effect for currency (``chips``) subcategories.
+            Defaults to ``None``.
+        :return: :class:`~funpaybotengine.types.offers.OfferFields` object.
+        :raises ValueError: If none of these arguments are passed.
+        """
         # todo: If getting fields of existing offer, no need to pass subcategory type and id.
         if isinstance(subcategory_type, SubcategoryType) and isinstance(subcategory_id, int):
             t, i = subcategory_type, subcategory_id
@@ -972,6 +1130,20 @@ class Bot:
         from_transaction_id: int = 0,
         filter: TransactionFilter | str = TransactionFilter.ALL,
     ) -> TransactionPreviewsBatch:
+        """
+        Get up to 25 transactions of the account.
+
+        Uses :class:`~funpaybotengine.methods.GetTransactions`.
+
+        :param from_transaction_id: ID of the transaction to start from, such as
+            :attr:`~funpaybotengine.types.finances.TransactionPreviewsBatch.next_transaction_id`.
+            If ``0``, starts from the latest transaction. Defaults to ``0``.
+        :param filter: :class:`~funpaybotengine.types.enums.TransactionFilter` object or its
+            value. Only transactions of this type are returned. Defaults to
+            :attr:`~funpaybotengine.types.enums.TransactionFilter.ALL`.
+        :return: :class:`~funpaybotengine.types.finances.TransactionPreviewsBatch` object with
+            transactions from the newest to the oldest.
+        """
         return (
             await GetTransactions(
                 filter=TransactionFilter(filter),
@@ -1002,6 +1174,14 @@ class Bot:
         return (await GetChatPage(chat_id=chat_id).execute(self)).response_obj
 
     async def get_profile_page(self, id: int) -> ProfilePage:
+        """
+        Get the profile page of a user.
+
+        Uses :class:`~funpaybotengine.methods.GetProfilePage`.
+
+        :param id: User ID.
+        :return: :class:`~funpaybotengine.types.pages.profile_page.ProfilePage` object.
+        """
         return (await GetProfilePage(user_id=id).execute(self)).response_obj
 
     async def get_subcategory_page(
@@ -1009,6 +1189,15 @@ class Bot:
         subcategory_type: SubcategoryType,
         subcategory_id: int,
     ) -> SubcategoryPage:
+        """
+        Get the subcategory page.
+
+        Uses :class:`~funpaybotengine.methods.GetSubcategoryPage`.
+
+        :param subcategory_type: Subcategory type.
+        :param subcategory_id: Subcategory ID.
+        :return: :class:`~funpaybotengine.types.pages.subcategory_page.SubcategoryPage` object.
+        """
         return (
             await GetSubcategoryPage(
                 type=subcategory_type,
@@ -1020,30 +1209,89 @@ class Bot:
         self,
         offer_id: int | str,
     ) -> OfferPage:
+        """
+        Get the offer page.
+
+        Uses :class:`~funpaybotengine.methods.GetOfferPage`.
+
+        :param offer_id: Offer ID. It must be an ``int`` for a common (``lots``) offer and a
+            ``str`` for a currency (``chips``) offer.
+        :return: :class:`~funpaybotengine.types.pages.offer_page.OfferPage` object.
+        """
         return (await GetOfferPage(offer_id=offer_id).execute(self)).response_obj
 
     async def get_my_offers_page(self, subcategory_id: int) -> MyOffersPage:
+        """
+        Get the page with the account's common (``lots``) offers of the specified subcategory.
+
+        Uses :class:`~funpaybotengine.methods.GetMyOffersPage`.
+
+        :param subcategory_id: Subcategory ID.
+        :return: :class:`~funpaybotengine.types.pages.my_offers_page.MyOffersPage` object.
+        """
         return (await GetMyOffersPage(subcategory_id=subcategory_id).execute(self)).response_obj
 
     async def get_my_chips_page(self, subcategory_id: int) -> MyChipsPage:
+        """
+        Get the page with the account's currency (``chips``) offers of the specified subcategory.
+
+        Uses :class:`~funpaybotengine.methods.GetMyChipsPage`.
+
+        :param subcategory_id: Subcategory ID.
+        :return: :class:`~funpaybotengine.types.pages.my_chips_page.MyChipsPage` object.
+        """
         return (await GetMyChipsPage(subcategory_id=subcategory_id).execute(self)).response_obj
 
     async def get_order_page(self, order_id: str) -> OrderPage:
+        """
+        Get the order page.
+
+        Uses :class:`~funpaybotengine.methods.GetOrderPage`.
+
+        :param order_id: Order ID.
+        :return: :class:`~funpaybotengine.types.pages.order_page.OrderPage` object.
+        """
         return (await GetOrderPage(order_id=order_id).execute(self)).response_obj
 
     async def get_sras_info_page(self) -> SrasInfoPage:
         """
-        Retrieves the SRAS info page with seller rating restrictions per subcategory.
+        Get the SRAS page with the seller rating restrictions of subcategories.
+
+        Uses :class:`~funpaybotengine.methods.GetSrasInfoPage`.
+
+        :return: :class:`~funpaybotengine.types.pages.sras_info_page.SrasInfoPage` object.
         """
         return (await GetSrasInfoPage().execute(self)).response_obj
 
     async def get_settings_page(self) -> SettingsPage:
+        """
+        Get the account settings page.
+
+        Uses :class:`~funpaybotengine.methods.GetSettingsPage`.
+
+        :return: :class:`~funpaybotengine.types.pages.settings_page.SettingsPage` object.
+        """
         return (await GetSettingsPage().execute(self)).response_obj
 
     async def get_transactions_page(self) -> TransactionsPage:
+        """
+        Get the page with the balance and transactions of the account.
+
+        Uses :class:`~funpaybotengine.methods.GetTransactionsPage`.
+
+        :return: :class:`~funpaybotengine.types.pages.transactions_page.TransactionsPage`
+            object.
+        """
         return (await GetTransactionsPage().execute(self)).response_obj
 
     async def get_settings(self) -> Settings:
+        """
+        Get the account settings.
+
+        Uses :class:`~funpaybotengine.methods.GetSettingsPage`.
+
+        :return: :class:`~funpaybotengine.types.settings.Settings` object.
+        """
         return (await self.get_settings_page()).settings
 
     async def get_2fa_status(self) -> bool:

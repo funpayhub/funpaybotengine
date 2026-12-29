@@ -13,7 +13,9 @@ from funpaybotengine.client.session import HTTPMethod
 
 class GetSettingsPage(FunPayMethod[SettingsPage]):
     """
-    Get user settings page (``https://funpay.com/account/settings``).
+    Get the account settings page.
+
+    :return: :class:`~funpaybotengine.types.pages.settings_page.SettingsPage` object.
     """
 
     path = 'account/settings'
