@@ -9,6 +9,12 @@ from funpaybotengine.client.session import HTTPMethod
 
 
 class GetAccount(FunPayJsonMethod[GetAccountAPIResponse]):
+    """
+    Get the account data.
+
+    :return: :class:`~funpaybotengine.types.new_api.account.GetAccountAPIResponse` object.
+    """
+
     path = 'api/account/get'
     method = HTTPMethod.GET
     headers = {'Content-Type': 'application/json'}

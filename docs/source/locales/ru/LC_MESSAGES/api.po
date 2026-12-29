@@ -8,7 +8,7 @@ msgid ""
 msgstr ""
 "Project-Id-Version: funpaybotengine\n"
 "Report-Msgid-Bugs-To: \n"
-"POT-Creation-Date: 2026-12-29 11:53+0000\n"
+"POT-Creation-Date: 2026-12-29 12:09+0000\n"
 "PO-Revision-Date: YEAR-MO-DA HO:MI+ZONE\n"
 "Last-Translator: FULL NAME <EMAIL@ADDRESS>\n"
 "Language-Team: ru <LL@li.org>\n"
@@ -103,6 +103,7 @@ msgstr "Использует :class:`~funpaybotengine.methods.RunnerRequest`."
 #: ../../source/api/methods/get_subcategory_page.rst
 #: ../../source/api/methods/get_transactions.rst
 #: ../../source/api/methods/logout.rst ../../source/api/methods/mute_chat.rst
+#: ../../source/api/methods/new_api/get_orders.rst
 #: ../../source/api/methods/raise_offers.rst
 #: ../../source/api/methods/refund.rst ../../source/api/methods/review.rst
 #: ../../source/api/methods/runner_request.rst
@@ -166,6 +167,8 @@ msgstr ""
 #: ../../source/api/methods/get_transactions.rst
 #: ../../source/api/methods/get_transactions_page.rst
 #: ../../source/api/methods/logout.rst ../../source/api/methods/mute_chat.rst
+#: ../../source/api/methods/new_api/get_account.rst
+#: ../../source/api/methods/new_api/get_orders.rst
 #: ../../source/api/methods/raise_offers.rst
 #: ../../source/api/methods/refund.rst ../../source/api/methods/review.rst
 #: ../../source/api/methods/runner_request.rst
@@ -1223,6 +1226,45 @@ msgstr "Использует :class:`~funpaybotengine.methods.CheckBanned`."
 msgid "``True`` if the account is banned, otherwise ``False``."
 msgstr "``True``, если аккаунт заблокирован, иначе ``False``."
 
+#: funpaybotengine.client.bot.Bot.new_api_get_orders:1
+#: funpaybotengine.methods.new_api.get_orders.GetOrders:1 of
+msgid "Get the specified orders."
+msgstr "Возвращает указанные заказы."
+
+#: funpaybotengine.client.bot.Bot.new_api_get_orders:3 of
+msgid "Uses :class:`~funpaybotengine.methods.new_api.GetOrders`."
+msgstr "Использует :class:`~funpaybotengine.methods.new_api.GetOrders`."
+
+#: funpaybotengine.client.bot.Bot.new_api_get_orders:5
+#: funpaybotengine.methods.new_api.get_orders.GetOrders:3 of
+msgid "Order IDs. There must be no more than 100 IDs."
+msgstr "ID заказов. Их должно быть не больше 100."
+
+#: funpaybotengine.client.bot.Bot.new_api_get_orders:6
+#: funpaybotengine.methods.new_api.get_orders.GetOrders:4 of
+msgid ""
+":class:`~funpaybotengine.types.new_api.order.GetOrdersAPIResponse` object."
+msgstr ""
+"Объект :class:`~funpaybotengine.types.new_api.order.GetOrdersAPIResponse`."
+
+#: funpaybotengine.client.bot.Bot.new_api_get_account:1
+#: funpaybotengine.methods.new_api.get_account.GetAccount:1 of
+msgid "Get the account data."
+msgstr "Возвращает данные аккаунта."
+
+#: funpaybotengine.client.bot.Bot.new_api_get_account:3 of
+msgid "Uses :class:`~funpaybotengine.methods.new_api.GetAccount`."
+msgstr "Использует :class:`~funpaybotengine.methods.new_api.GetAccount`."
+
+#: funpaybotengine.client.bot.Bot.new_api_get_account:5
+#: funpaybotengine.methods.new_api.get_account.GetAccount:3 of
+msgid ""
+":class:`~funpaybotengine.types.new_api.account.GetAccountAPIResponse` "
+"object."
+msgstr ""
+"Объект "
+":class:`~funpaybotengine.types.new_api.account.GetAccountAPIResponse`."
+
 #: ../../source/api/index.rst:2
 msgid "API"
 msgstr ""
@@ -1630,6 +1672,8 @@ msgstr ""
 #: ../../source/api/methods/get_transactions_page.rst:8
 #: ../../source/api/methods/logout.rst:8
 #: ../../source/api/methods/mute_chat.rst:8
+#: ../../source/api/methods/new_api/get_account.rst:8
+#: ../../source/api/methods/new_api/get_orders.rst:8
 #: ../../source/api/methods/raise_offers.rst:8
 #: ../../source/api/methods/refund.rst:8 ../../source/api/methods/review.rst:8
 #: ../../source/api/methods/runner_request.rst:8
@@ -1927,6 +1971,51 @@ msgstr ""
 
 #: ../../source/api/methods/mute_chat.rst:2
 msgid "MuteChat"
+msgstr ""
+
+#: ../../source/api/methods/new_api/get_account.rst:2
+msgid "GetAccount"
+msgstr ""
+
+#: funpaybotengine.methods.new_api.get_account.GetAccount:1 of
+msgid ""
+"Базовые классы: :class:`~funpaybotengine.methods.FunPayJsonMethod`\\ "
+"[:py:class:`~funpaybotengine.types.new_api.account.GetAccountAPIResponse`]"
+msgstr ""
+
+#: ../../source/api/methods/new_api/get_orders.rst:2
+msgid "GetOrders"
+msgstr ""
+
+#: funpaybotengine.methods.new_api.get_orders.GetOrders:1 of
+msgid ""
+"Базовые классы: :class:`~funpaybotengine.methods.FunPayJsonMethod`\\ "
+"[:py:class:`~funpaybotengine.types.new_api.order.GetOrdersAPIResponse`]"
+msgstr ""
+
+#: ../../source/api/methods/new_api/index.rst:2
+msgid "Новый API"
+msgstr ""
+
+#: ../../source/api/methods/new_api/index.rst:4
+msgid ""
+"У FunPay сейчас два API: старый и новый. Методы из этого раздела работают с "
+"новым, все остальные — со старым."
+msgstr ""
+
+#: ../../source/api/methods/new_api/index.rst:7
+msgid ""
+"Старый API держится на парсинге HTML: библиотека получает от FunPay "
+"разметку и достаёт из неё нужные данные. Новый — это обычный REST API, и "
+"парсить там ничего не нужно."
+msgstr ""
+
+#: ../../source/api/methods/new_api/index.rst:10
+msgid ""
+"FunPay начал делать новый API ещё до редизайна, так что рано или поздно "
+"старый уйдёт в прошлое. Поэтому, если для вашей задачи уже есть метод в "
+"новом API, лучше сразу берите его. Тогда вам не придётся спешно "
+"переписывать код, когда старый API устареет: переход пройдёт незаметно."
 msgstr ""
 
 #: ../../source/api/methods/raise_offers.rst:2

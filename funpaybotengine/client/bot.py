@@ -1316,9 +1316,24 @@ class Bot:
 
     # ------- New API -------
     async def new_api_get_orders(self, *order_ids: str) -> GetOrdersAPIResponse:
+        """
+        Get the specified orders.
+
+        Uses :class:`~funpaybotengine.methods.new_api.GetOrders`.
+
+        :param order_ids: Order IDs. There must be no more than 100 IDs.
+        :return: :class:`~funpaybotengine.types.new_api.order.GetOrdersAPIResponse` object.
+        """
         return (await GetOrders(order_ids=order_ids).execute(self)).response_obj
 
     async def new_api_get_account(self) -> GetAccountAPIResponse:
+        """
+        Get the account data.
+
+        Uses :class:`~funpaybotengine.methods.new_api.GetAccount`.
+
+        :return: :class:`~funpaybotengine.types.new_api.account.GetAccountAPIResponse` object.
+        """
         return (await GetAccount().execute(self)).response_obj
 
     async def make_request(

@@ -7,4 +7,5 @@
 
    base
    base_json
+   new_api/index
    *
