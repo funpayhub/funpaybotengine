@@ -1,77 +1,80 @@
 <p align="center">
-<picture>
-  <source media="(prefers-color-scheme: dark)" srcset="https://github.com/user-attachments/assets/1b7099e0-14a4-408d-96a5-a149da1ad159">
-  <source media="(prefers-color-scheme: light)" srcset="https://github.com/user-attachments/assets/0fe5e617-e20d-42b4-804c-88d3356143d3">
-  <img src="https://github.com/user-attachments/assets/e9827ef4-c994-464b-a4f7-83ae9c705cdd" alt="FunpayBotEngine logo" width="300">
-</picture>
+  <a href="https://docs.conclave.bot/funpaybotengine/latest/">
+    <picture>
+      <source media="(prefers-color-scheme: dark)" srcset="https://raw.githubusercontent.com/funpayhub/.github/master/assets/fpbe/svg/funpaybotengine-logo-dark.svg">
+      <img src="https://raw.githubusercontent.com/funpayhub/.github/master/assets/fpbe/svg/funpaybotengine-logo-light.svg" alt="funpaybotengine" width="520">
+    </picture>
+  </a>
 </p>
 
-
-FunpayBotEngine
-===============
+<h3 align="center">FunPay боты, которые приятно писать</h3>
 
 <p align="center">
-    <a href="https://github.com/funpayhub/funpaybotengine/commits"><img src="https://img.shields.io/github/commit-activity/w/funpayhub/funpaybotengine.svg?style=flat-square" alt="Commit activity" /></a>
+  Современный и полностью асинхронный фреймворк для написания ботов для FunPay на Python.
 </p>
 
-Современная, удобная и функциональная асинхронная API-обёртка для FunPay на Python.
+<p align="center">
+  <a href="https://github.com/funpayhub/funpaybotengine"><img src="https://img.shields.io/github/stars/funpayhub/funpaybotengine?style=flat-square&label=stars&color=F7B52C" alt="Звёзды на GitHub"></a>
+  <a href="https://github.com/funpayhub/funpaybotengine/commits"><img src="https://img.shields.io/github/commit-activity/m/funpayhub/funpaybotengine?style=flat-square&label=commits&color=E5533A" alt="Коммиты за месяц"></a>
+  <a href="https://pypi.org/project/funpaybotengine/#history"><img src="https://img.shields.io/badge/dynamic/xml?url=https%3A%2F%2Fpypi.org%2Frss%2Fproject%2Ffunpaybotengine%2Freleases.xml&query=%2F%2Fitem%5B1%5D%2Ftitle&style=flat-square&label=pypi&color=4384d0" alt="Последняя версия на PyPI"></a>
+  <a href="https://pypi.org/project/funpaybotengine/"><img src="https://img.shields.io/pypi/dm/funpaybotengine?style=flat-square&label=downloads&color=1E9271" alt="Скачивания за месяц"></a>
+  <a href="https://pypi.org/project/funpaybotengine/"><img src="https://img.shields.io/badge/python-3.10%2B-4384d0?style=flat-square" alt="Python 3.10 и новее"></a>
+  <a href="https://github.com/funpayhub/funpaybotengine/blob/dev/LICENSE"><img src="https://img.shields.io/github/license/funpayhub/funpaybotengine?style=flat-square&color=7C8E98" alt="Лицензия MIT"></a>
+</p>
 
+<p align="center">
+  <b>
+    <a href="https://docs.conclave.bot/funpaybotengine/latest/">Документация</a> ·
+    <a href="https://docs.conclave.bot/funpaybotengine/latest/installation.html">Установка</a> ·
+    <a href="https://docs.conclave.bot/funpaybotengine/latest/getting_started.html">Первый бот</a> ·
+    <a href="https://t.me/funpayhub">Telegram</a>
+  </b>
+</p>
 
+<h2 align="center">Почему funpaybotengine?</h2>
 
+<table>
+  <tr>
+    <td width="50%" valign="top">
+      <h3>⚡ Скорость</h3>
+      <p>Страницы FunPay разбирает <a href="https://github.com/rushter/selectolax">selectolax</a>, очень быстрый парсер на C. Данные прилетают с невероятной скоростью!</p>
+    </td>
+    <td width="50%" valign="top">
+      <h3>😌 Удобство</h3>
+      <p>Писали ботов на <a href="https://github.com/aiogram/aiogram">aiogram</a>? Тогда всё уже знакомо: диспетчер, роутеры, хендлеры, фильтры и мидлвари.</p>
+    </td>
+  </tr>
+  <tr>
+    <td width="50%" valign="top">
+      <h3>📖 Документация</h3>
+      <p><a href="https://docs.conclave.bot/funpaybotengine/latest/">Подробная и понятная документация</a> на русском языке. С ней легко начать и легко найти нужное.</p>
+    </td>
+    <td width="50%" valign="top">
+      <h3>🛡️ Проверено в бою</h3>
+      <p>На <b>funpaybotengine</b> уже построены приложения. Библиотека проверена на деле, а не только в тестах.</p>
+    </td>
+  </tr>
+  <tr>
+    <td width="50%" valign="top">
+      <h3>🧩 Типизация</h3>
+      <p>Библиотека строго типизирована и проходит проверку <a href="https://github.com/python/mypy">mypy</a>.</p>
+    </td>
+    <td width="50%" valign="top">
+      <h3>🚀 Готово к новому API</h3>
+      <p>Все новинки API сразу же появляются в <b>funpaybotengine</b>.</p>
+    </td>
+  </tr>
+</table>
 
-Установка
-----------
+<img src="https://raw.githubusercontent.com/funpayhub/.github/master/assets/mascot/svg/mascot-2-lantern-text.svg" align="right" width="110" alt="Маскот с фонарём">
 
-**Необходим Python 3.10 или выше.**
+<h2 align="center">Ваш бот начинается здесь</h2>
 
-``` shell
-# Using uv
-uv add funpaybotengine
+<p align="center">
+  <a href="https://docs.conclave.bot/funpaybotengine/latest/getting_started.html"><img src="https://img.shields.io/badge/%D0%9D%D0%B0%D0%BF%D0%B8%D1%81%D0%B0%D1%82%D1%8C_%D0%BF%D0%B5%D1%80%D0%B2%D0%BE%D0%B3%D0%BE_%D0%B1%D0%BE%D1%82%D0%B0-4384d0?style=for-the-badge" alt="Написать первого бота"></a>
+  <a href="https://docs.conclave.bot/funpaybotengine/latest/"><img src="https://img.shields.io/badge/%D0%A7%D0%B8%D1%82%D0%B0%D1%82%D1%8C_%D0%B4%D0%BE%D0%BA%D1%83%D0%BC%D0%B5%D0%BD%D1%82%D0%B0%D1%86%D0%B8%D1%8E-1E9271?style=for-the-badge" alt="Читать документацию"></a>
+</p>
 
-# Or using pip
-pip install funpaybotengine
-```
-
-Пример использования
---------------------
-```python
-import sys
-import asyncio
-import logging
-
-from funpaybotengine import Bot, Dispatcher
-from funpaybotengine.types import Message
-
-bot: Bot = Bot(golden_key='token')
-dp: Dispatcher = Dispatcher()
-
-
-@dp.on_new_message(lambda message: message.text.lower() == 'привет')
-async def echo(message: Message):
-    await message.reply(text='пока')
-
-
-async def main():
-    await bot.listen_events(dp)
-
-
-if __name__ == '__main__':
-    logging.basicConfig(level=logging.INFO, stream=sys.stdout)
-    asyncio.run(main())
-```
-
-
-Экосистема FunPayHub
--------------------
-
-Если вам нужен **готовый, бесплатный и опенсорсный бот для FunPay** с расширяемой архитектурой, плагинами и богатым функционалом — обратите внимание на **[FunPayHub](https://github.com/funpayhub/funpayhub)**.
-
-FunPayHub — это полноценный бот, построенный с использованием **FunpayBotEngine**, **Aiogram** и **Eventry**, который имеет богатый функционал:
-- автоподнятие лотов;
-- автоответы на сообщения с форматтерами и хуками;
-- автовыдача товаров;
-- удобное расширение с помощью плагинов;
-- гибкие настройки;
-- многое другое. 
-
-👉 Репозиторий проекта: https://github.com/funpayhub/funpayhub
+<p align="center">
+  Нравится проект? Поставьте ему ⭐
+</p>
