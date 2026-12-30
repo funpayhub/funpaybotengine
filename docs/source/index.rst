@@ -94,6 +94,13 @@
 
          API
 
+Ваще крутые
+-----------
+
+.. contributors:: funpayhub/funpaybotengine
+   :avatars:
+   :contributions:
+
 
 .. toctree::
    :maxdepth: 2

@@ -1,0 +1,75 @@
+/* main page contributors */
+section:has(> .sphinx-contributors) > h1 {
+  margin: 3.5rem 0 0;
+  font-size: 1.5em;
+  text-align: center;
+}
+
+/* keeps the hidden link sign from moving the heading off center */
+section:has(> .sphinx-contributors) > h1 > .headerlink {
+  position: absolute;
+}
+
+.sphinx-contributors--avatars.sphinx-contributors .sphinx-contributors_list {
+  justify-content: center;
+  gap: 1.5rem 0.25rem;
+  margin: 1.5rem 0 0;
+}
+
+.sphinx-contributors--avatars.sphinx-contributors .sphinx-contributors_list__item {
+  flex: 0 0 7.5rem;
+  margin: 0;
+  padding: 0;
+}
+
+.sphinx-contributors--avatars.sphinx-contributors .sphinx-contributors_contributor {
+  align-items: center;
+}
+
+.sphinx-contributors--avatars.sphinx-contributors .sphinx-contributors_contributor__image {
+  display: block;
+  width: 56px;
+  height: 56px;
+  margin: 0;
+  border-radius: 50%;
+  box-shadow: 0 0 0 1px var(--sy-c-border);
+  transition: box-shadow 0.2s, transform 0.2s;
+}
+
+.sphinx-contributors--avatars.sphinx-contributors a:hover .sphinx-contributors_contributor__image,
+.sphinx-contributors--avatars.sphinx-contributors a:focus-visible .sphinx-contributors_contributor__image {
+  box-shadow: 0 0 0 2px var(--sy-c-background), 0 0 0 4px var(--accent-9);
+  transform: translateY(-2px);
+}
+
+.sphinx-contributors--avatars.sphinx-contributors .sphinx-contributors_contributor__username {
+  max-width: 100%;
+  margin: 0.625rem 0 0;
+  overflow-wrap: anywhere;
+  font-size: 0.875rem;
+  line-height: 1.25rem;
+}
+
+.sphinx-contributors--avatars.sphinx-contributors .sphinx-contributors_contributor__username a {
+  border: 0;
+  color: var(--sy-c-text);
+  font-weight: 500;
+  text-decoration: none;
+}
+
+.sphinx-contributors--avatars.sphinx-contributors .sphinx-contributors_contributor__username a:hover {
+  color: var(--accent-9);
+}
+
+.sphinx-contributors--avatars.sphinx-contributors .sphinx-contributors_contributor__contributions {
+  margin: 0;
+  color: var(--sy-c-light);
+  font-size: 0.75rem;
+  line-height: 1.125rem;
+}
+
+@media (prefers-reduced-motion: reduce) {
+  .sphinx-contributors--avatars.sphinx-contributors .sphinx-contributors_contributor__image {
+    transition: none;
+  }
+}
