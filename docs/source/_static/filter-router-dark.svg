@@ -1,0 +1,38 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 360 408" width="360" height="408">
+<rect x="67.0" y="2" width="226" height="28" rx="14" fill="none" stroke="#96948d" stroke-width="1.5"/>
+<text x="180" y="20.5" fill="#f6f1e7" font-family="system-ui, -apple-system, 'Segoe UI', Roboto, 'Helvetica Neue', Arial, sans-serif" font-size="12" font-weight="400" text-anchor="middle">сообщение от Ivan: «Привет!»</text>
+<path d="M180 33V50" stroke="#96948d" stroke-width="1.5" fill="none"/><path d="M175.5 49L180 56L184.5 49Z" fill="#96948d"/>
+<rect x="4" y="58" width="352" height="42" rx="7" fill="#16243a" stroke="#4384d0" stroke-width="1.5"/>
+<text x="180.0" y="74" fill="#96948d" font-family="system-ui, -apple-system, 'Segoe UI', Roboto, 'Helvetica Neue', Arial, sans-serif" font-size="11" font-weight="400" text-anchor="middle">роутер</text>
+<text x="180.0" y="90" fill="#f6f1e7" font-family="ui-monospace, SFMono-Regular, Consolas, 'Liberation Mono', Menlo, 'DejaVu Sans Mono', monospace" font-size="12" font-weight="400" text-anchor="middle">router</text>
+<path d="M90 103V146" stroke="#96948d" stroke-width="1.5" fill="none"/><path d="M85.5 145L90 152L94.5 145Z" fill="#96948d"/>
+<path d="M270 103V115.0" stroke="#96948d" stroke-width="1.5"/>
+<path d="M270 140.0V146" stroke="#5c5b57" stroke-width="1.5" fill="none" stroke-dasharray="4 3"/><path d="M265.5 145L270 152L274.5 145Z" fill="#5c5b57"/>
+<rect x="225" y="115.0" width="90" height="24" rx="12" fill="#f6f1e7"/>
+<path d="M234 122.0h12l-4.6 5.4v5l-2.8 -1.6v-3.4z" fill="#111113"/>
+<text x="280" y="131.5" fill="#111113" font-family="system-ui, -apple-system, 'Segoe UI', Roboto, 'Helvetica Neue', Arial, sans-serif" font-size="12" font-weight="600" text-anchor="middle">фильтр</text>
+<rect x="4" y="154" width="172" height="42" rx="7" fill="#16243a" stroke="#4384d0" stroke-width="1.5"/>
+<text x="90.0" y="170" fill="#96948d" font-family="system-ui, -apple-system, 'Segoe UI', Roboto, 'Helvetica Neue', Arial, sans-serif" font-size="11" font-weight="400" text-anchor="middle">менеджер</text>
+<text x="90.0" y="186" fill="#f6f1e7" font-family="ui-monospace, SFMono-Regular, Consolas, 'Liberation Mono', Menlo, 'DejaVu Sans Mono', monospace" font-size="12" font-weight="400" text-anchor="middle">on_new_message</text>
+<rect x="184" y="154" width="172" height="42" rx="7" fill="none" stroke="#5c5b57" stroke-width="1.5" stroke-dasharray="4 3"/>
+<text x="270.0" y="170" fill="#96948d" font-family="system-ui, -apple-system, 'Segoe UI', Roboto, 'Helvetica Neue', Arial, sans-serif" font-size="11" font-weight="400" text-anchor="middle">вложенный роутер</text>
+<text x="270.0" y="186" fill="#96948d" font-family="ui-monospace, SFMono-Regular, Consolas, 'Liberation Mono', Menlo, 'DejaVu Sans Mono', monospace" font-size="12" font-weight="400" text-anchor="middle">admin_router</text>
+<path d="M90 199V218" stroke="#96948d" stroke-width="1.5" fill="none"/><path d="M85.5 217L90 224L94.5 217Z" fill="#96948d"/>
+<path d="M270 199V218" stroke="#5c5b57" stroke-width="1.5" fill="none" stroke-dasharray="4 3"/><path d="M265.5 217L270 224L274.5 217Z" fill="#5c5b57"/>
+<rect x="4" y="226" width="172" height="42" rx="7" fill="#122a24" stroke="#1e9271" stroke-width="1.5"/>
+<text x="90.0" y="242" fill="#96948d" font-family="system-ui, -apple-system, 'Segoe UI', Roboto, 'Helvetica Neue', Arial, sans-serif" font-size="11" font-weight="400" text-anchor="middle">хендлер</text>
+<text x="90.0" y="258" fill="#f6f1e7" font-family="ui-monospace, SFMono-Regular, Consolas, 'Liberation Mono', Menlo, 'DejaVu Sans Mono', monospace" font-size="12" font-weight="400" text-anchor="middle">print_message</text>
+<rect x="184" y="226" width="172" height="42" rx="7" fill="none" stroke="#5c5b57" stroke-width="1.5" stroke-dasharray="4 3"/>
+<text x="270.0" y="242" fill="#96948d" font-family="system-ui, -apple-system, 'Segoe UI', Roboto, 'Helvetica Neue', Arial, sans-serif" font-size="11" font-weight="400" text-anchor="middle">менеджер</text>
+<text x="270.0" y="258" fill="#96948d" font-family="ui-monospace, SFMono-Regular, Consolas, 'Liberation Mono', Menlo, 'DejaVu Sans Mono', monospace" font-size="12" font-weight="400" text-anchor="middle">on_new_message</text>
+<path d="M270 271V290" stroke="#5c5b57" stroke-width="1.5" fill="none" stroke-dasharray="4 3"/><path d="M265.5 289L270 296L274.5 289Z" fill="#5c5b57"/>
+<rect x="184" y="298" width="172" height="42" rx="7" fill="none" stroke="#5c5b57" stroke-width="1.5" stroke-dasharray="4 3"/>
+<text x="270.0" y="314" fill="#96948d" font-family="system-ui, -apple-system, 'Segoe UI', Roboto, 'Helvetica Neue', Arial, sans-serif" font-size="11" font-weight="400" text-anchor="middle">хендлер</text>
+<text x="270.0" y="330" fill="#96948d" font-family="ui-monospace, SFMono-Regular, Consolas, 'Liberation Mono', Menlo, 'DejaVu Sans Mono', monospace" font-size="12" font-weight="400" text-anchor="middle">print_admin_message</text>
+<path d="M4 356H356" stroke="#5c5b57" stroke-width="1" opacity=".6"/>
+<text x="4" y="377" font-size="11.5" font-family="system-ui, -apple-system, 'Segoe UI', Roboto, 'Helvetica Neue', Arial, sans-serif" fill="#96948d">Фильтр:<tspan dx="7" font-family="ui-monospace, SFMono-Regular, Consolas, 'Liberation Mono', Menlo, 'DejaVu Sans Mono', monospace" fill="#f6f1e7">from_admin</tspan></text>
+<rect x="5" y="389" width="20" height="13" rx="3" fill="#122a24" stroke="#1e9271" stroke-width="1.5"/>
+<text x="32" y="400" fill="#f6f1e7" font-family="system-ui, -apple-system, 'Segoe UI', Roboto, 'Helvetica Neue', Arial, sans-serif" font-size="11.5" font-weight="400" text-anchor="start">получит событие</text>
+<rect x="165" y="389" width="20" height="13" rx="3" fill="none" stroke="#5c5b57" stroke-width="1.5" stroke-dasharray="4 3"/>
+<text x="192" y="400" fill="#f6f1e7" font-family="system-ui, -apple-system, 'Segoe UI', Roboto, 'Helvetica Neue', Arial, sans-serif" font-size="11.5" font-weight="400" text-anchor="start">событие сюда не дойдёт</text>
+</svg>

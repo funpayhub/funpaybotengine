@@ -1,4 +1,12 @@
 .. image:: _static/title-dark.svg
+   :class: dark-only
+   :align: center
+   :width: 50%
+   :alt: funpaybotengine
+
+
+.. image:: _static/title-light.svg
+   :class: light-only
    :align: center
    :width: 50%
    :alt: funpaybotengine
@@ -17,7 +25,7 @@
    .. grid-item-card:: :octicon:`zap` Скорость
 
       Страницы FunPay разбирает `selectolax <https://github.com/rushter/selectolax>`__, очень быстрый парсер на C. Благодаря ему
-      *funpaybotengine* получает данные с FunPay с невероятной соростью!
+      **funpaybotengine** получает данные с FunPay с невероятной соростью!
 
    .. grid-item-card:: :octicon:`smiley` Удобство
       :link: api/bot
@@ -30,7 +38,7 @@
       :link: api/methods/index
       :link-type: doc
 
-      *funpaybotengine* имеет подброно написанную документацию, чтобы вы могли найти ответы на любой ваш вопрос.
+      **funpaybotengine** имеет подброно написанную документацию, чтобы вы могли найти ответы на любой ваш вопрос.
 
    .. grid-item-card:: :octicon:`verified` Проверено в бою
 
@@ -46,7 +54,7 @@
       :link: api/methods/new_api/index
       :link-type: doc
 
-      FunPay готовит редизайн и новый API. Все нововведения быстро добавляются в *funpaybotengine*!
+      FunPay готовит редизайн и новый API. Все нововведения быстро добавляются в **funpaybotengine**!
 
 
 .. grid:: 1 3 3 3
@@ -95,6 +103,7 @@
    installation
    getting_started
    handlers
+   filters
 
 
 .. toctree::
