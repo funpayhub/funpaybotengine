@@ -5252,3 +5252,1040 @@ msgid ""
 msgstr ""
 "Сумма, которая поступит на кошелёк за вычетом комиссии, если она "
 "рассчитана."
+
+#: ../../source/api/routing/dispatcher.rst:2
+msgid "Dispatcher"
+msgstr ""
+
+#: funpaybotengine.dispatching.dispatcher.Dispatcher:1 of
+msgid "Passes events to its router."
+msgstr "Передаёт события своему роутеру."
+
+#: funpaybotengine.dispatching.dispatcher.Dispatcher:3 of
+msgid ""
+"If an exception is raised while an event is being handled, the dispatcher"
+" passes :class:`~funpaybotengine.dispatching.events.ExceptionEvent` to "
+"the router. An exception raised while handling this event is only logged."
+msgstr ""
+"Если во время обработки события возникает исключение, диспетчер передаёт "
+"роутеру :class:`~funpaybotengine.dispatching.events.ExceptionEvent`. "
+"Исключение, возникшее при обработке этого события, только логируется."
+
+#: funpaybotengine.dispatching.dispatcher.Dispatcher:6 of
+msgid ""
+"Root router. It must be set before listening to events, here or with "
+"``Dispatcher.router``."
+msgstr ""
+"Корневой роутер. Его необходимо задать до начала прослушивания событий: "
+"здесь или через ``Dispatcher.router``."
+
+#: funpaybotengine.dispatching.dispatcher.Dispatcher:8 of
+msgid "Data that handlers, filters and middlewares can take by argument name."
+msgstr ""
+"Данные, которые хендлеры, фильтры и мидлвари могут получить по имени "
+"аргумента."
+
+#: funpaybotengine.dispatching.events.base.Event:1 of
+msgid ""
+"Базовые классы: :py:class:`~eventry._event.Event`, "
+":py:class:`~funpaybotengine.base.BindableObject`, "
+":py:class:`~typing.Generic`\\ "
+"[:py:obj:`~funpaybotengine.dispatching.events.base.EventObject`]"
+msgstr ""
+
+#: funpaybotengine.dispatching.events.base.Event:1 of
+msgid "Base class for all events."
+msgstr "Базовый класс для всех событий."
+
+#: funpaybotengine.dispatching.events.Event.object:1 of
+msgid "Object of the event. Its type depends on the event."
+msgstr "Объект события. Его тип зависит от события."
+
+#: funpaybotengine.dispatching.events.base.Event.context_injection:1 of
+msgid ""
+"Return the data that handlers, filters and middlewares can take by "
+"argument name."
+msgstr ""
+"Возвращает данные, которые хендлеры, фильтры и мидлвари могут получить по"
+" имени аргумента."
+
+#: funpaybotengine.dispatching.events.base.Event.set_flag:1 of
+msgid "Add a flag to the event."
+msgstr "Добавляет флаг событию."
+
+#: funpaybotengine.dispatching.events.base.Event.set_flags:1 of
+msgid "Add flags to the event."
+msgstr "Добавляет флаги событию."
+
+#: funpaybotengine.dispatching.events.base.Event.unset_flag:1 of
+msgid "Remove a flag from the event, if it is set."
+msgstr "Убирает флаг у события, если он установлен."
+
+#: funpaybotengine.dispatching.events.base.Event.unset_flags:1 of
+msgid "Remove flags from the event, if they are set."
+msgstr "Убирает флаги у события, если они установлены."
+
+#: funpaybotengine.dispatching.events.base.Event.has_flag:1 of
+msgid "Whether the event has a flag."
+msgstr "Есть ли у события флаг."
+
+#: funpaybotengine.dispatching.events.Event.flags:1 of
+msgid "Flags of the event."
+msgstr "Флаги события."
+
+#: funpaybotengine.dispatching.events.Event.data:1 of
+msgid ""
+"Read-only view of the data stored in the event with ``event[key] = "
+"value``."
+msgstr ""
+"Данные, сохранённые в событии через ``event[key] = value``. Доступны "
+"только для чтения."
+
+#: funpaybotengine.dispatching.events.base.BotEngineEvent:1
+#: funpaybotengine.dispatching.events.base.RunnerEvent:1 of
+msgid "Базовые классы: :py:class:`~funpaybotengine.dispatching.events.base.Event`"
+msgstr ""
+
+#: funpaybotengine.dispatching.events.base.RunnerEvent:1 of
+msgid "Base class for events created from FunPay updates."
+msgstr "Базовый класс для событий, созданных из обновлений FunPay."
+
+#: funpaybotengine.dispatching.events.RunnerEvent.tag:1 of
+msgid "Runner tag of the update, if any."
+msgstr "Тег раннера у обновления, если есть."
+
+#: funpaybotengine.dispatching.events.base.BotEngineEvent:1 of
+msgid "Base class for events created by funpaybotengine itself."
+msgstr "Базовый класс для событий, которые создаёт сам funpaybotengine."
+
+#: funpaybotengine.dispatching.events.builtin_events.OrderRelatedEvent:1 of
+msgid ""
+"Базовые классы: "
+":py:class:`~funpaybotengine.dispatching.events.base.RunnerEvent`"
+msgstr ""
+
+#: funpaybotengine.dispatching.events.builtin_events.OrderRelatedEvent:1 of
+msgid "Base class for all events that are related to an order."
+msgstr "Базовый класс для всех событий, связанных с заказом."
+
+#: funpaybotengine.dispatching.events.OrderEvent.order_id:1
+#: funpaybotengine.dispatching.events.OrderRelatedEvent.order_id:1
+#: funpaybotengine.dispatching.events.ReviewEvent.order_id:1 of
+msgid "ID of the related order."
+msgstr "ID связанного заказа."
+
+#: funpaybotengine.dispatching.events.builtin_events.OrderRelatedEvent.get_order_info:1 of
+msgid "Get info about the related order."
+msgstr "Возвращает информацию о связанном заказе."
+
+#: funpaybotengine.dispatching.events.builtin_events.OrderRelatedEvent.get_order_info:3 of
+msgid "Usually it is already fetched by the runner, so no request is made."
+msgstr "Обычно раннер уже получил её, поэтому запрос не отправляется."
+
+#: funpaybotengine.dispatching.events.builtin_events.OrderRelatedEvent.get_order_info:5 of
+msgid "Whether to fetch order info again, even if it is already fetched."
+msgstr "Нужно ли получить информацию о заказе заново, даже если она уже получена."
+
+#: funpaybotengine.dispatching.events.builtin_events.OrderEvent:1 of
+msgid ""
+"Базовые классы: "
+":class:`~funpaybotengine.dispatching.events.OrderRelatedEvent`\\ "
+"[:py:class:`~funpaybotengine.types.new_api.event.FeedEvent`]"
+msgstr ""
+
+#: funpaybotengine.dispatching.events.builtin_events.OrderEvent:1 of
+msgid "Base class for sale and purchase events. They come from the event feed."
+msgstr "Базовый класс для событий продаж и покупок. Они приходят из ленты событий."
+
+#: ../../source/api/routing/events/chats.rst:2
+msgid "Чаты и сообщения"
+msgstr ""
+
+#: funpaybotengine.dispatching.events.builtin_events.ChatChanged:1 of
+msgid ""
+"Базовые классы: "
+":class:`~funpaybotengine.dispatching.events.RunnerEvent`\\ "
+"[:py:class:`~funpaybotengine.types.chat.PrivateChatPreview`]"
+msgstr ""
+
+#: funpaybotengine.dispatching.events.builtin_events.ChatChanged:1 of
+msgid "Occurs when a private chat gets new messages."
+msgstr "Происходит, когда в личном чате появляются новые сообщения."
+
+#: funpaybotengine.dispatching.events.builtin_events.ChatChanged:3 of
+msgid ""
+":attr:`Router.on_chat_changed <funpaybotengine.Router.on_chat_changed>` "
+"listens to this event."
+msgstr ""
+":attr:`Router.on_chat_changed <funpaybotengine.Router.on_chat_changed>` "
+"слушает это событие."
+
+#: funpaybotengine.dispatching.events.ChatChanged.old:1 of
+msgid "Chat preview before the change, if known."
+msgstr "Превью чата до изменения, если известно."
+
+#: funpaybotengine.dispatching.events.ChatChanged.chat_preview:1 of
+msgid "Current chat preview."
+msgstr "Текущее превью чата."
+
+#: funpaybotengine.dispatching.events.builtin_events.NewMessage:1 of
+msgid ""
+"Базовые классы: "
+":class:`~funpaybotengine.dispatching.events.RunnerEvent`\\ "
+"[:py:class:`~funpaybotengine.types.messages.Message`]"
+msgstr ""
+
+#: funpaybotengine.dispatching.events.builtin_events.NewMessage:1 of
+msgid "Occurs when there is a new message in a private chat."
+msgstr "Происходит, когда в личном чате появляется новое сообщение."
+
+#: funpaybotengine.dispatching.events.builtin_events.NewMessage:3 of
+msgid ""
+":attr:`Router.on_new_message <funpaybotengine.Router.on_new_message>` "
+"listens to this event."
+msgstr ""
+":attr:`Router.on_new_message <funpaybotengine.Router.on_new_message>` "
+"слушает это событие."
+
+#: funpaybotengine.dispatching.events.NewMessage.message:1 of
+msgid "New message."
+msgstr "Новое сообщение."
+
+#: ../../source/api/routing/events/index.rst:2
+msgid "События"
+msgstr ""
+
+#: ../../source/api/routing/events/purchases.rst:2
+msgid "Покупки"
+msgstr ""
+
+#: funpaybotengine.dispatching.events.builtin_events.PurchaseEvent:1
+#: funpaybotengine.dispatching.events.builtin_events.SaleEvent:1 of
+msgid ""
+"Базовые классы: "
+":py:class:`~funpaybotengine.dispatching.events.builtin_events.OrderEvent`"
+msgstr ""
+
+#: funpaybotengine.dispatching.events.builtin_events.PurchaseEvent:1 of
+msgid "Base class for purchase events. The account is the buyer of the order."
+msgstr "Базовый класс для событий покупок. Аккаунт — покупатель в заказе."
+
+#: funpaybotengine.dispatching.events.builtin_events.NewPurchase:1
+#: funpaybotengine.dispatching.events.builtin_events.PurchaseStatusChanged:1 of
+msgid ""
+"Базовые классы: "
+":py:class:`~funpaybotengine.dispatching.events.builtin_events.PurchaseEvent`"
+msgstr ""
+
+#: funpaybotengine.dispatching.events.builtin_events.NewPurchase:1 of
+msgid "Occurs when there is a new purchase."
+msgstr "Происходит, когда появляется новая покупка."
+
+#: funpaybotengine.dispatching.events.builtin_events.NewPurchase:3 of
+msgid ""
+":attr:`Router.on_new_purchase <funpaybotengine.Router.on_new_purchase>` "
+"listens to this event."
+msgstr ""
+":attr:`Router.on_new_purchase <funpaybotengine.Router.on_new_purchase>` "
+"слушает это событие."
+
+#: funpaybotengine.dispatching.events.builtin_events.PurchaseStatusChanged:1 of
+msgid "Occurs when the status of a purchase changes."
+msgstr "Происходит, когда меняется статус покупки."
+
+#: funpaybotengine.dispatching.events.builtin_events.PurchaseStatusChanged:3
+#: funpaybotengine.dispatching.events.builtin_events.SaleStatusChanged:3 of
+msgid ""
+"The runner does not create events of this class. It is used only to "
+"logically group events."
+msgstr ""
+"Раннер не создаёт события этого класса. Класс используется только для "
+"логической группировки событий."
+
+#: funpaybotengine.dispatching.events.builtin_events.PurchaseStatusChanged:6 of
+msgid ""
+":attr:`Router.on_purchase_status_changed "
+"<funpaybotengine.Router.on_purchase_status_changed>` listens to this "
+"event."
+msgstr ""
+":attr:`Router.on_purchase_status_changed "
+"<funpaybotengine.Router.on_purchase_status_changed>` слушает это событие."
+
+#: funpaybotengine.dispatching.events.builtin_events.PurchaseClosed:1
+#: funpaybotengine.dispatching.events.builtin_events.PurchaseClosedByAdmin:1
+#: funpaybotengine.dispatching.events.builtin_events.PurchasePartiallyRefunded:1
+#: funpaybotengine.dispatching.events.builtin_events.PurchaseRefunded:1
+#: funpaybotengine.dispatching.events.builtin_events.PurchaseReopened:1 of
+msgid ""
+"Базовые классы: "
+":py:class:`~funpaybotengine.dispatching.events.builtin_events.PurchaseStatusChanged`"
+msgstr ""
+
+#: funpaybotengine.dispatching.events.builtin_events.PurchaseClosed:1 of
+msgid "Occurs when a purchase is closed."
+msgstr "Происходит, когда покупку закрывают."
+
+#: funpaybotengine.dispatching.events.builtin_events.PurchaseClosed:3 of
+msgid ""
+":attr:`Router.on_purchase_closed "
+"<funpaybotengine.Router.on_purchase_closed>` and "
+":attr:`Router.on_purchase_status_changed "
+"<funpaybotengine.Router.on_purchase_status_changed>` listen to this "
+"event."
+msgstr ""
+":attr:`Router.on_purchase_closed "
+"<funpaybotengine.Router.on_purchase_closed>` и "
+":attr:`Router.on_purchase_status_changed "
+"<funpaybotengine.Router.on_purchase_status_changed>` слушают это событие."
+
+#: funpaybotengine.dispatching.events.builtin_events.PurchaseClosedByAdmin:1 of
+msgid "Purchase closed by a FunPay administrator."
+msgstr "Покупка, закрытая администратором FunPay."
+
+#: funpaybotengine.dispatching.events.builtin_events.PurchaseClosedByAdmin:3
+#: funpaybotengine.dispatching.events.builtin_events.SaleClosedByAdmin:3
+#: funpaybotengine.Router.on_purchase_closed_by_admin:4
+#: funpaybotengine.Router.on_sale_closed_by_admin:4 of
+msgid "The runner does not create this event now."
+msgstr "Сейчас раннер не создаёт это событие."
+
+#: funpaybotengine.dispatching.events.builtin_events.PurchaseClosedByAdmin:5 of
+msgid ""
+":attr:`Router.on_purchase_closed_by_admin "
+"<funpaybotengine.Router.on_purchase_closed_by_admin>` and "
+":attr:`Router.on_purchase_status_changed "
+"<funpaybotengine.Router.on_purchase_status_changed>` listen to this "
+"event."
+msgstr ""
+":attr:`Router.on_purchase_closed_by_admin "
+"<funpaybotengine.Router.on_purchase_closed_by_admin>` и "
+":attr:`Router.on_purchase_status_changed "
+"<funpaybotengine.Router.on_purchase_status_changed>` слушают это событие."
+
+#: funpaybotengine.dispatching.events.builtin_events.PurchaseRefunded:1 of
+msgid "Occurs when a purchase is refunded."
+msgstr "Происходит, когда за покупку возвращают деньги."
+
+#: funpaybotengine.dispatching.events.builtin_events.PurchaseRefunded:3 of
+msgid ""
+":attr:`Router.on_purchase_refunded "
+"<funpaybotengine.Router.on_purchase_refunded>` and "
+":attr:`Router.on_purchase_status_changed "
+"<funpaybotengine.Router.on_purchase_status_changed>` listen to this "
+"event."
+msgstr ""
+":attr:`Router.on_purchase_refunded "
+"<funpaybotengine.Router.on_purchase_refunded>` и "
+":attr:`Router.on_purchase_status_changed "
+"<funpaybotengine.Router.on_purchase_status_changed>` слушают это событие."
+
+#: funpaybotengine.dispatching.events.builtin_events.PurchasePartiallyRefunded:1 of
+msgid "Occurs when a purchase is partially refunded."
+msgstr "Происходит, когда за покупку возвращают часть денег."
+
+#: funpaybotengine.dispatching.events.builtin_events.PurchasePartiallyRefunded:3 of
+msgid ""
+":attr:`Router.on_purchase_partially_refunded "
+"<funpaybotengine.Router.on_purchase_partially_refunded>` and "
+":attr:`Router.on_purchase_status_changed "
+"<funpaybotengine.Router.on_purchase_status_changed>` listen to this "
+"event."
+msgstr ""
+":attr:`Router.on_purchase_partially_refunded "
+"<funpaybotengine.Router.on_purchase_partially_refunded>` и "
+":attr:`Router.on_purchase_status_changed "
+"<funpaybotengine.Router.on_purchase_status_changed>` слушают это событие."
+
+#: funpaybotengine.dispatching.events.builtin_events.PurchaseReopened:1 of
+msgid "Occurs when a purchase is reopened."
+msgstr "Происходит, когда покупку открывают заново."
+
+#: funpaybotengine.dispatching.events.builtin_events.PurchaseReopened:3 of
+msgid ""
+":attr:`Router.on_purchase_reopened "
+"<funpaybotengine.Router.on_purchase_reopened>` and "
+":attr:`Router.on_purchase_status_changed "
+"<funpaybotengine.Router.on_purchase_status_changed>` listen to this "
+"event."
+msgstr ""
+":attr:`Router.on_purchase_reopened "
+"<funpaybotengine.Router.on_purchase_reopened>` и "
+":attr:`Router.on_purchase_status_changed "
+"<funpaybotengine.Router.on_purchase_status_changed>` слушают это событие."
+
+#: funpaybotengine.dispatching.events.builtin_events.ReviewEvent:1 of
+msgid ""
+"Базовые классы: "
+":py:class:`~funpaybotengine.dispatching.events.builtin_events.NewMessage`,"
+" :class:`~funpaybotengine.dispatching.events.OrderRelatedEvent`\\ "
+"[:py:class:`~funpaybotengine.types.messages.Message`]"
+msgstr ""
+
+#: funpaybotengine.dispatching.events.builtin_events.ReviewEvent:1 of
+msgid "Base class for review events."
+msgstr "Базовый класс для событий отзывов."
+
+#: funpaybotengine.dispatching.events.builtin_events.ReviewEvent:3 of
+msgid ""
+"This event inherits from "
+":class:`~funpaybotengine.dispatching.events.NewMessage` because "
+"funpaybotengine determines review events from system messages that FunPay "
+"sends to the chat, for example when a buyer leaves a review."
+msgstr ""
+"Это событие наследуется от "
+":class:`~funpaybotengine.dispatching.events.NewMessage`, потому что "
+"funpaybotengine определяет события отзывов по системным сообщениям, "
+"которые FunPay отправляет в чат, например когда покупатель оставляет "
+"отзыв."
+
+#: funpaybotengine.dispatching.events.builtin_events.ReviewEvent:7 of
+msgid ""
+":attr:`Router.on_new_message <funpaybotengine.Router.on_new_message>` "
+"listens to all of them."
+msgstr ""
+":attr:`Router.on_new_message <funpaybotengine.Router.on_new_message>` "
+"слушает все эти события."
+
+#: funpaybotengine.dispatching.events.builtin_events.NewReview:1
+#: funpaybotengine.dispatching.events.builtin_events.NewReviewReply:1
+#: funpaybotengine.dispatching.events.builtin_events.ReviewChanged:1
+#: funpaybotengine.dispatching.events.builtin_events.ReviewDeleted:1
+#: funpaybotengine.dispatching.events.builtin_events.ReviewReplyChanged:1
+#: funpaybotengine.dispatching.events.builtin_events.ReviewReplyDeleted:1 of
+msgid ""
+"Базовые классы: "
+":py:class:`~funpaybotengine.dispatching.events.builtin_events.ReviewEvent`"
+msgstr ""
+
+#: funpaybotengine.dispatching.events.builtin_events.NewReview:1 of
+msgid "Occurs when a buyer leaves a review."
+msgstr "Происходит, когда покупатель оставляет отзыв."
+
+#: funpaybotengine.dispatching.events.builtin_events.NewReview:3 of
+msgid ""
+":attr:`Router.on_new_review <funpaybotengine.Router.on_new_review>` and "
+":attr:`Router.on_new_message <funpaybotengine.Router.on_new_message>` "
+"listen to this event."
+msgstr ""
+":attr:`Router.on_new_review <funpaybotengine.Router.on_new_review>` и "
+":attr:`Router.on_new_message <funpaybotengine.Router.on_new_message>` "
+"слушают это событие."
+
+#: funpaybotengine.dispatching.events.builtin_events.ReviewChanged:1 of
+msgid "Occurs when a review is changed."
+msgstr "Происходит, когда отзыв изменяют."
+
+#: funpaybotengine.dispatching.events.builtin_events.ReviewChanged:3 of
+msgid ""
+":attr:`Router.on_review_changed "
+"<funpaybotengine.Router.on_review_changed>` and "
+":attr:`Router.on_new_message <funpaybotengine.Router.on_new_message>` "
+"listen to this event."
+msgstr ""
+":attr:`Router.on_review_changed "
+"<funpaybotengine.Router.on_review_changed>` и "
+":attr:`Router.on_new_message <funpaybotengine.Router.on_new_message>` "
+"слушают это событие."
+
+#: funpaybotengine.dispatching.events.builtin_events.ReviewDeleted:1 of
+msgid "Occurs when a review is deleted."
+msgstr "Происходит, когда отзыв удаляют."
+
+#: funpaybotengine.dispatching.events.builtin_events.ReviewDeleted:3 of
+msgid ""
+":attr:`Router.on_review_deleted "
+"<funpaybotengine.Router.on_review_deleted>` and "
+":attr:`Router.on_new_message <funpaybotengine.Router.on_new_message>` "
+"listen to this event."
+msgstr ""
+":attr:`Router.on_review_deleted "
+"<funpaybotengine.Router.on_review_deleted>` и "
+":attr:`Router.on_new_message <funpaybotengine.Router.on_new_message>` "
+"слушают это событие."
+
+#: funpaybotengine.dispatching.events.builtin_events.NewReviewReply:1 of
+msgid "Occurs when a seller replies to a review."
+msgstr "Происходит, когда продавец отвечает на отзыв."
+
+#: funpaybotengine.dispatching.events.builtin_events.NewReviewReply:3 of
+msgid ""
+":attr:`Router.on_new_review_response "
+"<funpaybotengine.Router.on_new_review_response>` and "
+":attr:`Router.on_new_message <funpaybotengine.Router.on_new_message>` "
+"listen to this event."
+msgstr ""
+":attr:`Router.on_new_review_response "
+"<funpaybotengine.Router.on_new_review_response>` и "
+":attr:`Router.on_new_message <funpaybotengine.Router.on_new_message>` "
+"слушают это событие."
+
+#: funpaybotengine.dispatching.events.builtin_events.ReviewReplyChanged:1 of
+msgid "Occurs when a reply to a review is changed."
+msgstr "Происходит, когда ответ на отзыв изменяют."
+
+#: funpaybotengine.dispatching.events.builtin_events.ReviewReplyChanged:3 of
+msgid ""
+":attr:`Router.on_review_response_changed "
+"<funpaybotengine.Router.on_review_response_changed>` and "
+":attr:`Router.on_new_message <funpaybotengine.Router.on_new_message>` "
+"listen to this event."
+msgstr ""
+":attr:`Router.on_review_response_changed "
+"<funpaybotengine.Router.on_review_response_changed>` и "
+":attr:`Router.on_new_message <funpaybotengine.Router.on_new_message>` "
+"слушают это событие."
+
+#: funpaybotengine.dispatching.events.builtin_events.ReviewReplyDeleted:1 of
+msgid "Occurs when a reply to a review is deleted."
+msgstr "Происходит, когда ответ на отзыв удаляют."
+
+#: funpaybotengine.dispatching.events.builtin_events.ReviewReplyDeleted:3 of
+msgid ""
+":attr:`Router.on_review_response_deleted "
+"<funpaybotengine.Router.on_review_response_deleted>` and "
+":attr:`Router.on_new_message <funpaybotengine.Router.on_new_message>` "
+"listen to this event."
+msgstr ""
+":attr:`Router.on_review_response_deleted "
+"<funpaybotengine.Router.on_review_response_deleted>` и "
+":attr:`Router.on_new_message <funpaybotengine.Router.on_new_message>` "
+"слушают это событие."
+
+#: ../../source/api/routing/events/sales.rst:2
+msgid "Продажи"
+msgstr ""
+
+#: funpaybotengine.dispatching.events.builtin_events.SaleEvent:1 of
+msgid "Base class for sale events. The account is the seller of the order."
+msgstr "Базовый класс для событий продаж. Аккаунт — продавец в заказе."
+
+#: funpaybotengine.dispatching.events.builtin_events.NewSale:1
+#: funpaybotengine.dispatching.events.builtin_events.SaleStatusChanged:1 of
+msgid ""
+"Базовые классы: "
+":py:class:`~funpaybotengine.dispatching.events.builtin_events.SaleEvent`"
+msgstr ""
+
+#: funpaybotengine.dispatching.events.builtin_events.NewSale:1 of
+msgid "Occurs when there is a new sale."
+msgstr "Происходит, когда появляется новая продажа."
+
+#: funpaybotengine.dispatching.events.builtin_events.NewSale:3 of
+msgid ""
+":attr:`Router.on_new_sale <funpaybotengine.Router.on_new_sale>` listens "
+"to this event."
+msgstr ""
+":attr:`Router.on_new_sale <funpaybotengine.Router.on_new_sale>` слушает "
+"это событие."
+
+#: funpaybotengine.dispatching.events.builtin_events.SaleStatusChanged:1 of
+msgid "Occurs when the status of a sale changes."
+msgstr "Происходит, когда меняется статус продажи."
+
+#: funpaybotengine.dispatching.events.builtin_events.SaleStatusChanged:6 of
+msgid ""
+":attr:`Router.on_sale_status_changed "
+"<funpaybotengine.Router.on_sale_status_changed>` listens to this event."
+msgstr ""
+":attr:`Router.on_sale_status_changed "
+"<funpaybotengine.Router.on_sale_status_changed>` слушает это событие."
+
+#: funpaybotengine.dispatching.events.builtin_events.SaleClosed:1
+#: funpaybotengine.dispatching.events.builtin_events.SaleClosedByAdmin:1
+#: funpaybotengine.dispatching.events.builtin_events.SalePartiallyRefunded:1
+#: funpaybotengine.dispatching.events.builtin_events.SaleRefunded:1
+#: funpaybotengine.dispatching.events.builtin_events.SaleReopened:1 of
+msgid ""
+"Базовые классы: "
+":py:class:`~funpaybotengine.dispatching.events.builtin_events.SaleStatusChanged`"
+msgstr ""
+
+#: funpaybotengine.dispatching.events.builtin_events.SaleClosed:1 of
+msgid "Occurs when a sale is closed."
+msgstr "Происходит, когда продажу закрывают."
+
+#: funpaybotengine.dispatching.events.builtin_events.SaleClosed:3 of
+msgid ""
+":attr:`Router.on_sale_closed <funpaybotengine.Router.on_sale_closed>` and"
+" :attr:`Router.on_sale_status_changed "
+"<funpaybotengine.Router.on_sale_status_changed>` listen to this event."
+msgstr ""
+":attr:`Router.on_sale_closed <funpaybotengine.Router.on_sale_closed>` и "
+":attr:`Router.on_sale_status_changed "
+"<funpaybotengine.Router.on_sale_status_changed>` слушают это событие."
+
+#: funpaybotengine.dispatching.events.builtin_events.SaleClosedByAdmin:1 of
+msgid "Sale closed by a FunPay administrator."
+msgstr "Продажа, закрытая администратором FunPay."
+
+#: funpaybotengine.dispatching.events.builtin_events.SaleClosedByAdmin:5 of
+msgid ""
+":attr:`Router.on_sale_closed_by_admin "
+"<funpaybotengine.Router.on_sale_closed_by_admin>` and "
+":attr:`Router.on_sale_status_changed "
+"<funpaybotengine.Router.on_sale_status_changed>` listen to this event."
+msgstr ""
+":attr:`Router.on_sale_closed_by_admin "
+"<funpaybotengine.Router.on_sale_closed_by_admin>` и "
+":attr:`Router.on_sale_status_changed "
+"<funpaybotengine.Router.on_sale_status_changed>` слушают это событие."
+
+#: funpaybotengine.dispatching.events.builtin_events.SaleRefunded:1 of
+msgid "Occurs when a sale is refunded."
+msgstr "Происходит, когда за продажу возвращают деньги."
+
+#: funpaybotengine.dispatching.events.builtin_events.SaleRefunded:3 of
+msgid ""
+":attr:`Router.on_sale_refunded <funpaybotengine.Router.on_sale_refunded>`"
+" and :attr:`Router.on_sale_status_changed "
+"<funpaybotengine.Router.on_sale_status_changed>` listen to this event."
+msgstr ""
+":attr:`Router.on_sale_refunded <funpaybotengine.Router.on_sale_refunded>`"
+" и :attr:`Router.on_sale_status_changed "
+"<funpaybotengine.Router.on_sale_status_changed>` слушают это событие."
+
+#: funpaybotengine.dispatching.events.builtin_events.SalePartiallyRefunded:1 of
+msgid "Occurs when a sale is partially refunded."
+msgstr "Происходит, когда за продажу возвращают часть денег."
+
+#: funpaybotengine.dispatching.events.builtin_events.SalePartiallyRefunded:3 of
+msgid ""
+":attr:`Router.on_sale_partially_refunded "
+"<funpaybotengine.Router.on_sale_partially_refunded>` and "
+":attr:`Router.on_sale_status_changed "
+"<funpaybotengine.Router.on_sale_status_changed>` listen to this event."
+msgstr ""
+":attr:`Router.on_sale_partially_refunded "
+"<funpaybotengine.Router.on_sale_partially_refunded>` и "
+":attr:`Router.on_sale_status_changed "
+"<funpaybotengine.Router.on_sale_status_changed>` слушают это событие."
+
+#: funpaybotengine.dispatching.events.builtin_events.SaleReopened:1 of
+msgid "Occurs when a sale is reopened."
+msgstr "Происходит, когда продажу открывают заново."
+
+#: funpaybotengine.dispatching.events.builtin_events.SaleReopened:3 of
+msgid ""
+":attr:`Router.on_sale_reopened <funpaybotengine.Router.on_sale_reopened>`"
+" and :attr:`Router.on_sale_status_changed "
+"<funpaybotengine.Router.on_sale_status_changed>` listen to this event."
+msgstr ""
+":attr:`Router.on_sale_reopened <funpaybotengine.Router.on_sale_reopened>`"
+" и :attr:`Router.on_sale_status_changed "
+"<funpaybotengine.Router.on_sale_status_changed>` слушают это событие."
+
+#: ../../source/api/routing/events/service.rst:2
+msgid "Служебные события"
+msgstr ""
+
+#: funpaybotengine.dispatching.events.builtin_events.NewEventsPack:1 of
+msgid ""
+"Базовые классы: "
+":class:`~funpaybotengine.dispatching.events.BotEngineEvent`\\ "
+"[:py:class:`int`]"
+msgstr ""
+
+#: funpaybotengine.dispatching.events.builtin_events.NewEventsPack:1 of
+msgid ""
+"Occurs every time updates are received from FunPay, even if there is "
+"nothing new."
+msgstr ""
+"Происходит при каждом получении обновлений от FunPay, даже если нет "
+"ничего нового."
+
+#: funpaybotengine.dispatching.events.builtin_events.NewEventsPack:3 of
+msgid ""
+"It comes before the other events of the same update. Its object is the ID"
+" of the events pack."
+msgstr ""
+"Приходит раньше остальных событий того же обновления. Объект события — ID"
+" набора событий."
+
+#: funpaybotengine.dispatching.events.builtin_events.NewEventsPack:5 of
+msgid ""
+":attr:`Router.on_new_events_pack "
+"<funpaybotengine.Router.on_new_events_pack>` listens to this event."
+msgstr ""
+":attr:`Router.on_new_events_pack "
+"<funpaybotengine.Router.on_new_events_pack>` слушает это событие."
+
+#: funpaybotengine.dispatching.events.base.BotUnauthenticatedEvent:1 of
+msgid ""
+"Базовые классы: "
+":class:`~funpaybotengine.dispatching.events.BotEngineEvent`\\ "
+"[:py:class:`~funpaybotengine.exceptions.account_errors.UnauthenticatedError`]"
+msgstr ""
+
+#: funpaybotengine.dispatching.events.base.BotUnauthenticatedEvent:1 of
+msgid "Occurs when the golden key is invalid or expired."
+msgstr "Происходит, когда golden key недействителен или истёк."
+
+#: funpaybotengine.dispatching.events.base.BotUnauthenticatedEvent:3 of
+msgid ""
+"It occurs once, and not again until "
+":class:`~funpaybotengine.dispatching.events.BotAuthenticatedEvent`."
+msgstr ""
+"Происходит один раз и не повторяется до "
+":class:`~funpaybotengine.dispatching.events.BotAuthenticatedEvent`."
+
+#: funpaybotengine.dispatching.events.base.BotUnauthenticatedEvent:6 of
+msgid ""
+":attr:`Router.on_unauthenticated "
+"<funpaybotengine.Router.on_unauthenticated>` listens to this event."
+msgstr ""
+":attr:`Router.on_unauthenticated "
+"<funpaybotengine.Router.on_unauthenticated>` слушает это событие."
+
+#: funpaybotengine.dispatching.events.BotUnauthenticatedEvent.exception:1 of
+msgid "Exception raised when getting updates."
+msgstr "Исключение, возникшее при получении обновлений."
+
+#: funpaybotengine.dispatching.events.base.BotAuthenticatedEvent:1 of
+msgid ""
+"Базовые классы: "
+":class:`~funpaybotengine.dispatching.events.BotEngineEvent`\\ "
+"[:py:obj:`None`]"
+msgstr ""
+
+#: funpaybotengine.dispatching.events.base.BotAuthenticatedEvent:1 of
+msgid ""
+"Occurs once when the golden key works again after "
+":class:`~funpaybotengine.dispatching.events.BotUnauthenticatedEvent`."
+msgstr ""
+"Происходит один раз, когда golden key снова работает после "
+":class:`~funpaybotengine.dispatching.events.BotUnauthenticatedEvent`."
+
+#: funpaybotengine.dispatching.events.base.BotAuthenticatedEvent:4 of
+msgid ""
+":attr:`Router.on_authenticated <funpaybotengine.Router.on_authenticated>`"
+" listens to this event."
+msgstr ""
+":attr:`Router.on_authenticated <funpaybotengine.Router.on_authenticated>`"
+" слушает это событие."
+
+#: funpaybotengine.dispatching.events.base.ExceptionEvent:1 of
+msgid ""
+"Базовые классы: "
+":class:`~funpaybotengine.dispatching.events.BotEngineEvent`\\ "
+"[:py:class:`Exception`]"
+msgstr ""
+
+#: funpaybotengine.dispatching.events.base.ExceptionEvent:1 of
+msgid "Occurs when an exception is raised while another event is being handled."
+msgstr "Происходит, когда во время обработки другого события возникает исключение."
+
+#: funpaybotengine.dispatching.events.base.ExceptionEvent:3 of
+msgid ""
+":attr:`Router.on_error <funpaybotengine.Router.on_error>` listens to this"
+" event."
+msgstr ""
+":attr:`Router.on_error <funpaybotengine.Router.on_error>` слушает это "
+"событие."
+
+#: funpaybotengine.dispatching.events.ExceptionEvent.context:1 of
+msgid "Context in which the exception was raised."
+msgstr "Контекст, в котором возникло исключение."
+
+#: funpaybotengine.dispatching.events.ExceptionEvent.exception:1 of
+msgid "Raised exception."
+msgstr "Возникшее исключение."
+
+#: ../../source/api/routing/index.rst:2
+msgid "Роутинг событий"
+msgstr ""
+
+#: ../../source/api/routing/router.rst:2
+msgid "Router"
+msgstr ""
+
+#: funpaybotengine.dispatching.router.Router:1 of
+msgid ""
+"Routes events to the handler managers attached to it, and then to its "
+"sub-routers."
+msgstr ""
+"Направляет события в прикреплённые к нему менеджеры хендлеров, а затем в "
+"дочерние роутеры."
+
+#: funpaybotengine.dispatching.router.Router:3 of
+msgid ""
+"Router name. Sub-routers of one router must have unique names. If empty, "
+"a unique name is generated."
+msgstr ""
+"Имя роутера. Имена дочерних роутеров одного роутера должны быть "
+"уникальными. Если имя пустое, создаётся уникальное."
+
+#: funpaybotengine.Router.on_chat_changed:1 of
+msgid ""
+"Handler manager that listens to "
+":class:`~funpaybotengine.dispatching.events.ChatChanged` and all its "
+"subclasses."
+msgstr ""
+"Менеджер хендлеров, который слушает "
+":class:`~funpaybotengine.dispatching.events.ChatChanged` и все его "
+"дочерние классы."
+
+#: funpaybotengine.Router.on_new_message:1 of
+msgid ""
+"Handler manager that listens to "
+":class:`~funpaybotengine.dispatching.events.NewMessage` and all its "
+"subclasses."
+msgstr ""
+"Менеджер хендлеров, который слушает "
+":class:`~funpaybotengine.dispatching.events.NewMessage` и все его "
+"дочерние классы."
+
+#: funpaybotengine.Router.on_new_message:4 of
+msgid ""
+"It also gets review events, because they are subclasses of "
+":class:`~funpaybotengine.dispatching.events.NewMessage`."
+msgstr ""
+"Он также получает события отзывов, потому что это дочерние классы "
+":class:`~funpaybotengine.dispatching.events.NewMessage`."
+
+#: funpaybotengine.Router.on_new_sale:1 of
+msgid ""
+"Handler manager that listens to "
+":class:`~funpaybotengine.dispatching.events.NewSale` and all its "
+"subclasses."
+msgstr ""
+"Менеджер хендлеров, который слушает "
+":class:`~funpaybotengine.dispatching.events.NewSale` и все его дочерние "
+"классы."
+
+#: funpaybotengine.Router.on_sale_status_changed:1 of
+msgid ""
+"Handler manager that listens to "
+":class:`~funpaybotengine.dispatching.events.SaleStatusChanged` and all "
+"its subclasses."
+msgstr ""
+"Менеджер хендлеров, который слушает "
+":class:`~funpaybotengine.dispatching.events.SaleStatusChanged` и все его "
+"дочерние классы."
+
+#: funpaybotengine.Router.on_sale_closed:1 of
+msgid ""
+"Handler manager that listens to "
+":class:`~funpaybotengine.dispatching.events.SaleClosed` and all its "
+"subclasses."
+msgstr ""
+"Менеджер хендлеров, который слушает "
+":class:`~funpaybotengine.dispatching.events.SaleClosed` и все его "
+"дочерние классы."
+
+#: funpaybotengine.Router.on_sale_closed_by_admin:1 of
+msgid ""
+"Handler manager that listens to "
+":class:`~funpaybotengine.dispatching.events.SaleClosedByAdmin` and all "
+"its subclasses."
+msgstr ""
+"Менеджер хендлеров, который слушает "
+":class:`~funpaybotengine.dispatching.events.SaleClosedByAdmin` и все его "
+"дочерние классы."
+
+#: funpaybotengine.Router.on_sale_refunded:1 of
+msgid ""
+"Handler manager that listens to "
+":class:`~funpaybotengine.dispatching.events.SaleRefunded` and all its "
+"subclasses."
+msgstr ""
+"Менеджер хендлеров, который слушает "
+":class:`~funpaybotengine.dispatching.events.SaleRefunded` и все его "
+"дочерние классы."
+
+#: funpaybotengine.Router.on_sale_partially_refunded:1 of
+msgid ""
+"Handler manager that listens to "
+":class:`~funpaybotengine.dispatching.events.SalePartiallyRefunded` and "
+"all its subclasses."
+msgstr ""
+"Менеджер хендлеров, который слушает "
+":class:`~funpaybotengine.dispatching.events.SalePartiallyRefunded` и все "
+"его дочерние классы."
+
+#: funpaybotengine.Router.on_sale_reopened:1 of
+msgid ""
+"Handler manager that listens to "
+":class:`~funpaybotengine.dispatching.events.SaleReopened` and all its "
+"subclasses."
+msgstr ""
+"Менеджер хендлеров, который слушает "
+":class:`~funpaybotengine.dispatching.events.SaleReopened` и все его "
+"дочерние классы."
+
+#: funpaybotengine.Router.on_new_purchase:1 of
+msgid ""
+"Handler manager that listens to "
+":class:`~funpaybotengine.dispatching.events.NewPurchase` and all its "
+"subclasses."
+msgstr ""
+"Менеджер хендлеров, который слушает "
+":class:`~funpaybotengine.dispatching.events.NewPurchase` и все его "
+"дочерние классы."
+
+#: funpaybotengine.Router.on_purchase_status_changed:1 of
+msgid ""
+"Handler manager that listens to "
+":class:`~funpaybotengine.dispatching.events.PurchaseStatusChanged` and "
+"all its subclasses."
+msgstr ""
+"Менеджер хендлеров, который слушает "
+":class:`~funpaybotengine.dispatching.events.PurchaseStatusChanged` и все "
+"его дочерние классы."
+
+#: funpaybotengine.Router.on_purchase_closed:1 of
+msgid ""
+"Handler manager that listens to "
+":class:`~funpaybotengine.dispatching.events.PurchaseClosed` and all its "
+"subclasses."
+msgstr ""
+"Менеджер хендлеров, который слушает "
+":class:`~funpaybotengine.dispatching.events.PurchaseClosed` и все его "
+"дочерние классы."
+
+#: funpaybotengine.Router.on_purchase_closed_by_admin:1 of
+msgid ""
+"Handler manager that listens to "
+":class:`~funpaybotengine.dispatching.events.PurchaseClosedByAdmin` and "
+"all its subclasses."
+msgstr ""
+"Менеджер хендлеров, который слушает "
+":class:`~funpaybotengine.dispatching.events.PurchaseClosedByAdmin` и все "
+"его дочерние классы."
+
+#: funpaybotengine.Router.on_purchase_refunded:1 of
+msgid ""
+"Handler manager that listens to "
+":class:`~funpaybotengine.dispatching.events.PurchaseRefunded` and all its"
+" subclasses."
+msgstr ""
+"Менеджер хендлеров, который слушает "
+":class:`~funpaybotengine.dispatching.events.PurchaseRefunded` и все его "
+"дочерние классы."
+
+#: funpaybotengine.Router.on_purchase_partially_refunded:1 of
+msgid ""
+"Handler manager that listens to "
+":class:`~funpaybotengine.dispatching.events.PurchasePartiallyRefunded` "
+"and all its subclasses."
+msgstr ""
+"Менеджер хендлеров, который слушает "
+":class:`~funpaybotengine.dispatching.events.PurchasePartiallyRefunded` и "
+"все его дочерние классы."
+
+#: funpaybotengine.Router.on_purchase_reopened:1 of
+msgid ""
+"Handler manager that listens to "
+":class:`~funpaybotengine.dispatching.events.PurchaseReopened` and all its"
+" subclasses."
+msgstr ""
+"Менеджер хендлеров, который слушает "
+":class:`~funpaybotengine.dispatching.events.PurchaseReopened` и все его "
+"дочерние классы."
+
+#: funpaybotengine.Router.on_new_review:1 of
+msgid ""
+"Handler manager that listens to "
+":class:`~funpaybotengine.dispatching.events.NewReview` and all its "
+"subclasses."
+msgstr ""
+"Менеджер хендлеров, который слушает "
+":class:`~funpaybotengine.dispatching.events.NewReview` и все его дочерние"
+" классы."
+
+#: funpaybotengine.Router.on_review_changed:1 of
+msgid ""
+"Handler manager that listens to "
+":class:`~funpaybotengine.dispatching.events.ReviewChanged` and all its "
+"subclasses."
+msgstr ""
+"Менеджер хендлеров, который слушает "
+":class:`~funpaybotengine.dispatching.events.ReviewChanged` и все его "
+"дочерние классы."
+
+#: funpaybotengine.Router.on_review_deleted:1 of
+msgid ""
+"Handler manager that listens to "
+":class:`~funpaybotengine.dispatching.events.ReviewDeleted` and all its "
+"subclasses."
+msgstr ""
+"Менеджер хендлеров, который слушает "
+":class:`~funpaybotengine.dispatching.events.ReviewDeleted` и все его "
+"дочерние классы."
+
+#: funpaybotengine.Router.on_new_review_response:1 of
+msgid ""
+"Handler manager that listens to "
+":class:`~funpaybotengine.dispatching.events.NewReviewReply` and all its "
+"subclasses."
+msgstr ""
+"Менеджер хендлеров, который слушает "
+":class:`~funpaybotengine.dispatching.events.NewReviewReply` и все его "
+"дочерние классы."
+
+#: funpaybotengine.Router.on_review_response_changed:1 of
+msgid ""
+"Handler manager that listens to "
+":class:`~funpaybotengine.dispatching.events.ReviewReplyChanged` and all "
+"its subclasses."
+msgstr ""
+"Менеджер хендлеров, который слушает "
+":class:`~funpaybotengine.dispatching.events.ReviewReplyChanged` и все его"
+" дочерние классы."
+
+#: funpaybotengine.Router.on_review_response_deleted:1 of
+msgid ""
+"Handler manager that listens to "
+":class:`~funpaybotengine.dispatching.events.ReviewReplyDeleted` and all "
+"its subclasses."
+msgstr ""
+"Менеджер хендлеров, который слушает "
+":class:`~funpaybotengine.dispatching.events.ReviewReplyDeleted` и все его"
+" дочерние классы."
+
+#: funpaybotengine.Router.on_error:1 of
+msgid ""
+"Handler manager that listens to "
+":class:`~funpaybotengine.dispatching.events.ExceptionEvent` and all its "
+"subclasses."
+msgstr ""
+"Менеджер хендлеров, который слушает "
+":class:`~funpaybotengine.dispatching.events.ExceptionEvent` и все его "
+"дочерние классы."
+
+#: funpaybotengine.Router.on_unauthenticated:1 of
+msgid ""
+"Handler manager that listens to "
+":class:`~funpaybotengine.dispatching.events.BotUnauthenticatedEvent` and "
+"all its subclasses."
+msgstr ""
+"Менеджер хендлеров, который слушает "
+":class:`~funpaybotengine.dispatching.events.BotUnauthenticatedEvent` и "
+"все его дочерние классы."
+
+#: funpaybotengine.Router.on_authenticated:1 of
+msgid ""
+"Handler manager that listens to "
+":class:`~funpaybotengine.dispatching.events.BotAuthenticatedEvent` and "
+"all its subclasses."
+msgstr ""
+"Менеджер хендлеров, который слушает "
+":class:`~funpaybotengine.dispatching.events.BotAuthenticatedEvent` и все "
+"его дочерние классы."
+
+#: funpaybotengine.Router.on_new_events_pack:1 of
+msgid ""
+"Handler manager that listens to "
+":class:`~funpaybotengine.dispatching.events.NewEventsPack` and all its "
+"subclasses."
+msgstr ""
+"Менеджер хендлеров, который слушает "
+":class:`~funpaybotengine.dispatching.events.NewEventsPack` и все его "
+"дочерние классы."
+
+#: funpaybotengine.Router.outer_middleware:1 of
+msgid "Middlewares that run before the router filter is checked."
+msgstr "Мидлвари, которые выполняются до проверки фильтра роутера."
+
+#: funpaybotengine.Router.inner_middleware:1 of
+msgid "Middlewares that run only if the router filter passes."
+msgstr "Мидлвари, которые выполняются, только если фильтр роутера пройден."

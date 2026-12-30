@@ -41,6 +41,18 @@ async def on_handler(ctx: DispatchingContext, result: Any) -> None: ...
 
 
 class Dispatcher(BaseDispatcher):
+    """
+    Passes events to its router.
+
+    If an exception is raised while an event is being handled, the dispatcher passes
+    :class:`~funpaybotengine.dispatching.events.ExceptionEvent` to the router. An
+    exception raised while handling this event is only logged.
+
+    :param router: Root router. It must be set before listening to events, here or with
+        ``Dispatcher.router``.
+    :param context: Data that handlers, filters and middlewares can take by argument name.
+    """
+
     def __init__(
         self, router: Router | None = None, context: dict[str, Any] | None = None
     ) -> None:

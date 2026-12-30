@@ -48,6 +48,7 @@ from sphinx import addnodes
 from sphinx.application import Sphinx
 from sphinx.util.docutils import SphinxDirective
 from funpaybotengine.methods import FunPayMethod
+from funpaybotengine.dispatching.events import Event
 from sphinx.util.typing import restify
 
 autodoc_preserve_defaults = True
@@ -101,9 +102,11 @@ def link_generic_bases(
     app: Sphinx, name: str, obj: Any, options: Any, bases: list[Any]
 ) -> None:
     for i, base in enumerate(bases):
-        if not isinstance(base, type) or not issubclass(base, FunPayMethod):
+        if not isinstance(base, type) or not issubclass(base, (FunPayMethod, Event)):
             continue
         meta = base.__pydantic_generic_metadata__
+        if issubclass(base, Event) and not meta['origin']:
+            continue
         origin = meta['origin'] or base
         package = origin.__module__.rpartition('.')[0]
         link = f':class:`~{package}.{origin.__name__}`'

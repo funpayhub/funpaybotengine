@@ -99,5 +99,6 @@ funpaybotengine
    :hidden:
 
    api/bot
+   api/routing/index
    api/methods/index
    api/types/index
