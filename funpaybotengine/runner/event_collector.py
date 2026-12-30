@@ -4,12 +4,18 @@ import time
 from typing import TYPE_CHECKING, Any, Type
 from collections.abc import Iterable
 
-from pydantic import ValidationError
-
 from funpaybotengine.types import Message, PrivateChatPreview
 from funpaybotengine.utils import tag
 from funpaybotengine.loggers import runner_logger as logger
-from funpaybotengine.exceptions import UnauthorizedError, BotUnauthenticatedError
+from funpaybotengine.methods import RunnerRequest
+from funpaybotengine.exceptions import (
+    NotFoundError,
+    ForbiddenError,
+    BadRequestError,
+    InvalidResponseError,
+    UnauthenticatedError,
+    UnexpectedHTTPStatusError,
+)
 from funpaybotengine.dispatching import RunnerEvent
 from funpaybotengine.types.enums import MessageType
 from funpaybotengine.runner.config import RunnerConfig
@@ -20,13 +26,6 @@ from funpaybotengine.types.requests.runner import (
     EventsRequestObject,
     ChatBookmarksRequestObject,
     OrdersCountersRequestObject,
-)
-from funpaybotengine.exceptions.session_exceptions import (
-    NotFoundError,
-    ForbiddenError,
-    BadRequestError,
-    NewApiRequestError,
-    UnexpectedHTTPStatusError,
 )
 
 
@@ -80,15 +79,16 @@ class EventCollector:
         self.session_storage = session_storage or InMemoryStorage()
 
     async def _get_events(self) -> RunnerResponse:
-        result = await self.bot.runner_request(
+        method = RunnerRequest(
             objects_to_request=[
                 ChatBookmarksRequestObject(),
                 OrdersCountersRequestObject(),
                 EventsRequestObject(runner_tag=self.feed_tag),
             ],
         )
+        result = (await method.execute(self.bot)).response_obj
         if not result.orders_counters or not result.orders_counters.data:
-            raise BotUnauthenticatedError()
+            raise UnauthenticatedError(method)
         return result
 
     async def get_chat_histories(self, chat_ids: list[int]) -> dict[int, list[Message]]:
@@ -119,7 +119,7 @@ class EventCollector:
             debug('Fetching orders %s.', batch)
             try:
                 result |= await self.bot.new_api_get_orders(*batch)
-            except (BadRequestError, NotFoundError, NewApiRequestError, ValidationError):
+            except (BadRequestError, NotFoundError, InvalidResponseError):
                 # Retrying won't help, and raising would block all further events.
                 logger.error('Unable to fetch orders %s.', batch, exc_info=True)
 
@@ -130,9 +130,7 @@ class EventCollector:
         debug('Initializing event feed...')
         try:
             self.feed_cursor = (await self.bot.new_api_get_events()).next_cursor
-        except UnauthorizedError:
-            raise
-        except (UnexpectedHTTPStatusError, NewApiRequestError, ValidationError):
+        except (UnexpectedHTTPStatusError, InvalidResponseError):
             logger.error(
                 'Unable to initialize the event feed. Some order events may be lost.',
                 exc_info=True,
@@ -147,7 +145,7 @@ class EventCollector:
 
         chat_previews: list[PrivateChatPreview] = result.chat_bookmarks.data.chat_previews  # type: ignore[union-attr] # ->
         # -> chat_bookmarks will not be `False`. If chat_bookmarks is `False`
-        # UnauthorizedError should be already raised.
+        # UnauthenticatedError should be already raised.
 
         for i in chat_previews:
             debug('Chat %d/%s initialized. Last msg: %d.', i.id, i.username, i.last_message_id)
@@ -219,13 +217,7 @@ class EventCollector:
             debug('Reading the event feed after cursor %s.', cursor)
             try:
                 batch = await self.bot.new_api_get_events(after=cursor)
-            except (
-                NotFoundError,
-                ForbiddenError,
-                BadRequestError,
-                NewApiRequestError,
-                ValidationError,
-            ):
+            except (NotFoundError, ForbiddenError, BadRequestError, InvalidResponseError):
                 # Retrying won't help, and raising would block all other events.
                 # The feed will be read from the same cursor when its runner tag changes.
                 logger.error('Unable to read the event feed.', exc_info=True)

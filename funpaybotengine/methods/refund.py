@@ -7,8 +7,8 @@ __all__ = ['Refund']
 from typing import TYPE_CHECKING, Any
 
 from funpaybotengine.methods.base import FunPayJsonMethod
+from funpaybotengine.exceptions.action_errors import RefundError
 from funpaybotengine.client.session.http_methods import HTTPMethod
-from funpaybotengine.exceptions.action_exceptions import RefundError
 
 
 if TYPE_CHECKING:
@@ -21,7 +21,7 @@ class Refund(FunPayJsonMethod[bool]):
 
     :param order_id: Order ID.
     :return: ``True``.
-    :raises ~funpaybotengine.exceptions.action_exceptions.RefundError: If the order is not
+    :raises ~funpaybotengine.exceptions.action_errors.RefundError: If the order is not
         refunded.
     """
 

@@ -13,7 +13,7 @@ from dataclasses import field, dataclass
 from collections.abc import AsyncGenerator
 
 from funpaybotengine.loggers import runner_logger as logger
-from funpaybotengine.exceptions import UnauthorizedError, BotUnauthenticatedError
+from funpaybotengine.exceptions import UnauthenticatedError
 from funpaybotengine.storage.base import Storage
 from funpaybotengine.dispatching.events import BotAuthenticatedEvent, BotUnauthenticatedEvent
 
@@ -105,10 +105,9 @@ class Runner:
                     if config.on_unauthenticated_error_policy == 'event':
                         pack.events.insert(0, BotAuthenticatedEvent(object=None))
 
-            except (BotUnauthenticatedError, UnauthorizedError) as e:
+            except UnauthenticatedError:
                 logger.warning(
-                    'Bot is unauthenticated (%s). Executing current policy %r.',
-                    e.__class__.__name__,
+                    'Bot is unauthenticated. Executing current policy %r.',
                     config.on_unauthenticated_error_policy,
                 )
 

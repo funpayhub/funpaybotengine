@@ -14,7 +14,7 @@ from funpaybotengine.exceptions import (
     ForbiddenError,
     BadRequestError,
     FunPayServerError,
-    UnauthorizedError,
+    UnauthenticatedError,
     RateLimitExceededError,
     UnexpectedHTTPStatusError,
 )
@@ -27,7 +27,7 @@ if TYPE_CHECKING:
 
 _exceptions: dict[int, Any] = {
     HTTPStatus.TOO_MANY_REQUESTS: RateLimitExceededError,
-    HTTPStatus.UNAUTHORIZED: UnauthorizedError,
+    HTTPStatus.UNAUTHORIZED: UnauthenticatedError,
     HTTPStatus.FORBIDDEN: ForbiddenError,
     HTTPStatus.NOT_FOUND: NotFoundError,
     HTTPStatus.BAD_REQUEST: BadRequestError,
@@ -97,7 +97,7 @@ class BaseSession(ABC):
         :param status_code: Status code to check.
 
         :raises BadRequestError: if `status_code` is 400.
-        :raises UnauthorizedError: if `status_code` is 401.
+        :raises UnauthenticatedError: if `status_code` is 401.
         :raises ForbiddenError: if `status_code` is 403.
         :raises NotFoundError: if `status_code` is 404.
         :raises RateLimitExceededError: if `status_code` is 429.

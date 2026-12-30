@@ -10,17 +10,18 @@ from typing import TYPE_CHECKING, Any
 from contextlib import suppress
 
 from yarl import URL
-from aiohttp import TCPConnector, ClientSession, ClientTimeout
+from aiohttp import ClientError, TCPConnector, ClientSession, ClientTimeout
 from aiohttp.hdrs import USER_AGENT
-from aiohttp_socks import ProxyConnector
+from aiohttp_socks import ProxyError, ProxyConnector
 from typing_extensions import Self
 
 from funpaybotengine.loggers import session_logger
 from funpaybotengine.types.enums import Language
 from funpaybotengine.client.session.base import Response, BaseSession, RawResponse
-from funpaybotengine.exceptions.bot_exceptions import BotNotInitializedError
+from funpaybotengine.exceptions.usage_errors import BotNotInitializedError
+from funpaybotengine.exceptions.account_errors import BannedError
+from funpaybotengine.exceptions.session_errors import NetworkError
 from funpaybotengine.client.session.http_methods import HTTPMethod
-from funpaybotengine.exceptions.session_exceptions import BannedError
 
 
 if TYPE_CHECKING:
@@ -93,6 +94,10 @@ class AioHttpSession(BaseSession):
         timeout: float | None = None,
         skip_session_cookies: bool = False,
     ) -> Response[MethodR]:
+        # Errors raised here must not be converted to `NetworkError`.
+        headers = self._default_headers | await method.get_headers(bot)
+        data = await method.get_data(bot)
+
         session = await self.session()
 
         self.prepare_cookies(session, bot, skip_session_cookies=skip_session_cookies)
@@ -107,58 +112,61 @@ class AioHttpSession(BaseSession):
         session_logger.info('Making %s request to %s', method.method.name, url)
 
         start_time = time.time()
-        async with session:
-            if method.method == HTTPMethod.GET:
-                response = await session.get(
-                    url,
-                    params=await method.get_data(bot),
-                    timeout=timeout_obj,
-                    headers=self._default_headers | await method.get_headers(bot),
-                )
-            elif method.method == HTTPMethod.POST:
-                kwargs = {
-                    'json' if method.send_data_as_json else 'data': await method.get_data(bot)
-                    | (
-                        {'csrf_token': csrf_token}
-                        if csrf_token and not method.send_data_as_json
-                        else {}
+        try:
+            async with session:
+                if method.method == HTTPMethod.GET:
+                    response = await session.get(
+                        url,
+                        params=data,
+                        timeout=timeout_obj,
+                        headers=headers,
                     )
-                }
-                response = await session.post(
-                    url,
-                    timeout=timeout_obj,
-                    headers=self._default_headers | await method.get_headers(bot),
-                    **kwargs,
-                )
+                elif method.method == HTTPMethod.POST:
+                    kwargs = {
+                        'json' if method.send_data_as_json else 'data': data
+                        | (
+                            {'csrf_token': csrf_token}
+                            if csrf_token and not method.send_data_as_json
+                            else {}
+                        )
+                    }
+                    response = await session.post(
+                        url,
+                        timeout=timeout_obj,
+                        headers=headers,
+                        **kwargs,
+                    )
+                else:
+                    raise ValueError(f'Unsupported HTTP method {method.method.name}.')
+
+            session_logger.debug(
+                f'Requesting {url} took {time.time() - start_time}s. Status: {response.status}.',
+            )
+
+            if response.url.parts[-1] == 'blocked' and response.status == 200:
+                raise BannedError(method=method)
+
+            self.check_status_code(method, response.status)
+
+            cookies: dict[str, str] = {}
+            if response.history:
+                for i in response.history:
+                    cookies = cookies | {k: v.value for k, v in i.cookies.items()}
             else:
-                raise ValueError(f'Unsupported HTTP method {method.method.name}.')
+                cookies = {k: v.value for k, v in response.cookies.items()}
 
-        session_logger.debug(
-            f'Requesting {url} took {time.time() - start_time}s. Status: {response.status}.',
-        )
-
-        if response.url.parts[-1] == 'blocked' and response.status == 200:
-            raise BannedError(method=method)
-
-        self.check_status_code(method, response.status)
-
-        cookies: dict[str, str] = {}
-        if response.history:
-            for i in response.history:
-                cookies = cookies | {k: v.value for k, v in i.cookies.items()}
-        else:
-            cookies = {k: v.value for k, v in response.cookies.items()}
-
-        raw_response = RawResponse(
-            url=str(response.real_url),
-            status_code=response.status,
-            raw_response=await response.text(),
-            headers={k.lower(): v for k, v in response.headers.items()},
-            cookies=cookies,
-            method_obj=method,
-            executed_as=bot,
-            context={'session': self, 'bot': bot},
-        )
+            raw_response = RawResponse(
+                url=str(response.real_url),
+                status_code=response.status,
+                raw_response=await response.text(),
+                headers={k.lower(): v for k, v in response.headers.items()},
+                cookies=cookies,
+                method_obj=method,
+                executed_as=bot,
+                context={'session': self, 'bot': bot},
+            )
+        except (ClientError, ProxyError, asyncio.TimeoutError, OSError) as e:
+            raise NetworkError(method=method) from e
 
         start_time = time.time()
         response_obj = await method.to_obj(raw_response)

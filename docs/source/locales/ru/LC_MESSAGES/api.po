@@ -1612,6 +1612,10 @@ msgid ""
 msgstr ""
 "Результат :meth:`~funpaybotengine.methods.FunPayMethod.transform_result`."
 
+#: funpaybotengine.methods.base.FunPayMethod.to_obj:6 of
+msgid "If the response cannot be converted."
+msgstr "Если ответ не удалось преобразовать."
+
 #: funpaybotengine.methods.base.FunPayMethod.get_full_context:1 of
 msgid "Get the full validation context for the result object."
 msgstr "Возвращает полный контекст валидации для итогового объекта."
@@ -2041,11 +2045,11 @@ msgstr "Базовый класс для методов нового API FunPay.
 #: funpaybotengine.methods.new_api.base.FunPayNewApiMethod:3 of
 msgid ""
 "It raises "
-":class:`~funpaybotengine.exceptions.session_exceptions.NewApiRequestError` "
+":class:`~funpaybotengine.exceptions.session_errors.NewApiRequestError` "
 "if the response status is not ``SUCCESS`` or the response has no data."
 msgstr ""
 "Вызывает "
-":class:`~funpaybotengine.exceptions.session_exceptions.NewApiRequestError`, "
+":class:`~funpaybotengine.exceptions.session_errors.NewApiRequestError`, "
 "если статус ответа не ``SUCCESS`` или в ответе нет данных."
 
 #: funpaybotengine.methods.new_api.base.FunPayNewApiMethod.parse_result:1 of

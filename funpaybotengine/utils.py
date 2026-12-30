@@ -17,6 +17,7 @@ from funpaybotengine.exceptions import (
     EmptyMessageError,
     TooManyLinesError,
     MessageTextTooLongError,
+    MessageWordTooLongError,
 )
 
 
@@ -34,6 +35,7 @@ def check_message_text(message_text: str, /) -> None:
     tags (e.g. the ones added by :func:`enforce_message_text_whitespaces`) included.
 
         - Max message length: 2000 UTF-16 code units (an emoji counts as 2).
+        - Max word length: 160 UTF-16 code units. Words are separated by whitespaces.
         - Max lines amount: 20.
 
     If it doesn't, raises an exception.
@@ -41,6 +43,7 @@ def check_message_text(message_text: str, /) -> None:
     :param message_text: The message text as sent.
     """
     max_message_len = 2000
+    max_word_len = 160
     max_lines = 20
 
     if not message_text:
@@ -48,6 +51,9 @@ def check_message_text(message_text: str, /) -> None:
 
     if len(message_text.encode('utf-16-le')) // 2 > max_message_len:
         raise MessageTextTooLongError(message_text=message_text)
+
+    if any(len(i.encode('utf-16-le')) // 2 > max_word_len for i in message_text.split()):
+        raise MessageWordTooLongError(message_text=message_text)
 
     if message_text.count('\n') + 1 > max_lines:
         raise TooManyLinesError(message_text=message_text)

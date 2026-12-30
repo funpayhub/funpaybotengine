@@ -7,6 +7,18 @@ from types import SimpleNamespace
 import pytest
 from funpaybotengine import Bot
 from funpaybotengine.types import OrderType, OrderStatus
+from funpaybotengine.methods import RunnerRequest
+from funpaybotengine.exceptions import (
+    NetworkError,
+    NotFoundError,
+    ForbiddenError,
+    BadRequestError,
+    FunPayServerError,
+    NewApiRequestError,
+    InvalidResponseError,
+    UnauthenticatedError,
+    RateLimitExceededError,
+)
 from funpaybotengine.types.chat import PrivateChatPreview
 from funpaybotengine.dispatching import Router, Dispatcher, FinalOrderStatusFilter
 from funpaybotengine.runner.config import RunnerConfig, BackoffConfig
@@ -15,14 +27,6 @@ from funpaybotengine.types.new_api import FeedEvent, OrderInfo, FeedEventsBatch
 from funpaybotengine.types.messages import Message, MessageMeta, MessageType
 from funpaybotengine.dispatching.events import builtin_events as e
 from funpaybotengine.runner.event_collector import EventCollector
-from funpaybotengine.exceptions.session_exceptions import (
-    NotFoundError,
-    ForbiddenError,
-    BadRequestError,
-    FunPayServerError,
-    NewApiRequestError,
-    RateLimitExceededError,
-)
 
 
 ME, OTHER, CHAT = 1, 2, 5
@@ -68,8 +72,13 @@ class FakeBot(Bot):
         self.runner_tags: list[str] = []
         self.runner_errors: list[Exception | None] = []
         self.has_chats = True
+        self.is_authenticated = True
 
-    async def runner_request(self, objects_to_request: Any, *_: Any, **__: Any) -> Any:
+    async def make_request(self, method: Any, *_: Any, **__: Any) -> Any:
+        assert isinstance(method, RunnerRequest)
+        return SimpleNamespace(response_obj=self.get_updates(method.objects_to_request))
+
+    def get_updates(self, objects_to_request: Any) -> Any:
         error = self.runner_errors.pop(0) if self.runner_errors else None
         if error is not None:
             raise error
@@ -82,7 +91,7 @@ class FakeBot(Bot):
             feed = {'type': 'events', 'id': ME, 'tag': feed_tag, 'data': self.feed_available}
             return SimpleNamespace(
                 timestamp=100,
-                orders_counters=SimpleNamespace(data=True),
+                orders_counters=SimpleNamespace(data=self.is_authenticated),
                 chat_bookmarks=SimpleNamespace(tag='tag', data=data) if self.has_chats else None,
                 unknown_objects=(feed,) if feed_tag != self.runner_tags[-1] else None,
             )
@@ -190,7 +199,9 @@ def http_error(cls: type[Exception]) -> Exception:
 
 
 def new_api_error() -> Exception:
-    return NewApiRequestError(cast(Any, SimpleNamespace(path='api')), 'ERROR', {})
+    return NewApiRequestError(
+        cast(Any, SimpleNamespace(path='api')), cast(Any, SimpleNamespace()), 'ERROR'
+    )
 
 
 @pytest.fixture
@@ -344,6 +355,7 @@ def test_expired_cursor_does_not_stop_the_feed(bot: FakeBot) -> None:
         http_error(ForbiddenError),
         http_error(BadRequestError),
         new_api_error(),
+        InvalidResponseError(*cast(Any, [SimpleNamespace(path='api'), SimpleNamespace()])),
     ],
 )
 def test_permanent_feed_error_does_not_block_messages(bot: FakeBot, error: Exception) -> None:
@@ -397,7 +409,7 @@ def test_bad_request_does_not_block_events(bot: FakeBot) -> None:
     assert events[2]._order_info is None
 
 
-@pytest.mark.parametrize('error', [RateLimitExceededError, FunPayServerError])
+@pytest.mark.parametrize('error', [RateLimitExceededError, FunPayServerError, NetworkError])
 @pytest.mark.parametrize('source', ['orders', 'feed'])
 def test_events_are_collected_again_after_temporary_error(
     bot: FakeBot, error: type[Exception], source: str
@@ -480,6 +492,22 @@ def test_order_events_are_not_lost_during_failed_startup(bot: FakeBot) -> None:
         return result
 
     assert asyncio.run(inner()) == 'S1'
+
+
+@pytest.mark.parametrize('source', ['runner', 'status', 'feed'])
+def test_login_errors_follow_the_policy(bot: FakeBot, source: str) -> None:
+    async def inner() -> list[Any]:
+        login_error = UnauthenticatedError(cast(Any, SimpleNamespace(path='api')))
+        if source == 'runner':
+            bot.is_authenticated = False
+        elif source == 'status':
+            bot.runner_errors = [login_error]
+        else:
+            bot.feed_errors = [login_error]
+        config = RunnerConfig(on_unauthenticated_error_policy='stop')
+        return [event async for event, _ in Runner(bot, config=config).listen()]
+
+    assert asyncio.run(asyncio.wait_for(inner(), timeout=3)) == []
 
 
 def test_order_info_is_fetched_lazily_if_missing(bot: FakeBot) -> None:

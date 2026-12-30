@@ -11,7 +11,7 @@ from funpayparsers.parsers import OfferFieldsParser
 from funpaybotengine.methods.base import FunPayJsonMethod
 from funpaybotengine.types.offers import OfferFields
 from funpaybotengine.client.session import HTTPMethod, RawResponse
-from funpaybotengine.exceptions.method_exceptions import InvalidOfferFieldsError
+from funpaybotengine.exceptions.action_errors import InvalidOfferFieldsError
 
 
 class SaveOfferFields(FunPayJsonMethod[bool]):
@@ -21,7 +21,7 @@ class SaveOfferFields(FunPayJsonMethod[bool]):
     :param offer_fields: :class:`~funpaybotengine.types.offers.OfferFields` object with the
         fields to save.
     :return: ``True``.
-    :raises ~funpaybotengine.exceptions.method_exceptions.InvalidOfferFieldsError: If FunPay
+    :raises ~funpaybotengine.exceptions.action_errors.InvalidOfferFieldsError: If FunPay
         does not accept the fields.
     """
 

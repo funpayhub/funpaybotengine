@@ -18,7 +18,7 @@ class FunPayNewApiMethod(FunPayJsonMethod[MethodR], Generic[MethodR], ABC):
     """
     Base class for methods of the new FunPay API.
 
-    It raises :class:`~funpaybotengine.exceptions.session_exceptions.NewApiRequestError` if the
+    It raises :class:`~funpaybotengine.exceptions.session_errors.NewApiRequestError` if the
     response status is not ``SUCCESS`` or the response has no data.
     """
 
@@ -29,11 +29,11 @@ class FunPayNewApiMethod(FunPayJsonMethod[MethodR], Generic[MethodR], ABC):
         :param response: :class:`~funpaybotengine.client.session.base.RawResponse` object.
         :return: Decoded data of the response.
         :raises json.JSONDecodeError: If the response is not valid JSON.
-        :raises ~funpaybotengine.exceptions.session_exceptions.NewApiRequestError: If the
+        :raises ~funpaybotengine.exceptions.session_errors.NewApiRequestError: If the
             response status is not ``SUCCESS`` or the response has no data.
         """
         result = await super().parse_result(response)
         status = result.get('status') if isinstance(result, dict) else None
         if status != 'SUCCESS' or 'data' not in result:
-            raise NewApiRequestError(method=self, status=status, response=result)
+            raise NewApiRequestError(method=self, response=response, status=status)
         return result['data']

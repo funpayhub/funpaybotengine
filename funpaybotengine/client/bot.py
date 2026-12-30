@@ -80,9 +80,10 @@ from funpaybotengine.methods import (
     GetTelegramConnectURL,
 )
 from funpaybotengine.exceptions import (
-    UserBannedError,
+    BannedError,
+    AnonymousBotError,
+    UnauthenticatedError,
     BotNotInitializedError,
-    BotUnauthenticatedError,
 )
 from funpaybotengine.types.enums import OrderStatus, NoticeChannel, SubcategoryType
 from funpaybotengine.types.pages import (
@@ -123,8 +124,8 @@ from funpaybotengine.methods.new_api import GetEvents, GetOrders, GetAccount, Ge
 from funpaybotengine.storage.inmemory import InMemoryStorage
 from funpaybotengine.client.session.base import Response
 from funpaybotengine.client.default_hooks import force_locale_hook
-from funpaybotengine.exceptions.runner_exceptions import RunnerRequestError
-from funpaybotengine.exceptions.session_exceptions import (
+from funpaybotengine.exceptions.action_errors import RunnerActionError
+from funpaybotengine.exceptions.session_errors import (
     FunPayServerError,
     UnexpectedHTTPStatusError,
 )
@@ -352,7 +353,7 @@ class Bot:
             execute, such as :class:`~funpaybotengine.types.requests.runner.SendMessageAction`.
             If ``False``, no action is executed. Defaults to ``False``.
         :return: :class:`~funpaybotengine.types.updates.RunnerResponse` object.
-        :raises ~funpaybotengine.exceptions.runner_exceptions.RunnerRequestError: If the action
+        :raises ~funpaybotengine.exceptions.action_errors.RunnerActionError: If the action
             fails.
         """
         return (
@@ -507,9 +508,9 @@ class Bot:
             r = await RunnerRequest(objects_to_request=obj, action=action).execute(self)
             result = r.response_obj
         except BaseException as e:
-            if isinstance(e, RunnerRequestError | UnexpectedHTTPStatusError) and not isinstance(
-                e, FunPayServerError
-            ):
+            if isinstance(
+                e, RunnerActionError | UnexpectedHTTPStatusError | UnauthenticatedError
+            ) and not isinstance(e, FunPayServerError):
                 with suppress(ValueError):
                     self._pending_sends.remove(pending)
             else:
@@ -586,7 +587,7 @@ class Bot:
 
         :param order_id: Order ID.
         :return: ``True``.
-        :raises ~funpaybotengine.exceptions.action_exceptions.RefundError: If the order is not
+        :raises ~funpaybotengine.exceptions.action_errors.RefundError: If the order is not
             refunded.
         """
         return (await Refund(order_id=order_id).execute(self)).response_obj
@@ -626,7 +627,7 @@ class Bot:
         :param offer_fields: :class:`~funpaybotengine.types.offers.OfferFields` object with the
             fields to save.
         :return: ``True``.
-        :raises ~funpaybotengine.exceptions.method_exceptions.InvalidOfferFieldsError: If
+        :raises ~funpaybotengine.exceptions.action_errors.InvalidOfferFieldsError: If
             FunPay does not accept the fields.
         """
         return (await SaveOfferFields(offer_fields=offer_fields).execute(self)).response_obj
@@ -1372,9 +1373,7 @@ class Bot:
         skip_session_cookies: bool = False,
     ) -> Response[R]:
         if not method.allow_anonymous and self.anonymous:
-            raise RuntimeError(
-                f"Method '{method.__class__.__name__}' cannot be executed anonymously.",
-            )
+            raise AnonymousBotError(method)
 
         if not skip_update and (
             not self.initialized or time.time() - self.session_updated_at >= 1200
@@ -1396,10 +1395,10 @@ class Bot:
 
         if isinstance(result.response_obj, FunPayPage):
             if self._golden_key and not result.response_obj.header.avatar_url:
-                raise BotUnauthenticatedError()
+                raise UnauthenticatedError(method)
 
         if (method.path != 'account/blocked') and ('account/blocked' in result.url):
-            raise UserBannedError()
+            raise BannedError(method)
 
         if 'PHPSESSID' in result.cookies and not skip_update:
             self._phpsessid = result.cookies['PHPSESSID']

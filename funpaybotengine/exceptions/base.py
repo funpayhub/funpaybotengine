@@ -7,5 +7,7 @@ __all__ = ('FunPayBotEngineError',)
 
 
 class FunPayBotEngineError(Exception):
+    """Base class for all errors of funpaybotengine."""
+
     def __init__(self, *args: Any) -> None:
         super().__init__(*args)

@@ -54,7 +54,8 @@ class RunnerConfig:
 
     on_unauthenticated_error_policy: Literal['ignore', 'event', 'stop'] = 'ignore'
     """
-    What to do when an `BotUnauthenticatedError` occurred during fetching updates process?
+    What to do when an :class:`~funpaybotengine.exceptions.account_errors.UnauthenticatedError`
+    occurred during fetching updates process?
     
     - ``ignore``: ignore the error and continue fetching updates.
     - ``event``: yield an error event and continue fetching updates.

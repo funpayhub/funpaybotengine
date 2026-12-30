@@ -12,7 +12,7 @@ from funpayparsers.parsers import UpdatesParser
 from funpayparsers.types.updates import RunnerResponse as PRunnerResponse
 
 from funpaybotengine.types import RunnerResponse
-from funpaybotengine.exceptions import RunnerRequestError
+from funpaybotengine.exceptions import RunnerActionError
 from funpaybotengine.methods.base import FunPayMethod
 from funpaybotengine.types.requests import Action, RequestableObject
 from funpaybotengine.client.session.http_methods import HTTPMethod
@@ -49,7 +49,7 @@ class RunnerRequest(FunPayMethod[RunnerResponse]):
         such as :class:`~funpaybotengine.types.requests.runner.SendMessageAction`. If
         ``False``, no action is executed. Defaults to ``False``.
     :return: :class:`~funpaybotengine.types.updates.RunnerResponse` object.
-    :raises ~funpaybotengine.exceptions.runner_exceptions.RunnerRequestError: If the action
+    :raises ~funpaybotengine.exceptions.action_errors.RunnerActionError: If the action
         fails.
     """
 
@@ -72,5 +72,5 @@ class RunnerRequest(FunPayMethod[RunnerResponse]):
     ) -> RunnerResponse:
         result: RunnerResponse = await super().transform_result(parsing_result, response)
         if result.response and result.response.error:
-            raise RunnerRequestError(result)
+            raise RunnerActionError(result)
         return result

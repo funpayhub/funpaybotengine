@@ -11,9 +11,11 @@ from http import HTTPStatus
 from email.utils import parsedate_to_datetime
 from collections.abc import Callable, Sequence, Awaitable
 
-from pydantic import BaseModel, ConfigDict
+from pydantic import BaseModel, ConfigDict, ValidationError
+from funpayparsers.exceptions import ParsingError
 from funpayparsers.parsers.base import ParsingOptions, FunPayObjectParser
 
+from funpaybotengine.exceptions import InvalidResponseError
 from funpaybotengine.types.enums import Language
 from funpaybotengine.client.session.http_methods import HTTPMethod
 
@@ -236,9 +238,14 @@ class FunPayMethod(BaseModel, Generic[MethodR], ABC):
 
         :param response: :class:`~funpaybotengine.client.session.base.RawResponse` object.
         :return: Result of :meth:`~funpaybotengine.methods.FunPayMethod.transform_result`.
+        :raises ~funpaybotengine.exceptions.session_errors.InvalidResponseError: If the
+            response cannot be converted.
         """
-        parsing_result = await self.parse_result(response)
-        return await self.transform_result(parsing_result, response)
+        try:
+            parsing_result = await self.parse_result(response)
+            return await self.transform_result(parsing_result, response)
+        except (json.JSONDecodeError, ParsingError, ValidationError) as e:
+            raise InvalidResponseError(method=self, response=response) from e
 
     async def get_full_context(
         self,
