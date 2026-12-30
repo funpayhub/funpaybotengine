@@ -1,13 +1,10 @@
 /* main page contributors */
-section:has(> .sphinx-contributors) > h1 {
+.yue p.rubric:has(+ .sphinx-contributors) {
   margin: 3.5rem 0 0;
   font-size: 1.5em;
+  font-weight: 800;
+  line-height: 1.11111;
   text-align: center;
-}
-
-/* keeps the hidden link sign from moving the heading off center */
-section:has(> .sphinx-contributors) > h1 > .headerlink {
-  position: absolute;
 }
 
 .sphinx-contributors--avatars.sphinx-contributors .sphinx-contributors_list {

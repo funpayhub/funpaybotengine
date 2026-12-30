@@ -1,3 +1,5 @@
+.. title:: funpaybotengine
+
 .. image:: _static/title-dark.svg
    :class: dark-only
    :align: center
@@ -94,8 +96,7 @@
 
          API
 
-Ваще крутые
------------
+.. rubric:: Ваще крутые
 
 .. contributors:: funpayhub/funpaybotengine
    :avatars:
