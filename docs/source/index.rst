@@ -1,5 +1,7 @@
-funpaybotengine
-===============
+.. image:: _static/title-dark.svg
+   :align: center
+   :width: 50%
+   :alt: funpaybotengine
 
 .. rst-class:: lead
 
