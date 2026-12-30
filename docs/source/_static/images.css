@@ -1,0 +1,14 @@
+/* A wide picture has a narrow version for places where the text column is too small for it: phones and small tablets. */
+.narrow-only {
+  display: none;
+}
+
+@media (max-width: 640px), (min-width: 768px) and (max-width: 900px) {
+  .wide-only {
+    display: none;
+  }
+
+  .narrow-only {
+    display: block;
+  }
+}

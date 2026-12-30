@@ -25,7 +25,7 @@ language = 'ru'
 # https://www.sphinx-doc.org/en/master/usage/configuration.html#options-for-html-output
 
 html_static_path = ['_static']
-html_css_files = ['signatures.css', 'colors.css']
+html_css_files = ['signatures.css', 'colors.css', 'images.css']
 html_title = f'{project} {release}'
 html_js_files = ['/titlebar.js']
 

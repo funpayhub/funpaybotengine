@@ -48,13 +48,13 @@
    :class: dark-only
    :align: center
    :width: 420px
-   :alt: Фильтр стоит между менеджером on_new_message и хендлером print_help. Сообщение «Привет!» не доходит до print_help, но доходит до print_message.
+   :alt: Анимация: фильтр стоит между менеджером on_new_message и хендлером print_help. Сообщение «Привет!» не доходит до print_help, но доходит до print_message.
 
 .. image:: _static/filter-handler-light.svg
    :class: light-only
    :align: center
    :width: 420px
-   :alt: Фильтр стоит между менеджером on_new_message и хендлером print_help. Сообщение «Привет!» не доходит до print_help, но доходит до print_message.
+   :alt: Анимация: фильтр стоит между менеджером on_new_message и хендлером print_help. Сообщение «Привет!» не доходит до print_help, но доходит до print_message.
 
 .. _manager_filters:
 
@@ -98,13 +98,13 @@
    :class: dark-only
    :align: center
    :width: 420px
-   :alt: Фильтр стоит между роутером и менеджером on_new_message. Новый отзыв не доходит до всех хендлеров этого менеджера.
+   :alt: Анимация: фильтр стоит между роутером и менеджером on_new_message. Новый отзыв не доходит до всех хендлеров этого менеджера.
 
 .. image:: _static/filter-manager-light.svg
    :class: light-only
    :align: center
    :width: 420px
-   :alt: Фильтр стоит между роутером и менеджером on_new_message. Новый отзыв не доходит до всех хендлеров этого менеджера.
+   :alt: Анимация: фильтр стоит между роутером и менеджером on_new_message. Новый отзыв не доходит до всех хендлеров этого менеджера.
 
 .. warning::
 
@@ -116,8 +116,8 @@
 Фильтры роутеров
 ----------------
 
-Фильтр можно поставить и на весь :ref:`роутер <api_router>`. Если событие его не пройдёт, его не получат ни менеджеры этого роутера, ни вложенные в
-него роутеры. Фильтром здесь служит обычная функция (см. :ref:`custom_filters`):
+Фильтр можно поставить и на весь :doc:`роутер <routers>`. Если событие его не пройдёт, его не получат ни менеджеры этого роутера, ни
+:ref:`вложенные в него роутеры <nested_routers>`. Фильтром здесь служит обычная функция (см. :ref:`custom_filters`):
 
 .. code-block:: python
 
@@ -160,13 +160,13 @@
    :class: dark-only
    :align: center
    :width: 420px
-   :alt: Фильтр стоит перед вложенным роутером admin_router. Сообщение от Ivan не доходит до всего, что находится внутри этого роутера, но доходит до print_message.
+   :alt: Анимация: фильтр стоит перед вложенным роутером admin_router. Сообщение от Ivan не доходит до всего, что находится внутри этого роутера, но доходит до print_message.
 
 .. image:: _static/filter-router-light.svg
    :class: light-only
    :align: center
    :width: 420px
-   :alt: Фильтр стоит перед вложенным роутером admin_router. Сообщение от Ivan не доходит до всего, что находится внутри этого роутера, но доходит до print_message.
+   :alt: Анимация: фильтр стоит перед вложенным роутером admin_router. Сообщение от Ivan не доходит до всего, что находится внутри этого роутера, но доходит до print_message.
 
 .. warning::
 

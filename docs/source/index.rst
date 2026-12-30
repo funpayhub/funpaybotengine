@@ -103,6 +103,7 @@
    installation
    getting_started
    handlers
+   routers
    filters
 
 
