@@ -37,8 +37,6 @@
   </b>
 </p>
 
-<h2 align="center">Почему funpaybotengine?</h2>
-
 <table>
   <tr>
     <td width="50%" valign="top">
