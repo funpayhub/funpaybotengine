@@ -32,24 +32,6 @@ class RunnerConfig:
     Defaults to ``4.0``.
     """
 
-    discover_sales: bool = True
-    """
-    Whether to fetch info about sales mentioned in new messages.
-
-    If ``False``, sale and sale review events are created without order info,
-    and "reopened" and "partially refunded" messages are not recognized as sale events,
-    because it is impossible to distinguish sales from purchases by these messages alone.
-    """
-
-    discover_purchases: bool = True
-    """
-    Whether to fetch info about purchases mentioned in new messages.
-
-    If ``False``, purchase and purchase review events are created without order info,
-    and "reopened" and "partially refunded" messages are not recognized as purchase events,
-    because it is impossible to distinguish sales from purchases by these messages alone.
-    """
-
     keep_unread: bool = False
     """
     Whether to preserve the unread status of chats when getting updates.

@@ -6,6 +6,7 @@ __all__ = [
     'ChatChanged',
     'NewMessage',
     'OrderRelatedEvent',
+    'OrderEvent',
     'NewSale',
     'SaleStatusChanged',
     'SaleClosed',
@@ -31,14 +32,15 @@ __all__ = [
 ]
 
 from typing import Any
+from abc import abstractmethod
 
 from pydantic import PrivateAttr
 
 from funpaybotengine.types.chat import PrivateChatPreview
-from funpaybotengine.types.new_api import OrderInfo
+from funpaybotengine.types.new_api import FeedEvent, OrderInfo
 from funpaybotengine.types.messages import Message
 
-from .base import RunnerEvent, BotEngineEvent
+from .base import EventObject, RunnerEvent, BotEngineEvent
 
 
 class NewEventsPack(BotEngineEvent[int], event_name='new_events_pack'): ...
@@ -64,8 +66,16 @@ class NewMessage(RunnerEvent[Message], event_name='new_message'):
         return super().context_injection() | {'message': self.message}
 
 
-class OrderRelatedEvent(NewMessage, event_name='__order_related_event__'):
+class OrderRelatedEvent(RunnerEvent[EventObject], event_name='__order_related_event__'):
+    """Base class for all events that are related to an order."""
+
     _order_info: OrderInfo | None = PrivateAttr(default=None)
+
+    @property
+    @abstractmethod
+    def order_id(self) -> str:
+        """ID of the related order."""
+        ...
 
     async def get_order_info(self, update: bool = False) -> OrderInfo:
         """
@@ -76,17 +86,31 @@ class OrderRelatedEvent(NewMessage, event_name='__order_related_event__'):
         :param update: Whether to fetch order info again, even if it is already fetched.
         """
         if self._order_info is None or update:
-            order_id = self.object.meta.order_id or ''
-            orders = await self.get_bound_bot().new_api_get_orders(order_id)
-            self._order_info = orders[order_id]
+            orders = await self.get_bound_bot().new_api_get_orders(self.order_id)
+            self._order_info = orders[self.order_id]
 
         return self._order_info
 
 
-class SaleEvent(OrderRelatedEvent, event_name='__sale_event__'): ...
+class OrderEvent(OrderRelatedEvent[FeedEvent], event_name='__order_event__'):
+    """Base class for sale and purchase events. They come from the event feed."""
+
+    @property
+    def feed_event(self) -> FeedEvent:
+        return self.object
+
+    @property
+    def order_id(self) -> str:
+        return self.object.order.order_uid if self.object.order else ''
+
+    def context_injection(self) -> dict[str, Any]:
+        return super().context_injection() | {'feed_event': self.feed_event}
 
 
-class PurchaseEvent(OrderRelatedEvent, event_name='__purchase_event__'): ...
+class SaleEvent(OrderEvent, event_name='__sale_event__'): ...
+
+
+class PurchaseEvent(OrderEvent, event_name='__purchase_event__'): ...
 
 
 class NewSale(SaleEvent, event_name='new_sale'): ...
@@ -133,7 +157,12 @@ class PurchasePartiallyRefunded(
 class PurchaseReopened(PurchaseStatusChanged, event_name='purchase_reopened'): ...
 
 
-class ReviewEvent(OrderRelatedEvent, event_name='__review_event__'): ...
+class ReviewEvent(NewMessage, OrderRelatedEvent[Message], event_name='__review_event__'):
+    """Base class for review events. They come from chat messages."""
+
+    @property
+    def order_id(self) -> str:
+        return self.object.meta.order_id or ''
 
 
 class NewReview(ReviewEvent, event_name='new_review'): ...

@@ -6,24 +6,23 @@ __all__ = ('FinalOrderStatusFilter',)
 
 from typing import TYPE_CHECKING, Any
 
-from funpaybotengine.types.enums import MessageType, OrderStatus
-from funpaybotengine.dispatching.events.builtin_events import NewMessage
+from funpaybotengine.types.enums import OrderStatus
+from funpaybotengine.dispatching.events.builtin_events import OrderEvent
 
 from .base import Filter
 
 
 if TYPE_CHECKING:
-    from funpaybotengine.dispatching.events.base import Event
-    from funpaybotengine.dispatching.events.builtin_events import OrderEvent
+    from funpaybotengine.runner.runner import EventsPack
+    from funpaybotengine.dispatching.events.builtin_events import OrderRelatedEvent
 
 
-_message_type_to_order_status_mapping = {
-    MessageType.NEW_ORDER: OrderStatus.PAID,
-    MessageType.ORDER_CLOSED: OrderStatus.COMPLETED,
-    MessageType.ORDER_CLOSED_BY_ADMIN: OrderStatus.COMPLETED,
-    MessageType.ORDER_REFUNDED: OrderStatus.REFUNDED,
-    MessageType.ORDER_PARTIALLY_REFUNDED: OrderStatus.REFUNDED,
-    MessageType.ORDER_REOPENED: OrderStatus.PAID,
+_feed_event_type_to_order_status_mapping = {
+    'order.paid': OrderStatus.PAID,
+    'order.closed': OrderStatus.COMPLETED,
+    'order.refunded': OrderStatus.REFUNDED,
+    'order.partially_refunded': OrderStatus.REFUNDED,
+    'order.reopened': OrderStatus.PAID,
 }
 
 
@@ -32,26 +31,11 @@ class FinalOrderStatusFilter(Filter):
         super().__init__()
         self.order_status = status
 
-    async def __call__(self, event: OrderEvent, events_pack: list[Event[Any]]) -> bool:
-        order_id = event.object.meta.order_id
-        if not order_id:
-            return False
-
+    async def __call__(self, event: OrderRelatedEvent[Any], events_pack: EventsPack) -> bool:
         curr_status: OrderStatus | None = None
 
-        for i in events_pack:
-            if not isinstance(i, NewMessage):
-                continue
+        for i in events_pack.events:
+            if isinstance(i, OrderEvent) and i.order_id == event.order_id:
+                curr_status = _feed_event_type_to_order_status_mapping.get(i.feed_event.type)
 
-            if i.object.meta.type not in _message_type_to_order_status_mapping:
-                continue
-
-            if i.object.meta.order_id != order_id:
-                continue
-
-            curr_status = _message_type_to_order_status_mapping[i.object.meta.type]
-
-        if curr_status is None:
-            return False
-
-        return curr_status == self.order_status
+        return curr_status is not None and curr_status == self.order_status

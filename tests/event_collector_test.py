@@ -6,16 +6,21 @@ from types import SimpleNamespace
 
 import pytest
 from funpaybotengine import Bot
-from funpaybotengine.types import OrderType
+from funpaybotengine.types import OrderType, OrderStatus
 from funpaybotengine.types.chat import PrivateChatPreview
-from funpaybotengine.runner.config import RunnerConfig
-from funpaybotengine.types.new_api import OrderInfo
+from funpaybotengine.dispatching import Router, Dispatcher, FinalOrderStatusFilter
+from funpaybotengine.runner.config import RunnerConfig, BackoffConfig
+from funpaybotengine.runner.runner import Runner, EventsPack
+from funpaybotengine.types.new_api import FeedEvent, OrderInfo, FeedEventsBatch
 from funpaybotengine.types.messages import Message, MessageMeta, MessageType
 from funpaybotengine.dispatching.events import builtin_events as e
 from funpaybotengine.runner.event_collector import EventCollector
 from funpaybotengine.exceptions.session_exceptions import (
+    NotFoundError,
+    ForbiddenError,
     BadRequestError,
     FunPayServerError,
+    NewApiRequestError,
     RateLimitExceededError,
 )
 
@@ -54,15 +59,32 @@ class FakeBot(Bot):
         self.messages: list[Message] = []
         self.order_requests: list[tuple[str, ...]] = []
         self.orders_error: Exception | None = None
+        self.feed: list[FeedEvent] = []
+        self.feed_page_size = 100
+        self.feed_available = True
+        self.feed_requests: list[str | None] = []
+        self.feed_errors: list[Exception | None] = []
+        self.feed_expired = False
+        self.runner_tags: list[str] = []
+        self.runner_errors: list[Exception | None] = []
+        self.has_chats = True
 
     async def runner_request(self, objects_to_request: Any, *_: Any, **__: Any) -> Any:
-        if len(objects_to_request) == 2:  # chat bookmarks + orders counters
+        error = self.runner_errors.pop(0) if self.runner_errors else None
+        if error is not None:
+            raise error
+
+        if len(objects_to_request) == 3:  # chat bookmarks + orders counters + events
+            self.runner_tags.append(objects_to_request[2].runner_tag)
             last_id = max((m.id for m in self.messages), default=10)
             data = SimpleNamespace(chat_previews=[chat_preview(last_id)])
+            feed_tag = f'feed{len(self.feed)}'
+            feed = {'type': 'events', 'id': ME, 'tag': feed_tag, 'data': self.feed_available}
             return SimpleNamespace(
                 timestamp=100,
                 orders_counters=SimpleNamespace(data=True),
-                chat_bookmarks=SimpleNamespace(tag='tag', data=data),
+                chat_bookmarks=SimpleNamespace(tag='tag', data=data) if self.has_chats else None,
+                unknown_objects=(feed,) if feed_tag != self.runner_tags[-1] else None,
             )
 
         node = SimpleNamespace(node=SimpleNamespace(id=CHAT), messages=self.messages)
@@ -79,6 +101,21 @@ class FakeBot(Bot):
             for i in order_ids
             if i[0] in roles
         }
+
+    async def new_api_get_events(self, after: str | None = None) -> FeedEventsBatch:
+        self.feed_requests.append(after)
+        error = self.feed_errors.pop(0) if self.feed_errors else None
+        if error is not None:
+            raise error
+
+        start = len(self.feed) if after is None else int(after)
+        end = min(start + self.feed_page_size, len(self.feed))
+        return FeedEventsBatch(
+            events=tuple(self.feed[start:end]),
+            next_cursor=str(end),
+            has_more=end < len(self.feed),
+            cursor_expired=self.feed_expired,
+        )
 
     async def get_sales(self, *_: Any, **__: Any) -> Any:
         raise AssertionError('Sales page must not be requested.')
@@ -109,30 +146,51 @@ def message(id: int, type: MessageType, order_id: str | None = None, **meta: Any
     )
 
 
-def new_sale(id: int, order_id: str) -> Message:
-    return message(id, MessageType.NEW_ORDER, order_id, buyer_id=OTHER)
+def feed_event(type: str, order_id: str | None) -> FeedEvent:
+    """Orders starting with `S` are sales, with `P` - purchases."""
+    return FeedEvent.model_validate(
+        {
+            'cursor': '0',
+            'type': type,
+            'created_at': '2026-12-30T07:58:51Z',
+            'order': order_id
+            and {'order_uid': order_id, 'role': 'buyer' if order_id[0] == 'P' else 'seller'},
+        }
+    )
 
 
-def new_purchase(id: int, order_id: str) -> Message:
-    return message(id, MessageType.NEW_ORDER, order_id, buyer_id=ME)
+def paid(order_id: str) -> FeedEvent:
+    return feed_event('order.paid', order_id)
 
 
-def reopened(id: int, order_id: str) -> Message:
-    return message(id, MessageType.ORDER_REOPENED, order_id)
+def review(id: int, order_id: str) -> Message:
+    return message(id, MessageType.NEW_FEEDBACK, order_id)
 
 
-def collect(bot: FakeBot, *messages: Message, **config: Any) -> list[Any]:
+async def make_collector(bot: FakeBot, **config: Any) -> EventCollector:
+    collector = EventCollector(bot, RunnerConfig(**config))
+    await collector.init_feed()
+    await collector.session_storage.save_chat_previews(chat_preview(10))
+    bot.feed_requests.clear()
+    return collector
+
+
+def collect(bot: FakeBot, *items: Message | FeedEvent, **config: Any) -> list[Any]:
     async def inner() -> list[Any]:
-        collector = EventCollector(bot, RunnerConfig(**config))
-        await collector.session_storage.save_chat_previews(chat_preview(10))
-        bot.messages = list(messages)
+        collector = await make_collector(bot, **config)
+        bot.messages = [i for i in items if isinstance(i, Message)]
+        bot.feed = [i for i in items if isinstance(i, FeedEvent)]
         return await collector.get_events()
 
     return asyncio.run(inner())
 
 
 def http_error(cls: type[Exception]) -> Exception:
-    return cls(cast(Any, SimpleNamespace(url='api/orders/get', expected_status_codes=(200,))))
+    return cls(cast(Any, SimpleNamespace(path='api', expected_status_codes=(200,))))
+
+
+def new_api_error() -> Exception:
+    return NewApiRequestError(cast(Any, SimpleNamespace(path='api')), 'ERROR', {})
 
 
 @pytest.fixture
@@ -145,168 +203,352 @@ def bot() -> FakeBot:
     [
         [],
         [message(11, MessageType.NON_SYSTEM)],
+        [message(11, MessageType.NEW_ORDER, 'S1', buyer_id=OTHER)],
     ],
 )
-def test_no_order_messages_no_requests(bot: FakeBot, messages: list[Message]) -> None:
-    collect(bot, *messages)
+def test_no_order_events_no_order_requests(bot: FakeBot, messages: list[Message]) -> None:
+    events = collect(bot, *messages)
+
+    assert [type(i) for i in events[1:]] == [e.NewMessage] * len(messages)
     assert bot.order_requests == []
+
+
+@pytest.mark.parametrize(
+    ['type_', 'sale', 'purchase'],
+    [
+        ['order.paid', e.NewSale, e.NewPurchase],
+        ['order.closed', e.SaleClosed, e.PurchaseClosed],
+        ['order.refunded', e.SaleRefunded, e.PurchaseRefunded],
+        ['order.partially_refunded', e.SalePartiallyRefunded, e.PurchasePartiallyRefunded],
+        ['order.reopened', e.SaleReopened, e.PurchaseReopened],
+    ],
+)
+def test_feed_event_types(
+    bot: FakeBot, type_: str, sale: type[e.OrderEvent], purchase: type[e.OrderEvent]
+) -> None:
+    items = [feed_event(type_, 'S1'), feed_event(type_, 'P1')]
+    events = collect(bot, *items)
+
+    assert [type(i) for i in events] == [sale, purchase]
+    assert [i.object for i in events] == items
+    assert [i.order_id for i in events] == ['S1', 'P1']
+    assert all(i.tag == 'feed2' and i.bot is bot for i in events)
+    assert not any(isinstance(i, e.NewMessage) for i in events)
+
+
+@pytest.mark.parametrize(
+    ['type_', 'event_type'],
+    [
+        [MessageType.NEW_FEEDBACK, e.NewReview],
+        [MessageType.NEW_FEEDBACK_REPLY, e.NewReviewReply],
+        [MessageType.FEEDBACK_CHANGED, e.ReviewChanged],
+        [MessageType.FEEDBACK_REPLY_CHANGED, e.ReviewReplyChanged],
+        [MessageType.FEEDBACK_DELETED, e.ReviewDeleted],
+        [MessageType.FEEDBACK_REPLY_DELETED, e.ReviewReplyDeleted],
+    ],
+)
+@pytest.mark.parametrize('order_id', ['S1', None])
+def test_review_event_types(
+    bot: FakeBot, type_: MessageType, event_type: type[e.ReviewEvent], order_id: str | None
+) -> None:
+    events = collect(bot, message(11, type_, order_id))
+
+    assert [type(i) for i in events] == [e.ChatChanged, event_type]
+    assert bot.order_requests == ([(order_id,)] if order_id else [])
 
 
 def test_orders_are_resolved_with_single_request(bot: FakeBot) -> None:
     events = collect(
-        bot,
-        new_sale(11, 'S1'),
-        new_purchase(12, 'P1'),
-        reopened(13, 'S2'),
-        reopened(14, 'P2'),
-        reopened(15, 'S1'),
+        bot, paid('S1'), paid('P1'), feed_event('order.closed', 'S1'), review(11, 'S2')
     )
 
     assert [type(i) for i in events] == [
         e.ChatChanged,
+        e.NewReview,
         e.NewSale,
         e.NewPurchase,
-        e.SaleReopened,
-        e.PurchaseReopened,
-        e.SaleReopened,
+        e.SaleClosed,
     ]
-    assert bot.order_requests == [('S1', 'P1', 'S2', 'P2')]
+    assert [sorted(i) for i in bot.order_requests] == [['P1', 'S1', 'S2']]
 
     async def infos() -> list[OrderInfo]:
         return [await i.get_order_info() for i in events[1:]]
 
-    assert [i.order_uid for i in asyncio.run(infos())] == ['S1', 'P1', 'S2', 'P2', 'S1']
+    assert [i.order_uid for i in asyncio.run(infos())] == ['S2', 'S1', 'P1', 'S1']
     assert len(bot.order_requests) == 1
 
 
-def test_review_orders_are_resolved_with_order_messages(bot: FakeBot) -> None:
-    events = collect(
-        bot,
-        new_sale(11, 'S1'),
-        message(12, MessageType.NEW_FEEDBACK, 'S1', buyer_id=OTHER),
-        message(13, MessageType.NEW_FEEDBACK_REPLY, 'P1', seller_id=OTHER),
-    )
-
-    assert [type(i) for i in events[1:]] == [e.NewSale, e.NewReview, e.NewReviewReply]
-    assert bot.order_requests == [('S1', 'P1')]
-    assert [i._order_info.order_uid for i in events[1:]] == ['S1', 'S1', 'P1']
-
-
-def test_review_of_disabled_type_is_not_requested(bot: FakeBot) -> None:
-    events = collect(
-        bot,
-        message(11, MessageType.NEW_FEEDBACK, 'P1', buyer_id=ME),
-        message(12, MessageType.FEEDBACK_CHANGED, 'S1', buyer_id=OTHER),
-        discover_purchases=False,
-    )
-
-    assert bot.order_requests == [('S1',)]
-    assert [type(i) for i in events[1:]] == [e.NewReview, e.ReviewChanged]
-    assert events[1]._order_info is None
-
-
 def test_orders_are_requested_in_batches(bot: FakeBot) -> None:
-    events = collect(bot, *(new_sale(11 + i, f'S{i}') for i in range(23)))
+    events = collect(bot, *(paid(f'S{i}') for i in range(230)))
 
-    assert [len(i) for i in bot.order_requests] == [10, 10, 3]
-    assert all(i._order_info.order_uid == i.message.meta.order_id for i in events[1:])
+    assert [len(i) for i in bot.order_requests] == [100, 100, 30]
+    assert [i._order_info.order_uid for i in events] == [f'S{i}' for i in range(230)]
 
 
-def test_known_disabled_type_is_not_requested(bot: FakeBot) -> None:
+def test_unknown_feed_events_are_skipped(bot: FakeBot) -> None:
     events = collect(
-        bot,
-        new_purchase(11, 'P1'),
-        reopened(12, 'P1'),
-        new_sale(13, 'S1'),
-        discover_purchases=False,
+        bot, feed_event('order.new', 'S1'), feed_event('order.paid', None), paid('S2')
     )
 
-    assert bot.order_requests == [('S1',)]
-    assert [type(i) for i in events[1:]] == [e.NewPurchase, e.NewMessage, e.NewSale]
+    assert [type(i) for i in events] == [e.NewSale]
+    assert bot.order_requests == [('S2',)]
 
 
-def test_unknown_order_of_disabled_type_stays_message(bot: FakeBot) -> None:
-    events = collect(bot, reopened(11, 'P1'), reopened(12, 'S1'), discover_purchases=False)
+def test_feed_is_read_page_by_page(bot: FakeBot) -> None:
+    bot.feed_page_size = 2
+    events = collect(bot, *(paid(f'S{i}') for i in range(5)))
 
-    assert bot.order_requests == [('P1', 'S1')]
-    assert [type(i) for i in events[1:]] == [e.NewMessage, e.SaleReopened]
+    assert [i.order_id for i in events] == ['S0', 'S1', 'S2', 'S3', 'S4']
+    assert bot.feed_requests == ['0', '2', '4']
 
 
-def test_everything_disabled(bot: FakeBot) -> None:
-    events = collect(
-        bot,
-        new_sale(11, 'S1'),
-        reopened(12, 'S2'),
-        discover_sales=False,
-        discover_purchases=False,
-    )
+def test_feed_is_read_without_chats(bot: FakeBot) -> None:
+    bot.has_chats = False
+    assert [type(i) for i in collect(bot, paid('S1'))] == [e.NewSale]
 
-    assert bot.order_requests == []
-    assert [type(i) for i in events[1:]] == [e.NewSale, e.NewMessage]
+
+def test_only_new_feed_events_are_collected(bot: FakeBot) -> None:
+    async def inner() -> None:
+        bot.feed = [paid('S1')]  # happened before the start
+        collector = await make_collector(bot)
+        assert await collector.get_events() == []
+
+        bot.feed.append(paid('S2'))
+        assert [i.order_id for i in await collector.get_events()] == ['S2']
+
+        requests = len(bot.feed_requests)
+        assert await collector.get_events() == []
+        assert len(bot.feed_requests) == requests  # nothing new, so the feed is not read
+        assert bot.runner_tags == ['', 'feed1', 'feed2']
+
+    asyncio.run(inner())
+
+
+def test_unavailable_feed_is_not_read(bot: FakeBot) -> None:
+    bot.feed_available = False
+    events = collect(bot, paid('S1'), message(11, MessageType.NON_SYSTEM))
+
+    assert [type(i) for i in events] == [e.ChatChanged, e.NewMessage]
+    assert bot.feed_requests == []
+
+
+def test_expired_cursor_does_not_stop_the_feed(bot: FakeBot) -> None:
+    bot.feed_expired = True
+    assert [type(i) for i in collect(bot, paid('S1'))] == [e.NewSale]
+
+
+@pytest.mark.parametrize(
+    'error',
+    [
+        http_error(NotFoundError),
+        http_error(ForbiddenError),
+        http_error(BadRequestError),
+        new_api_error(),
+    ],
+)
+def test_permanent_feed_error_does_not_block_messages(bot: FakeBot, error: Exception) -> None:
+    async def inner() -> None:
+        collector = await make_collector(bot)
+        bot.feed_page_size = 1
+        bot.feed = [paid('S1'), paid('S2')]
+        bot.messages = [message(11, MessageType.NON_SYSTEM)]
+        bot.feed_errors = [None, error]
+
+        # What was read before the error is not lost.
+        events = await collector.get_events()
+        assert [type(i) for i in events] == [e.ChatChanged, e.NewMessage, e.NewSale]
+        assert await collector.get_events() == []
+
+        # The rest is collected when the feed changes.
+        bot.feed.append(paid('S3'))
+        assert [i.order_id for i in await collector.get_events()] == ['S2', 'S3']
+
+    asyncio.run(inner())
+
+
+@pytest.mark.parametrize('error', [NotFoundError, FunPayServerError])
+def test_feed_works_after_failed_init(bot: FakeBot, error: type[Exception]) -> None:
+    async def inner() -> None:
+        bot.feed_errors = [http_error(error)]
+        collector = await make_collector(bot)
+        assert collector.feed_cursor is None
+
+        assert await collector.get_events() == []
+        bot.feed.append(paid('S1'))
+        assert [i.order_id for i in await collector.get_events()] == ['S1']
+
+    asyncio.run(inner())
 
 
 def test_missing_order_does_not_break_others(bot: FakeBot) -> None:
-    events = collect(bot, reopened(11, 'X1'), reopened(12, 'S1'))
-    assert [type(i) for i in events[1:]] == [e.NewMessage, e.SaleReopened]
+    events = collect(bot, paid('X1'), paid('S1'))
+
+    assert [type(i) for i in events] == [e.NewSale, e.NewSale]
+    assert events[0]._order_info is None
+    assert events[1]._order_info.order_uid == 'S1'
 
 
 def test_bad_request_does_not_block_events(bot: FakeBot) -> None:
     bot.orders_error = http_error(BadRequestError)
-    events = collect(bot, new_sale(11, 'S1'), reopened(12, 'S2'))
+    events = collect(bot, paid('S1'), review(11, 'S2'))
 
     assert len(bot.order_requests) == 1
-    assert [type(i) for i in events[1:]] == [e.NewSale, e.NewMessage]
-    assert events[1]._order_info is None
+    assert [type(i) for i in events[1:]] == [e.NewReview, e.NewSale]
+    assert events[2]._order_info is None
 
 
 @pytest.mark.parametrize('error', [RateLimitExceededError, FunPayServerError])
+@pytest.mark.parametrize('source', ['orders', 'feed'])
 def test_events_are_collected_again_after_temporary_error(
-    bot: FakeBot, error: type[Exception]
+    bot: FakeBot, error: type[Exception], source: str
 ) -> None:
     async def inner() -> list[Any]:
-        collector = EventCollector(bot, RunnerConfig())
-        await collector.session_storage.save_chat_previews(chat_preview(10))
-        bot.messages = [new_sale(11, 'S1')]
+        collector = await make_collector(bot)
+        bot.messages = [message(11, MessageType.NON_SYSTEM)]
+        bot.feed = [paid('S1')]
 
-        bot.orders_error = http_error(error)
+        if source == 'orders':
+            bot.orders_error = http_error(error)
+        else:
+            bot.feed_errors = [http_error(error)]
         with pytest.raises(error):
             await collector.get_events()
-        assert len(bot.order_requests) == 1
 
         bot.orders_error = None
         events = await collector.get_events()
         assert await collector.get_events() == []
         return events
 
-    assert [type(i) for i in asyncio.run(inner())] == [e.ChatChanged, e.NewSale]
+    events = asyncio.run(inner())
+    assert [type(i) for i in events] == [e.ChatChanged, e.NewMessage, e.NewSale]
+
+
+@pytest.mark.parametrize('error', [RateLimitExceededError, FunPayServerError, NotFoundError])
+def test_runner_retries_after_http_errors(bot: FakeBot, error: type[Exception]) -> None:
+    async def inner() -> list[Any]:
+        bot.feed = [paid('S1')]
+        # The first error happens on startup, the others - while collecting events.
+        bot.runner_errors = [http_error(error), None, None, http_error(error), http_error(error)]
+        config = RunnerConfig(
+            interval=0.01, backoff_config=BackoffConfig(min_delay=0.01, max_delay=0.02)
+        )
+        events: list[Any] = []
+        listener = Runner(bot, config=config).listen()
+
+        async def listen() -> None:
+            async for event, _ in listener:
+                if isinstance(event, (e.NewMessage, e.OrderEvent)):
+                    events.append(event)
+                if len(events) == 2:
+                    return
+
+        async def update() -> None:
+            while not bot.runner_tags:  # wait for the startup
+                await asyncio.sleep(0)
+            bot.messages = [message(11, MessageType.NON_SYSTEM)]
+            bot.feed.append(paid('S2'))
+
+        await asyncio.wait_for(asyncio.gather(listen(), update()), timeout=5)
+        await listener.aclose()
+        return events
+
+    events = asyncio.run(inner())
+    assert [type(i) for i in events] == [e.NewMessage, e.NewSale]
+    assert events[1].order_id == 'S2'
+    assert not bot.runner_errors
+
+
+def test_order_events_are_not_lost_during_failed_startup(bot: FakeBot) -> None:
+    async def inner() -> str:
+        bot.runner_errors = [http_error(FunPayServerError)]
+        config = RunnerConfig(backoff_config=BackoffConfig(min_delay=0.01, max_delay=0.02))
+        listener = Runner(bot, config=config).listen()
+
+        async def update() -> None:
+            while not bot.feed_requests:
+                await asyncio.sleep(0)
+            bot.feed.append(paid('S1'))
+
+        async def listen() -> str:
+            async for event, _ in listener:
+                if isinstance(event, e.OrderEvent):
+                    return event.order_id
+            return ''
+
+        result, _ = await asyncio.wait_for(asyncio.gather(listen(), update()), timeout=3)
+        await listener.aclose()
+        return result
+
+    assert asyncio.run(inner()) == 'S1'
 
 
 def test_order_info_is_fetched_lazily_if_missing(bot: FakeBot) -> None:
-    event = e.NewSale(object=new_sale(11, 'S1'), tag=None).as_(bot)
-
     async def inner() -> None:
-        assert (await event.get_order_info()).order_type is OrderType.SALE
-        await event.get_order_info()
-        assert len(bot.order_requests) == 1
-        await event.get_order_info(update=True)
-        assert len(bot.order_requests) == 2
+        for event in (
+            e.NewSale(object=paid('S1'), tag=None).as_(bot),
+            e.NewReview(object=review(11, 'S1'), tag=None).as_(bot),
+        ):
+            bot.order_requests.clear()
+            assert (await event.get_order_info()).order_type is OrderType.SALE
+            await event.get_order_info()
+            assert len(bot.order_requests) == 1
+            await event.get_order_info(update=True)
+            assert len(bot.order_requests) == 2
 
     asyncio.run(inner())
 
 
-def test_order_preview_is_fetched_once(bot: FakeBot, monkeypatch: pytest.MonkeyPatch) -> None:
-    requests: list[Any] = []
+def test_handlers(bot: FakeBot) -> None:
+    router = Router(name='router')
+    dp = Dispatcher(router)
+    calls: list[tuple[str, Any]] = []
 
-    async def get_sales(order_id_filter: str) -> Any:
-        requests.append(order_id_filter)
-        return SimpleNamespace(orders=('preview',))
+    @router.on_new_message()
+    async def on_new_message(message: Message) -> None:
+        calls.append(('message', message))
 
-    monkeypatch.setattr(bot, 'get_sales', get_sales)
-    event = e.NewSale(object=new_sale(11, 'S1'), tag=None).as_(bot)
+    @router.on_new_review()
+    async def on_new_review(message: Message) -> None:
+        calls.append(('review', message))
+
+    @router.on_new_sale()
+    async def on_new_sale(feed_event: FeedEvent) -> None:
+        calls.append(('sale', feed_event))
+
+    @router.on_sale_status_changed()
+    async def on_sale_status_changed(feed_event: FeedEvent) -> None:
+        calls.append(('status', feed_event))
+
+    items = [review(11, 'S1'), paid('S1'), feed_event('order.closed', 'S1')]
+    events = collect(bot, *items)
 
     async def inner() -> None:
-        assert await event.get_order_preview() == 'preview'
-        assert await event.get_order_preview() == 'preview'
+        for event in events:
+            await dp.propagate_event(event)
 
     asyncio.run(inner())
-    assert requests == ['S1']
+    names = {name for name, obj in calls if obj == items[0]}
+    assert 'review' in names and names <= {'message', 'review'}
+    assert [i for i in calls if i[0] in ('sale', 'status')] == [
+        ('sale', items[1]),
+        ('status', items[2]),
+    ]
+
+
+def test_final_order_status_filter(bot: FakeBot) -> None:
+    events = collect(
+        bot, paid('S1'), paid('S2'), feed_event('order.closed', 'S1'), review(11, 'S1')
+    )
+    pack = EventsPack(events)
+
+    async def check(event: Any, status: OrderStatus) -> bool:
+        return await FinalOrderStatusFilter(status)(event, pack)
+
+    async def inner() -> None:
+        _, new_review, s1_paid, s2_paid, _ = events
+        assert await check(s1_paid, OrderStatus.COMPLETED)
+        assert not await check(s1_paid, OrderStatus.PAID)
+        assert await check(s2_paid, OrderStatus.PAID)
+        assert await check(new_review, OrderStatus.COMPLETED)
+
+    asyncio.run(inner())

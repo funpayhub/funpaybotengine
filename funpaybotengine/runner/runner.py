@@ -83,7 +83,7 @@ class Runner:
         collector = EventCollector(self.bot, config, session_storage=storage)
         backoff = Backoff(config.backoff_config)
 
-        await collector.init_chats()
+        initialized = False
 
         while True:
             sleep_time: float | None = None
@@ -91,6 +91,13 @@ class Runner:
             pack = EventsPack([])
 
             try:
+                if not initialized:
+                    # Already saved cursor is kept, so that no order events are lost on retry.
+                    if collector.feed_cursor is None:
+                        await collector.init_feed()
+                    await collector.init_chats()
+                    initialized = True
+
                 pack.events.extend(await collector.get_events())
                 if backoff.counter:
                     backoff.reset()

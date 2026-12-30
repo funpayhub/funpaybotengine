@@ -1,9 +1,8 @@
 from __future__ import annotations
 
 import time
-from typing import TYPE_CHECKING, Any, Type, TypeVar, ParamSpec
-from functools import wraps
-from collections.abc import Callable, Iterable, Awaitable
+from typing import TYPE_CHECKING, Any, Type
+from collections.abc import Iterable
 
 from pydantic import ValidationError
 
@@ -12,17 +11,19 @@ from funpaybotengine.utils import tag
 from funpaybotengine.loggers import runner_logger as logger
 from funpaybotengine.exceptions import UnauthorizedError, BotUnauthenticatedError
 from funpaybotengine.dispatching import RunnerEvent
-from funpaybotengine.types.enums import OrderType, MessageType
+from funpaybotengine.types.enums import MessageType
 from funpaybotengine.runner.config import RunnerConfig
 from funpaybotengine.storage.inmemory import InMemoryStorage
 from funpaybotengine.dispatching.events import builtin_events as be
 from funpaybotengine.types.requests.runner import (
     NodeRequestObject,
+    EventsRequestObject,
     ChatBookmarksRequestObject,
     OrdersCountersRequestObject,
 )
 from funpaybotengine.exceptions.session_exceptions import (
     NotFoundError,
+    ForbiddenError,
     BadRequestError,
     NewApiRequestError,
     UnexpectedHTTPStatusError,
@@ -32,22 +33,20 @@ from funpaybotengine.exceptions.session_exceptions import (
 if TYPE_CHECKING:
     from funpaybotengine.client.bot import Bot
     from funpaybotengine.storage.base import Storage
-    from funpaybotengine.types.new_api import OrderInfo
+    from funpaybotengine.types.new_api import FeedEvent, OrderInfo
     from funpaybotengine.types.updates import RunnerResponse
-    from funpaybotengine.types.messages import MessageMeta
 
 
 MAX_ORDERS_PER_REQUEST = 100
 
 
-# {message type: (sale event, purchase event)}
-_ORDER_EVENTS: dict[MessageType, tuple[Type[be.OrderEvent], Type[be.OrderEvent]]] = {
-    MessageType.NEW_ORDER: (be.NewSale, be.NewPurchase),
-    MessageType.ORDER_CLOSED: (be.SaleClosed, be.PurchaseClosed),
-    MessageType.ORDER_CLOSED_BY_ADMIN: (be.SaleClosedByAdmin, be.PurchaseClosedByAdmin),
-    MessageType.ORDER_REFUNDED: (be.SaleRefunded, be.PurchaseRefunded),
-    MessageType.ORDER_PARTIALLY_REFUNDED: (be.SalePartiallyRefunded, be.PurchasePartiallyRefunded),
-    MessageType.ORDER_REOPENED: (be.SaleReopened, be.PurchaseReopened),
+# {feed event type: (sale event, purchase event)}
+_ORDER_EVENTS: dict[str, tuple[Type[be.OrderEvent], Type[be.OrderEvent]]] = {
+    'order.paid': (be.NewSale, be.NewPurchase),
+    'order.closed': (be.SaleClosed, be.PurchaseClosed),
+    'order.refunded': (be.SaleRefunded, be.PurchaseRefunded),
+    'order.partially_refunded': (be.SalePartiallyRefunded, be.PurchasePartiallyRefunded),
+    'order.reopened': (be.SaleReopened, be.PurchaseReopened),
 }
 
 _REVIEW_EVENTS: dict[MessageType, Type[be.ReviewEvent]] = {
@@ -59,53 +58,8 @@ _REVIEW_EVENTS: dict[MessageType, Type[be.ReviewEvent]] = {
     MessageType.FEEDBACK_REPLY_DELETED: be.ReviewReplyDeleted,
 }
 
-_ORDER_RELATED = _ORDER_EVENTS.keys() | _REVIEW_EVENTS.keys()
-
 
 debug = logger.debug
-
-_P = ParamSpec('_P')
-_R = TypeVar('_R')
-
-_CALL = Callable[_P, Awaitable[_R]]
-
-
-def attempts(amount: int = 0) -> Callable[[_CALL[_P, _R]], _CALL[_P, _R]]:
-    def decorator(func: _CALL[_P, _R]) -> _CALL[_P, _R]:
-        @wraps(func)
-        async def inner(*args: _P.args, **kwargs: _P.kwargs) -> _R:
-            current_amount = amount
-            infinite = not current_amount
-
-            while infinite or current_amount > 0:
-                current_amount -= 1
-                try:
-                    return await func(*args, **kwargs)
-                except UnauthorizedError:
-                    raise
-                except UnexpectedHTTPStatusError:
-                    if not current_amount:
-                        raise
-            # This block is unreachable and only exists for type checkers
-            raise RuntimeError('Unreachable code.')
-
-        return inner
-
-    return decorator
-
-
-def resolve_order_type(meta: MessageMeta, userid: int) -> OrderType:
-    """
-    Determine whether an order is a sale or a purchase using message meta only.
-
-    "Order reopened" and "order partially refunded" messages mention neither a buyer
-    nor a seller, so ``OrderType.UNKNOWN`` is returned for them.
-    """
-    if meta.buyer_id:
-        return OrderType.PURCHASE if meta.buyer_id == userid else OrderType.SALE
-    if meta.seller_id:
-        return OrderType.SALE if meta.seller_id == userid else OrderType.PURCHASE
-    return OrderType.UNKNOWN
 
 
 class EventCollector:
@@ -120,37 +74,34 @@ class EventCollector:
         self.bot = bot
         self.config = config
         self.chats_upd_ts: int | float = time.time()
+        self.feed_cursor: str | None = None
+        self.feed_tag = ''
 
         self.session_storage = session_storage or InMemoryStorage()
 
-    @attempts()
-    async def _get_chat_bookmarks(self) -> RunnerResponse:
+    async def _get_events(self) -> RunnerResponse:
         result = await self.bot.runner_request(
-            objects_to_request=[ChatBookmarksRequestObject(), OrdersCountersRequestObject()],
+            objects_to_request=[
+                ChatBookmarksRequestObject(),
+                OrdersCountersRequestObject(),
+                EventsRequestObject(runner_tag=self.feed_tag),
+            ],
         )
         if not result.orders_counters or not result.orders_counters.data:
             raise BotUnauthenticatedError()
         return result
-
-    @attempts()
-    async def _get_node(self, objs: list[NodeRequestObject]) -> RunnerResponse:
-        return await self.bot.runner_request(objects_to_request=objs)
-
-    @attempts()
-    async def _get_chat_history(self, chat_id: int) -> list[Message]:
-        return await self.bot.get_chat_history(chat_id=chat_id)
 
     async def get_chat_histories(self, chat_ids: list[int]) -> dict[int, list[Message]]:
         messages: dict[int, list[Message]] = {}
 
         if self.config.keep_unread:
             for i in chat_ids:
-                messages |= {i: await self._get_chat_history(i)}
+                messages |= {i: await self.bot.get_chat_history(chat_id=i)}
             return messages
 
         objs = [NodeRequestObject(chat_id=i, runner_tag=tag()) for i in chat_ids]
         for i in range(0, len(objs), 10):
-            result = await self._get_node(objs[i : i + 10])
+            result = await self.bot.runner_request(objects_to_request=objs[i : i + 10])
             if not result.nodes:
                 return {}
 
@@ -160,9 +111,36 @@ class EventCollector:
                 messages[j.data.node.id] = j.data.messages
         return messages
 
+    async def get_orders(self, order_ids: Iterable[str]) -> dict[str, OrderInfo]:
+        to_fetch = list(dict.fromkeys(order_ids))
+        result: dict[str, OrderInfo] = {}
+        for i in range(0, len(to_fetch), MAX_ORDERS_PER_REQUEST):
+            batch = to_fetch[i : i + MAX_ORDERS_PER_REQUEST]
+            debug('Fetching orders %s.', batch)
+            try:
+                result |= await self.bot.new_api_get_orders(*batch)
+            except (BadRequestError, NotFoundError, NewApiRequestError, ValidationError):
+                # Retrying won't help, and raising would block all further events.
+                logger.error('Unable to fetch orders %s.', batch, exc_info=True)
+
+        return result
+
+    async def init_feed(self) -> None:
+        """Save the newest cursor of the event feed, so that only later events are collected."""
+        debug('Initializing event feed...')
+        try:
+            self.feed_cursor = (await self.bot.new_api_get_events()).next_cursor
+        except UnauthorizedError:
+            raise
+        except (UnexpectedHTTPStatusError, NewApiRequestError, ValidationError):
+            logger.error(
+                'Unable to initialize the event feed. Some order events may be lost.',
+                exc_info=True,
+            )
+
     async def init_chats(self) -> None:
         debug('Initializing chats...')
-        result = await self._get_chat_bookmarks()
+        result = await self._get_events()
         self.chats_upd_ts = result.timestamp
         if not result.chat_bookmarks:
             return
@@ -178,16 +156,25 @@ class EventCollector:
     async def get_events(self) -> list[RunnerEvent[Any]]:
         debug('Getting events...')
 
-        response = await self._get_chat_bookmarks()
-        if not response.chat_bookmarks or not response.chat_bookmarks.data:
-            debug('No chats fetched.')
-            return []
+        response = await self._get_events()
 
-        chats = await self.get_changed_chats(
-            response.chat_bookmarks.data.chat_previews, response.chat_bookmarks.tag
-        )
+        # funpayparsers does not know this type of objects, so they are not parsed.
+        feed = next((i for i in response.unknown_objects or () if i['type'] == 'events'), None)
+        feed_events: list[FeedEvent] = []
+        feed_cursor, feed_tag = self.feed_cursor, feed['tag'] if feed else self.feed_tag
+        if feed and feed['data']:
+            feed_events, feed_cursor = await self.get_feed_events()
+        elif feed_tag != self.feed_tag:
+            logger.warning('The event feed is unavailable. Order events are not collected.')
+
+        chats: list[be.ChatChanged] = []
+        if response.chat_bookmarks and response.chat_bookmarks.data:
+            chats = await self.get_changed_chats(
+                response.chat_bookmarks.data.chat_previews, response.chat_bookmarks.tag
+            )
+        else:
+            debug('No chats fetched.')
         messages = await self.get_new_messages(chats)
-        orders = await self.get_orders(m for chat in messages.values() for m in chat)
 
         events: list[RunnerEvent[Any]] = []
         for chat in chats:
@@ -199,13 +186,64 @@ class EventCollector:
                 if not chat_messages:
                     continue
             events.append(chat)
-            events.extend(self.make_event(m, orders) for m in chat_messages)
+            for m in chat_messages:
+                cls = _REVIEW_EVENTS.get(m.meta.type, be.NewMessage)
+                events.append(cls(object=m, tag=None).as_(self.bot))
+        for i in feed_events:
+            sale_cls, purchase_cls = _ORDER_EVENTS[i.type]
+            order_cls = sale_cls if i.order and i.order.role == 'seller' else purchase_cls
+            events.append(order_cls(object=i, tag=feed_tag).as_(self.bot))
+
+        related = [i for i in events if isinstance(i, be.OrderRelatedEvent) and i.order_id]
+        orders = await self.get_orders(i.order_id for i in related)
+        for event in related:
+            event._order_info = orders.get(event.order_id)
 
         # State is saved only after everything is collected: if any of the requests above fails,
         # the same updates will be collected again on the next call.
-        await self.session_storage.save_chat_previews(*(chat.chat_preview for chat in chats))
-        self.chats_upd_ts = response.timestamp
+        if response.chat_bookmarks and response.chat_bookmarks.data:
+            await self.session_storage.save_chat_previews(*(chat.chat_preview for chat in chats))
+            self.chats_upd_ts = response.timestamp
+        self.feed_cursor, self.feed_tag = feed_cursor, feed_tag
         return events
+
+    async def get_feed_events(self) -> tuple[list[FeedEvent], str | None]:
+        """
+        Read new order events from the event feed. The saved cursor is not changed.
+
+        :return: Order events and the cursor to read the next events after.
+        """
+        events: list[FeedEvent] = []
+        cursor = self.feed_cursor
+        while True:
+            debug('Reading the event feed after cursor %s.', cursor)
+            try:
+                batch = await self.bot.new_api_get_events(after=cursor)
+            except (
+                NotFoundError,
+                ForbiddenError,
+                BadRequestError,
+                NewApiRequestError,
+                ValidationError,
+            ):
+                # Retrying won't help, and raising would block all other events.
+                # The feed will be read from the same cursor when its runner tag changes.
+                logger.error('Unable to read the event feed.', exc_info=True)
+                return events, cursor
+
+            if batch.cursor_expired:
+                logger.warning('Event feed cursor %s expired. Some events may be lost.', cursor)
+
+            for event in batch.events:
+                if event.type in _ORDER_EVENTS and event.order:
+                    events.append(event)
+                else:
+                    logger.warning('Unknown feed event skipped: %r.', event)
+
+            is_last = not batch.has_more or batch.next_cursor == cursor
+            cursor = batch.next_cursor
+            if is_last:
+                return events, cursor
 
     async def get_changed_chats(
         self, chats: list[PrivateChatPreview], tag: str
@@ -240,62 +278,3 @@ class EventCollector:
         if chat.old and chat.old.last_message_id:
             return message.id > chat.old.last_message_id
         return message.ts >= self.chats_upd_ts
-
-    async def get_orders(self, messages: Iterable[Message]) -> dict[str, OrderInfo]:
-        """
-        Fetch info about orders mentioned in order and review messages.
-
-        Orders whose type is known from messages and is disabled in config are not requested.
-        Doesn't make any requests if there is nothing to fetch.
-        """
-        enabled = set()
-        if self.config.discover_sales:
-            enabled.add(OrderType.SALE)
-        if self.config.discover_purchases:
-            enabled.add(OrderType.PURCHASE)
-        if not enabled:
-            return {}
-
-        types: dict[str, OrderType] = {}
-        for m in messages:
-            if m.meta.type not in _ORDER_RELATED or not m.meta.order_id:
-                continue
-            # Several messages may mention the same order, and only some of them reveal its type.
-            if types.get(m.meta.order_id, OrderType.UNKNOWN) is OrderType.UNKNOWN:
-                types[m.meta.order_id] = resolve_order_type(m.meta, self.bot.userid)
-
-        to_fetch = [k for k, v in types.items() if v is OrderType.UNKNOWN or v in enabled]
-        result: dict[str, OrderInfo] = {}
-        for i in range(0, len(to_fetch), MAX_ORDERS_PER_REQUEST):
-            batch = to_fetch[i : i + MAX_ORDERS_PER_REQUEST]
-            debug('Fetching orders %s.', batch)
-            try:
-                result |= await self.bot.new_api_get_orders(*batch)
-            except (BadRequestError, NotFoundError, NewApiRequestError, ValidationError):
-                # Retrying won't help, and raising would block all further events.
-                logger.error('Unable to fetch orders %s.', batch, exc_info=True)
-
-        return {k: v for k, v in result.items() if v.order_type in enabled}
-
-    def make_event(self, message: Message, orders: dict[str, OrderInfo]) -> be.NewMessage:
-        meta = message.meta
-
-        if meta.type in _REVIEW_EVENTS:
-            review_event = _REVIEW_EVENTS[meta.type](object=message, tag=None).as_(self.bot)
-            review_event._order_info = orders.get(meta.order_id or '')
-            return review_event
-
-        if meta.type in _ORDER_EVENTS:
-            order = orders.get(meta.order_id or '')
-            order_type = resolve_order_type(meta, self.bot.userid)
-            if order_type is OrderType.UNKNOWN and order is not None:
-                order_type = order.order_type
-
-            if order_type is not OrderType.UNKNOWN:
-                sale_cls, purchase_cls = _ORDER_EVENTS[meta.type]
-                cls = sale_cls if order_type is OrderType.SALE else purchase_cls
-                event = cls(object=message, tag=None).as_(self.bot)
-                event._order_info = order
-                return event
-
-        return be.NewMessage(object=message, tag=None).as_(self.bot)
