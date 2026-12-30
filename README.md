@@ -70,13 +70,7 @@
   </tr>
 </table>
 
-<h2 align="center">Ваш бот начинается здесь</h2>
-
 <p align="center">
   <a href="https://docs.conclave.bot/funpaybotengine/latest/getting_started.html"><img src="https://img.shields.io/badge/%D0%9D%D0%B0%D0%BF%D0%B8%D1%81%D0%B0%D1%82%D1%8C_%D0%BF%D0%B5%D1%80%D0%B2%D0%BE%D0%B3%D0%BE_%D0%B1%D0%BE%D1%82%D0%B0-4384d0?style=for-the-badge" alt="Написать первого бота"></a>
   <a href="https://docs.conclave.bot/funpaybotengine/latest/"><img src="https://img.shields.io/badge/%D0%A7%D0%B8%D1%82%D0%B0%D1%82%D1%8C_%D0%B4%D0%BE%D0%BA%D1%83%D0%BC%D0%B5%D0%BD%D1%82%D0%B0%D1%86%D0%B8%D1%8E-1E9271?style=for-the-badge" alt="Читать документацию"></a>
-</p>
-
-<p align="center">
-  Нравится проект? Поставьте ему ⭐
 </p>
