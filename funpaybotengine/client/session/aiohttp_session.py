@@ -7,7 +7,8 @@ __all__ = ('AioHttpSession',)
 import time
 import asyncio
 from typing import TYPE_CHECKING, Any
-from contextlib import suppress
+from contextlib import asynccontextmanager
+from collections.abc import AsyncGenerator
 
 from yarl import URL
 from aiohttp import ClientError, TCPConnector, ClientSession, ClientTimeout
@@ -15,7 +16,7 @@ from aiohttp.hdrs import USER_AGENT
 from aiohttp_socks import ProxyError, ProxyConnector
 from typing_extensions import Self
 
-from funpaybotengine.loggers import session_logger
+from funpaybotengine.loggers import session_logger as logger
 from funpaybotengine.types.enums import Language
 from funpaybotengine.client.session.base import Response, BaseSession, RawResponse
 from funpaybotengine.exceptions.usage_errors import BotNotInitializedError
@@ -43,7 +44,7 @@ class AioHttpSession(BaseSession):
             }
         )
 
-        self._connector: TCPConnector | ProxyConnector | None = None
+        self._conn: TCPConnector | None = None
 
     async def __aenter__(self) -> Self:
         return self
@@ -51,116 +52,81 @@ class AioHttpSession(BaseSession):
     async def __aexit__(self, exc_type: Any, exc_val: Any, exc_tb: Any) -> None:
         await self.close()
 
-    async def session(self) -> ClientSession:
-        if self._connector is None or self._connector.closed:
-            self._connector = (
-                ProxyConnector.from_url(self._proxy) if self._proxy else TCPConnector()
-            )
-        return ClientSession(
-            # proxy=self.proxy,
-            base_url='https://funpay.com',
-            connector=self._connector,
-            connector_owner=False,
-        )
+    @asynccontextmanager
+    async def _session(
+        self, bot: Bot, new_session: bool = False
+    ) -> AsyncGenerator[ClientSession, None]:
+        if self._conn is None or self._conn.closed:
+            self._conn = ProxyConnector.from_url(self._proxy) if self._proxy else TCPConnector()
+        s = ClientSession('https://funpay.com', connector=self._conn, connector_owner=False)
+
+        s.cookie_jar.update_cookies({'cookie_prefs': '1'})  # no 3rd-party cookies
+
+        if bot.golden_key:
+            s.cookie_jar.update_cookies({'golden_key': bot.golden_key})
+
+        if not new_session:
+            if bot.golden_seal:
+                s.cookie_jar.update_cookies({'golden_seal': bot.golden_seal})
+            if bot.phpsessid:
+                s.cookie_jar.update_cookies({'PHPSESSID': bot.phpsessid})
+
+        try:
+            yield s
+        finally:
+            await s.close()
 
     async def close(self) -> None:
-        if self._connector is not None and not self._connector.closed:
-            await self._connector.close()
+        if self._conn is not None and not self._conn.closed:
+            await self._conn.close()
 
             # https://docs.aiohttp.org/en/stable/client_advanced.html#graceful-shutdown
             await asyncio.sleep(0.25)
 
-    def prepare_cookies(
-        self, session: ClientSession, bot: Bot, skip_session_cookies: bool = False
-    ) -> None:
-        session.cookie_jar.update_cookies({'cookie_prefs': '1'})  # no 3rd-party cookies
-
-        with suppress(BotNotInitializedError):
-            if bot.golden_key:
-                session.cookie_jar.update_cookies({'golden_key': bot.golden_key})
-
-        with suppress(BotNotInitializedError):
-            if bot.phpsessid and not skip_session_cookies:
-                session.cookie_jar.update_cookies({'PHPSESSID': bot.phpsessid})
-
-        with suppress(BotNotInitializedError):
-            if bot.golden_seal and not skip_session_cookies:
-                session.cookie_jar.update_cookies({'golden_seal': bot.golden_seal})
-
-    async def make_request(
-        self,
-        method: FunPayMethod[MethodR],
-        bot: Bot,
-        timeout: float | None = None,
-        skip_session_cookies: bool = False,
+    async def request(
+        self, method: FunPayMethod[MethodR], bot: Bot, new_session: bool = False
     ) -> Response[MethodR]:
-        # Errors raised here must not be converted to `NetworkError`.
         headers = self._default_headers | await method.get_headers(bot)
         data = await method.get_data(bot)
 
-        session = await self.session()
-
-        self.prepare_cookies(session, bot, skip_session_cookies=skip_session_cookies)
-
         try:
-            csrf_token = bot.csrf_token if (bot.csrf_token and not skip_session_cookies) else ''
+            csrf_token = bot.csrf_token if (bot.csrf_token and not new_session) else ''
         except BotNotInitializedError:
             csrf_token = ''
 
-        timeout_obj = ClientTimeout(total=timeout if timeout is not None else method.timeout)
-        url = await self.resolve_url(method, bot, session)
-        session_logger.info('Making %s request to %s', method.method.name, url)
+        timeout = ClientTimeout(method.timeout)
 
-        start_time = time.time()
         try:
-            async with session:
+            async with self._session(bot=bot, new_session=new_session) as s:
+                url = await self.resolve_url(method, bot, s)
+                logger.info('Making %s request to %s', method.method.name, url)
+                start_time = time.monotonic()
+
                 if method.method == HTTPMethod.GET:
-                    response = await session.get(
-                        url,
-                        params=data,
-                        timeout=timeout_obj,
-                        headers=headers,
-                    )
+                    resp = await s.get(url, params=data, timeout=timeout, headers=headers)
+
                 elif method.method == HTTPMethod.POST:
-                    kwargs = {
-                        'json' if method.send_data_as_json else 'data': data
-                        | (
-                            {'csrf_token': csrf_token}
-                            if csrf_token and not method.send_data_as_json
-                            else {}
-                        )
-                    }
-                    response = await session.post(
-                        url,
-                        timeout=timeout_obj,
-                        headers=headers,
-                        **kwargs,
-                    )
+                    if csrf_token and not method.send_data_as_json:
+                        data = data | {'csrf_token': csrf_token}
+                    kwargs = {'json' if method.send_data_as_json else 'data': data}
+
+                    resp = await s.post(url, timeout=timeout, headers=headers, **kwargs)
                 else:
                     raise ValueError(f'Unsupported HTTP method {method.method.name}.')
 
-            session_logger.debug(
-                f'Requesting {url} took {time.time() - start_time}s. Status: {response.status}.',
-            )
+            logger.debug('%s : %d in %.3fs.', url, resp.status, time.monotonic() - start_time)
 
-            if response.url.parts[-1] == 'blocked' and response.status == 200:
+            if resp.url.parts[-1] == 'blocked' and resp.status == 200:
                 raise BannedError(method=method)
 
-            self.check_status_code(method, response.status)
-
-            cookies: dict[str, str] = {}
-            if response.history:
-                for i in response.history:
-                    cookies = cookies | {k: v.value for k, v in i.cookies.items()}
-            else:
-                cookies = {k: v.value for k, v in response.cookies.items()}
+            self.check_status_code(method, resp.status)
 
             raw_response = RawResponse(
-                url=str(response.real_url),
-                status_code=response.status,
-                raw_response=await response.text(),
-                headers={k.lower(): v for k, v in response.headers.items()},
-                cookies=cookies,
+                url=str(resp.real_url),
+                status_code=resp.status,
+                raw_response=await resp.text(),
+                headers={k.lower(): v for k, v in resp.headers.items()},
+                cookies={k: v.value for r in (*resp.history, resp) for k, v in r.cookies.items()},
                 method_obj=method,
                 executed_as=bot,
                 context={'session': self, 'bot': bot},
@@ -168,19 +134,15 @@ class AioHttpSession(BaseSession):
         except (ClientError, ProxyError, asyncio.TimeoutError, OSError) as e:
             raise NetworkError(method=method) from e
 
-        start_time = time.time()
+        start_time = time.monotonic()
         response_obj = await method.to_obj(raw_response)
         result = Response.from_raw_response(raw_response, response_obj)
 
-        session_logger.debug('Parsing response of %s took %.10fs.', url, time.time() - start_time)
+        logger.debug('Parsing response of %s took %.10fs.', url, time.monotonic() - start_time)
         return result
 
     @staticmethod
-    async def resolve_url(
-        method: FunPayMethod[Any],
-        bot: Bot,
-        session: ClientSession,
-    ) -> str:
+    async def resolve_url(method: FunPayMethod[Any], bot: Bot, session: ClientSession) -> str:
         method_url = await method.get_path(bot)
         if URL(method_url).is_absolute():
             return method_url

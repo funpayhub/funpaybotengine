@@ -265,12 +265,10 @@ class Bot:
         return self._csrf_token
 
     @property
-    def phpsessid(self) -> str:
+    def phpsessid(self) -> str | None:
         """
-        PHPSESSID. Available only after initialization (``Bot.update`` method).
+        PHPSESSID.
         """
-        if self._phpsessid is None:
-            raise BotNotInitializedError(self)
         return self._phpsessid
 
     @property
@@ -1370,7 +1368,7 @@ class Bot:
         method: FunPayMethod[R],
         skip_update: bool = False,
         skip_locale_check: bool = False,
-        skip_session_cookies: bool = False,
+        new_session: bool = False,
     ) -> Response[R]:
         if not method.allow_anonymous and self.anonymous:
             raise AnonymousBotError(method)
@@ -1380,11 +1378,7 @@ class Bot:
         ):
             await self.update()
 
-        result = await self.session.make_request(
-            method,
-            self,
-            skip_session_cookies=skip_session_cookies,
-        )
+        result = await self.session.request(method, self, new_session=new_session)
 
         if (
             not skip_locale_check
@@ -1413,7 +1407,7 @@ class Bot:
         result = await self.make_request(
             GetMainPage(change_locale=change_locale),
             skip_update=True,
-            skip_session_cookies=True,
+            new_session=True,
         )
 
         page_obj = result.response_obj

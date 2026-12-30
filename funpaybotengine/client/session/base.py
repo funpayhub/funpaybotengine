@@ -22,7 +22,7 @@ from funpaybotengine.exceptions import (
 
 if TYPE_CHECKING:
     from funpaybotengine.client.bot import Bot
-    from funpaybotengine.methods.base import MethodR, FunPayMethod
+    from funpaybotengine.methods.base import FunPayMethod
 
 
 _exceptions: dict[int, Any] = {
@@ -35,6 +35,7 @@ _exceptions: dict[int, Any] = {
 
 
 ResponseObject = TypeVar('ResponseObject', bound=Any)
+T = TypeVar('T')
 
 
 @dataclass
@@ -80,13 +81,9 @@ class BaseSession(ABC):
     async def close(self) -> None: ...
 
     @abstractmethod
-    async def make_request(
-        self,
-        method: FunPayMethod[MethodR],
-        bot: Bot,
-        timeout: float | None = None,
-        skip_session_cookies: bool = False,
-    ) -> Response[MethodR]: ...
+    async def request(
+        self, method: FunPayMethod[T], bot: Bot, new_session: bool = False
+    ) -> Response[T]: ...
 
     def check_status_code(self, method: FunPayMethod[Any], status_code: int | HTTPStatus) -> None:
         """
