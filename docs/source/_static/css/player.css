@@ -1,0 +1,122 @@
+/* Animated pictures with buttons: the "animation" directive in conf.py and player.js. */
+
+[data-player] {
+  margin: 1.25rem 0;
+
+  /* The colours of the pictures. A theme only changes these variables. */
+  --page: #ffffff;
+  --panel: #f4f2ec;
+  --ink: #1b1a17;
+  --muted: #73716b;
+  --label: #73716b;
+  --line: #b3b1aa;
+  --line-soft: #c9c7c0;
+  --accent: #d9622b;
+  --red: #cf1d2e;
+  --event: #fdeee6;
+  --blue: #3a78c0;
+  --blue-pale: #e9f0f9;
+  --blue-soft: #d9e6f5;
+  --violet: #7f5cbf;
+  --violet-pale: #f3eefa;
+  --violet-soft: #e6dcf4;
+  --green: #1b8567;
+  --green-pale: #e4f2ee;
+  --green-soft: #cfe8e0;
+}
+
+.dark [data-player] {
+  --page: #111113;
+  --panel: #1c1c1f;
+  --ink: #f6f1e7;
+  --muted: #96948d;
+  --label: #b0aea6;
+  --line: #5c5b57;
+  --line-soft: #45443f;
+  --accent: #f08a4b;
+  --red: #ef4444;
+  --event: #3a2316;
+  --blue: #4384d0;
+  --blue-pale: #16243a;
+  --blue-soft: #1e3353;
+  --violet: #9877d6;
+  --violet-pale: #211a30;
+  --violet-soft: #30254a;
+  --green: #1e9271;
+  --green-pale: #122a24;
+  --green-soft: #1a3d34;
+}
+
+/* A picture can have a version for places where the text column is too narrow (phones and small tablets).
+   Only one of the two is visible. The other must not have "display: none": the browser removes the animations
+   of such elements. */
+@media (max-width: 640px), (min-width: 768px) and (max-width: 900px) {
+  .player-wide {
+    height: 0;
+    overflow: hidden;
+    visibility: hidden;
+  }
+}
+
+@media not ((max-width: 640px) or ((min-width: 768px) and (max-width: 900px))) {
+  .player-narrow {
+    height: 0;
+    overflow: hidden;
+    visibility: hidden;
+  }
+}
+
+/* The bar stays on the screen while a tall picture is being scrolled, so its caption and the buttons are seen together. */
+.player-bar {
+  position: sticky;
+  bottom: 0.5rem;
+  z-index: 1;
+  display: flex;
+  align-items: center;
+  gap: 0.5rem;
+  width: fit-content;
+  margin: 0.5rem auto 0;
+  padding: 0.375rem;
+  border: 1px solid var(--sy-c-divider);
+  border-radius: 0.75rem;
+  background: var(--sy-c-background);
+}
+
+.player-bar button {
+  min-width: 2.75rem;
+  height: 2.75rem;
+  padding: 0 0.75rem;
+  border: 1px solid var(--sy-c-border);
+  border-radius: 0.5rem;
+  color: var(--sy-c-text);
+  cursor: pointer;
+}
+
+/* The bar doesn't jump when the text changes. */
+.player-bar button:nth-child(2) {
+  width: 6rem;
+}
+
+.player-bar button:hover {
+  border-color: var(--accent-9);
+  color: var(--accent-9);
+}
+
+.player-bar button:focus-visible {
+  outline: 2px solid var(--accent-9);
+  outline-offset: 2px;
+}
+
+.player-bar span {
+  min-width: 4rem;
+  color: var(--sy-c-light);
+  font-size: 0.875rem;
+  font-variant-numeric: tabular-nums;
+  text-align: center;
+}
+
+@media print {
+  .player-bar {
+    display: none;
+  }
+}

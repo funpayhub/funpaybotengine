@@ -1,0 +1,92 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 360 416" width="420" data-step-time="1500">
+  <!-- Where the player stops: "at" is a moment of the animation, "time" is how long to stay there, both in milliseconds.
+       A step without "time" uses data-step-time. -->
+  <metadata>
+    <step at="0" time="700"/>
+    <step at="600"/>
+    <step at="1400" time="1400"/>
+    <step at="2200" time="1600"/>
+    <step at="3500"/>
+    <step at="4200"/>
+    <step at="4600" time="2500"/>
+  </metadata>
+
+  <style>
+    svg { display: block; margin: 0 auto; max-width: 100%; font-family: var(--sy-f-text); }
+    .code { font-family: var(--sy-f-mono); }
+
+    /* A shape that changes is drawn twice: its new look appears over the old one.
+       --in is the moment when a shape appears, --out is the moment when it disappears. */
+    @keyframes appear { from { opacity: 0; } }
+    @keyframes disappear { to { opacity: 0; } }
+    .in { animation: appear 100ms var(--in) both; }
+    .out { animation: disappear 100ms var(--out) forwards; }
+    .in.out { animation: appear 100ms var(--in) both, disappear 100ms var(--out) forwards; }
+
+    /* The way of the dot. 1% is 50 ms. */
+    @keyframes travel {
+      0% { transform: translate(180px, 30px); }
+      9% { transform: translate(180px, 58px); }
+      14% { transform: translate(180px, 58px); }
+      18% { transform: translate(180px, 100px); }
+      24% { transform: translate(120px, 100px); }
+      25% { transform: translate(120px, 112px); }
+      30% { transform: translate(120px, 112px); }
+      32% { transform: translate(120px, 103px); }
+      35% { transform: translate(120px, 112px); }
+      37% { transform: translate(120px, 106px); }
+      39% { transform: translate(120px, 112px); }
+      47% { transform: translate(120px, 112px); }
+      48% { transform: translate(120px, 100px); }
+      63% { transform: translate(300px, 100px); }
+      67% { transform: translate(300px, 154px); }
+      72% { transform: translate(300px, 154px); }
+      76% { transform: translate(300px, 196px); }
+      81%, 100% { transform: translate(300px, 250px); }
+    }
+    .dot { animation: travel 5000ms linear both; }
+  </style>
+
+  <rect x="0" y="0" width="360" height="46" rx="8" fill="var(--panel)"/>
+  <g transform="translate(0 56)">
+    <g class="out" style="--out: 0ms"><text x="14" y="-37" fill="var(--ink)" class="code" font-size="12.5" font-weight="700">Событие</text><text x="14" y="-19" fill="var(--ink)" font-size="11.5">Покупатель оставил новый отзыв.</text></g>
+    <g class="in out" style="--in: 50ms; --out: 600ms"><text x="14" y="-37" fill="var(--ink)" class="code" font-size="12.5" font-weight="700">router</text><text x="14" y="-19" fill="var(--ink)" font-size="11.5">Получил событие, передаёт его менеджерам.</text></g>
+    <g class="in out" style="--in: 700ms; --out: 1400ms"><text x="14" y="-37" fill="var(--ink)" class="code" font-size="12.5" font-weight="700">Фильтр перед on_new_message</text><text x="14" y="-19" fill="var(--ink)" font-size="11.5">Проверяем: это обычное сообщение?</text></g>
+    <g class="in out" style="--in: 1500ms; --out: 2200ms"><text x="14" y="-37" fill="var(--ink)" class="code" font-size="12.5" font-weight="700">Фильтр перед on_new_message</text><text x="14" y="-19" fill="var(--ink)" font-size="11.5">Нет, отзыв - системное сообщение. Не прошло.</text></g>
+    <g class="in out" style="--in: 2350ms; --out: 3500ms"><text x="14" y="-37" fill="var(--ink)" class="code" font-size="12.5" font-weight="700">on_new_review</text><text x="14" y="-19" fill="var(--ink)" font-size="11.5">Фильтра нет, событие подходит.</text></g>
+    <g class="in out" style="--in: 3600ms; --out: 4200ms"><text x="14" y="-37" fill="var(--ink)" class="code" font-size="12.5" font-weight="700">print_review</text><text x="14" y="-19" fill="var(--ink)" font-size="11.5">Хендлер сработал.</text></g>
+    <g class="in" style="--in: 4350ms"><text x="14" y="-37" fill="var(--ink)" class="code" font-size="12.5" font-weight="700">Пропущен весь on_new_message</text><text x="14" y="-19" fill="var(--ink)" font-size="11.5">Вместе с хендлерами. Другие менеджеры работают.</text></g>
+    <rect x="85" y="2" width="190" height="28" rx="14" fill="var(--event)" stroke="var(--accent)" stroke-width="1.5"/><text x="180" y="20.5" fill="var(--ink)" font-size="12" text-anchor="middle">событие: новый отзыв</text>
+    <path d="M180 33V50" stroke="var(--line)" stroke-width="1.5" fill="none"/><path d="M175.5 49L180 56L184.5 49Z" fill="var(--line)"/>
+    <rect x="4" y="58" width="352" height="42" rx="7" fill="none" stroke="var(--line)" stroke-width="1.5"/><text x="180" y="74" fill="var(--muted)" font-size="11" text-anchor="middle">роутер</text><text x="180" y="90" fill="var(--muted)" class="code" font-size="12" text-anchor="middle">router</text>
+    <rect x="4" y="154" width="232" height="42" rx="7" fill="none" stroke="var(--line)" stroke-width="1.5"/><text x="120" y="170" fill="var(--muted)" font-size="11" text-anchor="middle">менеджер</text><text x="120" y="186" fill="var(--muted)" class="code" font-size="12" text-anchor="middle">on_new_message</text>
+    <rect x="244" y="154" width="112" height="42" rx="7" fill="none" stroke="var(--line)" stroke-width="1.5"/><text x="300" y="170" fill="var(--muted)" font-size="11" text-anchor="middle">менеджер</text><text x="300" y="186" fill="var(--muted)" class="code" font-size="12" text-anchor="middle">on_new_review</text>
+    <rect x="4" y="250" width="112" height="42" rx="7" fill="none" stroke="var(--line)" stroke-width="1.5"/><text x="60" y="266" fill="var(--muted)" font-size="11" text-anchor="middle">хендлер</text><text x="60" y="282" fill="var(--muted)" class="code" font-size="10.2" text-anchor="middle"><tspan fill="var(--muted)">def</tspan> print_help</text>
+    <rect x="124" y="250" width="112" height="42" rx="7" fill="none" stroke="var(--line)" stroke-width="1.5"/><text x="180" y="266" fill="var(--muted)" font-size="11" text-anchor="middle">хендлер</text><text x="180" y="282" fill="var(--muted)" class="code" font-size="10.2" text-anchor="middle"><tspan fill="var(--muted)">def</tspan> print_message</text>
+    <rect x="244" y="250" width="112" height="42" rx="7" fill="none" stroke="var(--line)" stroke-width="1.5"/><text x="300" y="266" fill="var(--muted)" font-size="11" text-anchor="middle">хендлер</text><text x="300" y="282" fill="var(--muted)" class="code" font-size="10.2" text-anchor="middle"><tspan fill="var(--muted)">def</tspan> print_review</text>
+    <path d="M300 103V146" stroke="var(--line)" stroke-width="1.5" fill="none"/><path d="M295.5 145L300 152L304.5 145Z" fill="var(--line)"/>
+    <path d="M60 199V242" stroke="var(--line)" stroke-width="1.5" fill="none"/><path d="M55.5 241L60 248L64.5 241Z" fill="var(--line)"/>
+    <path d="M180 199V242" stroke="var(--line)" stroke-width="1.5" fill="none"/><path d="M175.5 241L180 248L184.5 241Z" fill="var(--line)"/>
+    <path d="M300 199V242" stroke="var(--line)" stroke-width="1.5" fill="none"/><path d="M295.5 241L300 248L304.5 241Z" fill="var(--line)"/>
+    <path d="M120 103V115" stroke="var(--line)" stroke-width="1.5"/>
+    <path d="M120 140V146" stroke="var(--line)" stroke-width="1.5" fill="none"/><path d="M115.5 145L120 152L124.5 145Z" fill="var(--line)"/>
+    <rect x="75" y="115" width="90" height="24" rx="12" fill="var(--ink)"/><path d="M89 122h12l-4.6 5.4v5l-2.8 -1.6v-3.4z" fill="var(--page)"/><text x="130" y="131.5" fill="var(--page)" font-size="12" text-anchor="middle" font-weight="600">фильтр</text>
+    <g class="in" style="--in: 350ms"><path d="M180 33V50" stroke="var(--muted)" stroke-width="1.5" fill="none"/><path d="M175.5 49L180 56L184.5 49Z" fill="var(--muted)"/><rect x="4" y="58" width="352" height="42" rx="7" fill="var(--blue-pale)" stroke="var(--blue)" stroke-width="1.5"/><text x="180" y="74" fill="var(--muted)" font-size="11" text-anchor="middle">роутер</text><text x="180" y="90" fill="var(--ink)" class="code" font-size="12" text-anchor="middle">router</text></g>
+    <g class="in" style="--in: 1150ms"><path d="M120 103V115" stroke="var(--muted)" stroke-width="1.5"/></g>
+    <g class="in" style="--in: 2050ms"><path d="M120 139V145" stroke="var(--page)" stroke-width="4"/><path d="M120 140V146" stroke="var(--line)" stroke-width="1.5" fill="none" stroke-dasharray="4 3"/><path d="M115.5 145L120 152L124.5 145Z" fill="var(--line)"/><rect x="3" y="153" width="234" height="44" rx="8" fill="var(--page)"/><rect x="4" y="154" width="232" height="42" rx="7" fill="none" stroke="var(--line)" stroke-width="1.5" stroke-dasharray="4 3"/><text x="120" y="170" fill="var(--muted)" font-size="11" text-anchor="middle">менеджер</text><text x="120" y="186" fill="var(--muted)" class="code" font-size="12" text-anchor="middle">on_new_message</text><rect x="3" y="249" width="114" height="44" rx="8" fill="var(--page)"/><rect x="4" y="250" width="112" height="42" rx="7" fill="none" stroke="var(--line)" stroke-width="1.5" stroke-dasharray="4 3"/><text x="60" y="266" fill="var(--muted)" font-size="11" text-anchor="middle">хендлер</text><text x="60" y="282" fill="var(--muted)" class="code" font-size="10.2" text-anchor="middle"><tspan fill="var(--muted)">def</tspan> print_help</text><rect x="123" y="249" width="114" height="44" rx="8" fill="var(--page)"/><rect x="124" y="250" width="112" height="42" rx="7" fill="none" stroke="var(--line)" stroke-width="1.5" stroke-dasharray="4 3"/><text x="180" y="266" fill="var(--muted)" font-size="11" text-anchor="middle">хендлер</text><text x="180" y="282" fill="var(--muted)" class="code" font-size="10.2" text-anchor="middle"><tspan fill="var(--muted)">def</tspan> print_message</text><path d="M60 198V241" stroke="var(--page)" stroke-width="4"/><path d="M60 199V242" stroke="var(--line)" stroke-width="1.5" fill="none" stroke-dasharray="4 3"/><path d="M55.5 241L60 248L64.5 241Z" fill="var(--line)"/><path d="M180 198V241" stroke="var(--page)" stroke-width="4"/><path d="M180 199V242" stroke="var(--line)" stroke-width="1.5" fill="none" stroke-dasharray="4 3"/><path d="M175.5 241L180 248L184.5 241Z" fill="var(--line)"/></g>
+    <g class="in" style="--in: 3250ms"><path d="M300 103V146" stroke="var(--muted)" stroke-width="1.5" fill="none"/><path d="M295.5 145L300 152L304.5 145Z" fill="var(--muted)"/><rect x="244" y="154" width="112" height="42" rx="7" fill="var(--blue-pale)" stroke="var(--blue)" stroke-width="1.5"/><text x="300" y="170" fill="var(--muted)" font-size="11" text-anchor="middle">менеджер</text><text x="300" y="186" fill="var(--ink)" class="code" font-size="12" text-anchor="middle">on_new_review</text></g>
+    <g class="in" style="--in: 3950ms"><path d="M300 199V242" stroke="var(--muted)" stroke-width="1.5" fill="none"/><path d="M295.5 241L300 248L304.5 241Z" fill="var(--muted)"/><rect x="244" y="250" width="112" height="42" rx="7" fill="var(--green-pale)" stroke="var(--green)" stroke-width="1.5"/><text x="300" y="266" fill="var(--muted)" font-size="11" text-anchor="middle">хендлер</text><text x="300" y="282" fill="var(--ink)" class="code" font-size="10.2" text-anchor="middle"><tspan fill="var(--green)">def</tspan> print_review</text></g>
+    <g class="in out" style="--in: 450ms; --out: 700ms"><rect x="4" y="58" width="352" height="42" rx="7" fill="none" stroke="var(--accent)" stroke-width="2.5"/></g>
+    <g class="in out" style="--in: 1250ms; --out: 1600ms"><rect x="75" y="115" width="90" height="24" rx="12" fill="none" stroke="var(--accent)" stroke-width="2.5"/></g>
+    <g class="in out" style="--in: 3350ms; --out: 3600ms"><rect x="244" y="154" width="112" height="42" rx="7" fill="none" stroke="var(--accent)" stroke-width="2.5"/></g>
+    <g class="in out" style="--in: 4050ms; --out: 4300ms"><rect x="244" y="250" width="112" height="42" rx="7" fill="none" stroke="var(--accent)" stroke-width="2.5"/></g>
+    <g class="in" style="--in: 1600ms"><rect x="75" y="115" width="90" height="24" rx="12" fill="none" stroke="var(--red)" stroke-width="2.5"/><circle cx="171" cy="127" r="8.5" fill="var(--red)" stroke="var(--page)" stroke-width="2"/><path d="M167.7 123.7l6.6 6.6m0 -6.6l-6.6 6.6" stroke="#ffffff" stroke-width="1.8"/></g>
+    <g class="out" style="--out: 4300ms"><g class="dot"><circle r="7.5" fill="var(--accent)" stroke="var(--page)" stroke-width="2"/></g></g>
+    <path d="M4 308H356" stroke="var(--line)" opacity=".6"/>
+    <text x="4" y="329" font-size="11.5" fill="var(--muted)">Фильтр:<tspan dx="7" class="code" fill="var(--ink)">MessageTypeFilter.NON_SYSTEM</tspan></text>
+    <rect x="5" y="341" width="20" height="13" rx="3" fill="var(--green-pale)" stroke="var(--green)" stroke-width="1.5"/>
+    <text x="32" y="352" fill="var(--ink)" font-size="11.5">получит событие</text>
+    <rect x="165" y="341" width="20" height="13" rx="3" fill="none" stroke="var(--line)" stroke-width="1.5" stroke-dasharray="4 3"/>
+    <text x="192" y="352" fill="var(--ink)" font-size="11.5">событие сюда не дойдёт</text>
+  </g>
+</svg>

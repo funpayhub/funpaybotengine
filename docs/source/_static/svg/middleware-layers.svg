@@ -1,0 +1,211 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 360 777" width="420" data-step-time="1500">
+  <!-- Where the player stops: "at" is a moment of the animation, "time" is how long to stay there, both in milliseconds.
+       A step without "time" uses data-step-time.
+       Between two steps there are 600 ms of movement. -->
+  <metadata>
+    <step at="0" time="2200"/>
+    <step at="600"/>
+    <step at="1200"/>
+    <step at="1800"/>
+    <step at="2400"/>
+    <step at="3000"/>
+    <step at="3600"/>
+    <step at="4200"/>
+    <step at="4800"/>
+    <step at="5400"/>
+    <step at="6000" time="2700"/>
+    <step at="6600" time="2300"/>
+    <step at="7200" time="2300"/>
+    <step at="7800" time="2300"/>
+    <step at="8400" time="2300"/>
+    <step at="9000" time="2300"/>
+    <step at="9600" time="2300"/>
+    <step at="10200" time="3500"/>
+  </metadata>
+
+  <style>
+    /* --- How things look before the event comes --- */
+
+    svg { display: block; margin: 0 auto; max-width: 100%; }
+    text { fill: var(--label); font: 11px var(--sy-f-text); text-anchor: middle; }
+    rect { fill: transparent; stroke: var(--line); stroke-width: 1.5; }
+    .code { font: 12px var(--sy-f-mono); }
+    .panel { fill: var(--panel); stroke: none; }
+    .caption text { fill: var(--ink); font-size: 11.5px; text-anchor: start; }
+    .caption .title { font: bold 12.5px var(--sy-f-mono); }
+    .event rect { fill: var(--event); }
+    .event text { fill: var(--ink); font-size: 12px; }
+    .filter rect { fill: var(--ink); stroke: var(--ink); }
+    .filter text { fill: var(--page); font-size: 12px; font-weight: 600; }
+    .check { fill: none; stroke: var(--page); stroke-width: 2.5; }
+    .arrow { fill: none; stroke: var(--line); stroke-width: 1.5; }
+    .call .code { font-size: 9.5px; text-anchor: start; }
+    .dot { fill: var(--accent); stroke: var(--page); stroke-width: 2; }
+
+    /* The colours a box gets when the event comes in. */
+    .router { --border: var(--blue); }
+    .manager { --border: var(--violet); }
+    .handler { --border: var(--green); }
+    .router.outer { --background: var(--blue-pale); }
+    .router.inner { --background: var(--blue-soft); }
+    .manager.outer { --background: var(--violet-pale); }
+    .manager.inner { --background: var(--violet-soft); }
+    .handler.outer { --background: var(--green-pale); }
+    .handler.inner { --background: var(--green-soft); }
+    .core { --background: var(--green); }
+
+    /* --- What can happen to things --- */
+
+    @keyframes fill-box { to { fill: var(--background); stroke: var(--border); } }
+    @keyframes light-up { to { fill: var(--ink); } }
+    @keyframes light-arrow { to { stroke: var(--muted); } }
+    @keyframes turn-white { to { fill: #ffffff; } }
+    @keyframes appear { from { opacity: 0; } to { opacity: 1; } }
+
+    /* These two last for two moves: the event comes (0-50%) and leaves (50-100%). The stop is in the middle. */
+    @keyframes highlight { 50% { stroke: var(--accent); stroke-width: 2.5; } }
+    @keyframes show-caption { 0%, 25% { opacity: 0; } 50% { opacity: 1; } 75%, 100% { opacity: 0; } }
+
+    /* The dot has its own way: one move takes 5% of 12 seconds, that is 600 ms. */
+    @keyframes travel {
+      0% { transform: translate(83px, 62px); }
+      5% { transform: translate(14px, 126px); }
+      10% { transform: translate(25px, 180px); }
+      15% { transform: translate(25px, 212px); }
+      20% { transform: translate(36px, 266px); }
+      25% { transform: translate(47px, 320px); }
+      30% { transform: translate(47px, 352px); }
+      35% { transform: translate(58px, 406px); }
+      40% { transform: translate(69px, 460px); }
+      45% { transform: translate(69px, 492px); }
+      50% { transform: translate(80px, 546px); }
+      55% { transform: translate(69px, 594px); }
+      60% { transform: translate(58px, 616px); }
+      65% { transform: translate(47px, 638px); }
+      70% { transform: translate(36px, 660px); }
+      75% { transform: translate(25px, 682px); }
+      80% { transform: translate(14px, 704px); }
+      85%, 100% { transform: translate(116px, 745px); }
+    }
+
+    /* --- When it happens ---
+       The order is: name, how long, when it starts.
+       --in is the moment when the event reaches the thing, --out is the moment when it comes back. They are set on the shapes below.
+       A move takes 600 ms, so it has to start 600 ms earlier. "both" keeps the first look before the start and the last look after the end. */
+
+    .dot { animation: travel 12000ms ease-in-out both; }
+    .caption { animation: show-caption 1200ms calc(var(--in) - 600ms) both; }
+    .event rect, .filter rect { animation: highlight 1200ms calc(var(--in) - 600ms); }
+    .check { animation: appear 600ms calc(var(--in) - 600ms) both; }
+    .box > rect {
+      animation:
+        fill-box 600ms calc(var(--in) - 600ms) both,
+        highlight 1200ms calc(var(--in) - 600ms),
+        highlight 1200ms calc(var(--out) - 600ms);
+    }
+    .box > .code { animation: light-up 600ms calc(var(--in) - 600ms) both; }
+    .call > .arrow { animation: light-arrow 600ms calc(var(--in) - 600ms) both; }
+    .call > .code { animation: light-up 600ms calc(var(--in) - 600ms) both; }
+    .box > .after { animation: light-up 600ms calc(var(--out) - 600ms) both; }
+    .box.core > rect { animation: fill-box 600ms calc(var(--in) - 600ms) both, highlight 1200ms calc(var(--in) - 600ms); }
+    .box.core > text { animation: turn-white 600ms calc(var(--in) - 600ms) both; }
+  </style>
+
+  <rect class="panel" width="360" height="46" rx="8"/>
+  <g class="caption" style="--in: 0ms"><text class="title" x="14" y="19">Событие</text><text x="14" y="37">Новое сообщение: «Привет!».</text></g>
+  <g class="caption" style="--in: 600ms"><text class="title" x="14" y="19">router outer: до next_call</text><text x="14" y="37">Внешняя мидлварь роутера, до фильтра.</text></g>
+  <g class="caption" style="--in: 1200ms"><text class="title" x="14" y="19">фильтр роутера</text><text x="14" y="37">Событие проходит, идём дальше внутрь.</text></g>
+  <g class="caption" style="--in: 1800ms"><text class="title" x="14" y="19">router inner: до next_call</text><text x="14" y="37">Внутренняя мидлварь роутера, после фильтра.</text></g>
+  <g class="caption" style="--in: 2400ms"><text class="title" x="14" y="19">manager outer: до next_call</text><text x="14" y="37">Внешняя мидлварь менеджера, до фильтра.</text></g>
+  <g class="caption" style="--in: 3000ms"><text class="title" x="14" y="19">фильтр менеджера</text><text x="14" y="37">Событие проходит, идём дальше внутрь.</text></g>
+  <g class="caption" style="--in: 3600ms"><text class="title" x="14" y="19">manager inner: до next_call</text><text x="14" y="37">Внутренняя мидлварь менеджера, после фильтра.</text></g>
+  <g class="caption" style="--in: 4200ms"><text class="title" x="14" y="19">handler outer: до next_call</text><text x="14" y="37">Внешняя мидлварь хендлера, до фильтра.</text></g>
+  <g class="caption" style="--in: 4800ms"><text class="title" x="14" y="19">фильтр хендлера</text><text x="14" y="37">Событие проходит, идём дальше внутрь.</text></g>
+  <g class="caption" style="--in: 5400ms"><text class="title" x="14" y="19">handler inner: до next_call</text><text x="14" y="37">Внутренняя мидлварь хендлера, после фильтра.</text></g>
+  <g class="caption" style="--in: 6000ms"><text class="title" x="14" y="19">Сообщение: Привет!</text><text x="14" y="37">Хендлер сработал. Теперь обратно наружу.</text></g>
+  <g class="caption" style="--in: 6600ms"><text class="title" x="14" y="19">handler inner: после next_call</text><text x="14" y="37">Код после next_call в мидлвари хендлера.</text></g>
+  <g class="caption" style="--in: 7200ms"><text class="title" x="14" y="19">handler outer: после next_call</text><text x="14" y="37">Код после next_call в мидлвари хендлера.</text></g>
+  <g class="caption" style="--in: 7800ms"><text class="title" x="14" y="19">manager inner: после next_call</text><text x="14" y="37">Код после next_call в мидлвари менеджера.</text></g>
+  <g class="caption" style="--in: 8400ms"><text class="title" x="14" y="19">manager outer: после next_call</text><text x="14" y="37">Код после next_call в мидлвари менеджера.</text></g>
+  <g class="caption" style="--in: 9000ms"><text class="title" x="14" y="19">router inner: после next_call</text><text x="14" y="37">Код после next_call в мидлвари роутера.</text></g>
+  <g class="caption" style="--in: 9600ms"><text class="title" x="14" y="19">router outer: после next_call</text><text x="14" y="37">Код после next_call в мидлвари роутера.</text></g>
+  <g class="caption" style="--in: 10200ms"><text class="title" x="14" y="19">Событие обработано</text><text x="14" y="37">Фильтры проверяются только на пути внутрь.</text></g>
+
+  <g class="event" style="--in: 0ms">
+    <rect x="69" y="62" width="222" height="28" rx="14"/>
+    <text x="180" y="80.5">новое сообщение: «Привет!»</text>
+  </g>
+  <path class="arrow" d="M180 92v31m-4 -5l4 5l4 -5"/>
+
+  <!-- A middleware is drawn around everything it wraps, so its <g> holds all of that too. -->
+  <g class="box router outer" style="--in: 600ms; --out: 9600ms">
+    <rect x="4" y="126" width="352" height="597" rx="9"/>
+    <text x="180" y="140.5">внешняя мидлварь роутера</text>
+    <text class="code" x="180" y="155.5">outer_middleware</text>
+    <g class="call" style="--in: 1200ms"><path class="arrow" d="M180 161.5v15.5m-4 -5l4 5l4 -5"/><text class="code" x="191" y="172.5">next_call(ctx)</text></g>
+    <g class="filter" style="--in: 1200ms">
+      <rect x="15" y="180" width="330" height="24" rx="7"/>
+      <text x="180" y="196.5">фильтр роутера</text>
+      <path class="check" d="M324 192.5l3.5 3.5l6.5 -7.5"/>
+    </g>
+    <g class="box router inner" style="--in: 1800ms; --out: 9000ms">
+      <rect x="15" y="212" width="330" height="489" rx="9"/>
+      <text x="180" y="226.5">внутренняя мидлварь роутера</text>
+      <text class="code" x="180" y="241.5">inner_middleware</text>
+      <g class="call" style="--in: 2400ms"><path class="arrow" d="M180 247.5v15.5m-4 -5l4 5l4 -5"/><text class="code" x="191" y="258.5">next_call(ctx)</text></g>
+      <g class="box manager outer" style="--in: 2400ms; --out: 8400ms">
+        <rect x="26" y="266" width="308" height="413" rx="9"/>
+        <text x="180" y="280.5">внешняя мидлварь менеджера</text>
+        <text class="code" x="180" y="295.5">manager_outer_middleware</text>
+        <g class="call" style="--in: 3000ms"><path class="arrow" d="M180 301.5v15.5m-4 -5l4 5l4 -5"/><text class="code" x="191" y="312.5">next_call(ctx)</text></g>
+        <g class="filter" style="--in: 3000ms">
+          <rect x="37" y="320" width="286" height="24" rx="7"/>
+          <text x="180" y="336.5">фильтр менеджера</text>
+          <path class="check" d="M302 332.5l3.5 3.5l6.5 -7.5"/>
+        </g>
+        <g class="box manager inner" style="--in: 3600ms; --out: 7800ms">
+          <rect x="37" y="352" width="286" height="305" rx="9"/>
+          <text x="180" y="366.5">внутренняя мидлварь менеджера</text>
+          <text class="code" x="180" y="381.5">manager_inner_middleware</text>
+          <g class="call" style="--in: 4200ms"><path class="arrow" d="M180 387.5v15.5m-4 -5l4 5l4 -5"/><text class="code" x="191" y="398.5">next_call(ctx)</text></g>
+          <g class="box handler outer" style="--in: 4200ms; --out: 7200ms">
+            <rect x="48" y="406" width="264" height="229" rx="9"/>
+            <text x="180" y="420.5">внешняя мидлварь хендлера</text>
+            <text class="code" x="180" y="435.5">handler_outer_middleware</text>
+            <g class="call" style="--in: 4800ms"><path class="arrow" d="M180 441.5v15.5m-4 -5l4 5l4 -5"/><text class="code" x="191" y="452.5">next_call(ctx)</text></g>
+            <g class="filter" style="--in: 4800ms">
+              <rect x="59" y="460" width="242" height="24" rx="7"/>
+              <text x="180" y="476.5">фильтр хендлера</text>
+              <path class="check" d="M280 472.5l3.5 3.5l6.5 -7.5"/>
+            </g>
+            <g class="box handler inner" style="--in: 5400ms; --out: 6600ms">
+              <rect x="59" y="492" width="242" height="121" rx="9"/>
+              <text x="180" y="506.5">внутренняя мидлварь хендлера</text>
+              <text class="code" x="180" y="521.5">handler_inner_middleware</text>
+              <g class="call" style="--in: 6000ms"><path class="arrow" d="M180 527.5v15.5m-4 -5l4 5l4 -5"/><text class="code" x="191" y="538.5">next_call(ctx)</text></g>
+              <g class="box handler core" style="--in: 6000ms">
+                <rect x="70" y="546" width="220" height="40" rx="7"/>
+                <text x="180" y="561.5">хендлер</text>
+                <text class="code" x="180" y="577">def print_message</text>
+              </g>
+              <text class="after" x="180" y="607.5">после next_call</text>
+            </g>
+            <text class="after" x="180" y="629.5">после next_call</text>
+          </g>
+          <text class="after" x="180" y="651.5">после next_call</text>
+        </g>
+        <text class="after" x="180" y="673.5">после next_call</text>
+      </g>
+      <text class="after" x="180" y="695.5">после next_call</text>
+    </g>
+    <text class="after" x="180" y="717.5">после next_call</text>
+  </g>
+
+  <path class="arrow" d="M180 725v17m-4 -5l4 5l4 -5"/>
+  <g class="event" style="--in: 10200ms">
+    <rect x="102" y="745" width="156" height="28" rx="14"/>
+    <text x="180" y="763">событие обработано</text>
+  </g>
+
+  <circle class="dot" r="7.5"/>
+</svg>

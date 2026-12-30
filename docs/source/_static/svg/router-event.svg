@@ -1,0 +1,184 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 640 404" width="640" data-step-time="1500">
+  <!-- Where the player stops: "at" is a moment of the animation, "time" is how long to stay there, both in milliseconds.
+       A step without "time" uses data-step-time. router-event-narrow.svg must have the same steps. -->
+  <metadata>
+    <step at="0" time="700"/>
+    <step at="600"/>
+    <step at="1600" time="1100"/>
+    <step at="2200"/>
+    <step at="2800"/>
+    <step at="4100"/>
+    <step at="5600" time="500"/>
+    <step at="6200"/>
+    <step at="6800"/>
+    <step at="8000"/>
+    <step at="9000" time="500"/>
+    <step at="9600"/>
+    <step at="10800"/>
+    <step at="11800" time="500"/>
+    <step at="12400"/>
+    <step at="14300" time="1200"/>
+    <step at="14900" time="1200"/>
+    <step at="15500" time="1200"/>
+    <step at="15900" time="2500"/>
+  </metadata>
+
+  <style>
+    svg { display: block; margin: 0 auto; max-width: 100%; font-family: var(--sy-f-text); }
+    .code { font-family: var(--sy-f-mono); }
+
+    /* A shape that changes is drawn twice: its new look appears over the old one.
+       --in is the moment when a shape appears, --out is the moment when it disappears. */
+    @keyframes appear { from { opacity: 0; } }
+    @keyframes disappear { to { opacity: 0; } }
+    .in { animation: appear 100ms var(--in) both; }
+    .out { animation: disappear 100ms var(--out) forwards; }
+    .in.out { animation: appear 100ms var(--in) both, disappear 100ms var(--out) forwards; }
+
+    /* The way of the dot. 1% is 200 ms. */
+    @keyframes travel {
+      0% { transform: translate(14px, 92px); }
+      2.25% { transform: translate(14px, 141px); }
+      3.5% { transform: translate(14px, 141px); }
+      5.25% { transform: translate(14px, 172.5px); }
+      8.5% { transform: translate(14px, 172.5px); }
+      10.25% { transform: translate(14px, 227.5px); }
+      11.5% { transform: translate(14px, 227.5px); }
+      13.25% { transform: translate(14px, 257px); }
+      14.5% { transform: translate(14px, 257px); }
+      17% { transform: translate(207.5px, 257px); }
+      19.5% { transform: translate(207.5px, 83px); }
+      19.75% { transform: translate(238px, 83px); }
+      21% { transform: translate(238px, 83px); }
+      22.75% { transform: translate(238px, 114.5px); }
+      28.5% { transform: translate(238px, 114.5px); }
+      30.25% { transform: translate(238px, 195.5px); }
+      31.5% { transform: translate(238px, 195.5px); }
+      33.25% { transform: translate(238px, 225px); }
+      34.5% { transform: translate(238px, 225px); }
+      36.75% { transform: translate(414px, 225px); }
+      37% { transform: translate(431.5px, 225px); }
+      39% { transform: translate(431.5px, 83px); }
+      39.25% { transform: translate(462px, 83px); }
+      40.5% { transform: translate(462px, 83px); }
+      42.25% { transform: translate(462px, 114.5px); }
+      45.5% { transform: translate(462px, 114.5px); }
+      47.25% { transform: translate(462px, 169.5px); }
+      48.5% { transform: translate(462px, 169.5px); }
+      50% { transform: translate(462px, 83px); }
+      50.25% { transform: translate(449px, 83px); }
+      50.5% { transform: translate(431.5px, 83px); }
+      52.75% { transform: translate(431.5px, 236px); }
+      53% { transform: translate(449px, 236px); }
+      53.25% { transform: translate(462px, 236px); }
+      54.5% { transform: translate(462px, 236px); }
+      56.25% { transform: translate(462px, 267.5px); }
+      59.5% { transform: translate(462px, 267.5px); }
+      61.25% { transform: translate(462px, 322.5px); }
+      62.5% { transform: translate(462px, 322.5px); }
+      63.5% { transform: translate(462px, 236px); }
+      63.75% { transform: translate(431.5px, 236px); }
+      64% { transform: translate(431.5px, 225px); }
+      64.25% { transform: translate(414px, 225px); }
+      66.25% { transform: translate(238px, 225px); }
+      67.75% { transform: translate(238px, 83px); }
+      68% { transform: translate(207.5px, 83px); }
+      70.5% { transform: translate(207.5px, 294px); }
+      70.75% { transform: translate(238px, 294px); }
+      72% { transform: translate(238px, 294px); }
+      73.75% { transform: translate(238px, 325.5px); }
+      75% { transform: translate(238px, 325.5px); }
+      76.75%, 100% { transform: translate(238px, 354.5px); }
+    }
+    .dot { animation: travel 20000ms linear both; }
+  </style>
+
+  <rect x="0" y="0" width="640" height="52" rx="8" fill="var(--panel)"/>
+  <g class="out" style="--out: 0ms"><text x="14" y="20" fill="var(--ink)" class="code" font-size="13.5" font-weight="700">Событие: сообщение «Привет!»</text><text x="14" y="40" fill="var(--ink)" font-size="13">Посмотрим, как оно пройдёт по роутерам.</text></g>
+  <g class="in out" style="--in: 150ms; --out: 600ms"><text x="14" y="20" fill="var(--ink)" class="code" font-size="13.5" font-weight="700">router</text><text x="14" y="40" fill="var(--ink)" font-size="13">Получил событие. Сначала - его менеджеры.</text></g>
+  <g class="in out" style="--in: 700ms; --out: 1600ms"><text x="14" y="20" fill="var(--ink)" class="code" font-size="13.5" font-weight="700">router: on_new_message</text><text x="14" y="40" fill="var(--ink)" font-size="13">Событие подходит. Сработал log_message.</text></g>
+  <g class="in out" style="--in: 1700ms; --out: 2200ms"><text x="14" y="20" fill="var(--ink)" class="code" font-size="13.5" font-weight="700">router: on_new_sale</text><text x="14" y="40" fill="var(--ink)" font-size="13">Ждёт продажи. Событие не подходит, пропускаем.</text></g>
+  <g class="in out" style="--in: 2300ms; --out: 2800ms"><text x="14" y="20" fill="var(--ink)" class="code" font-size="13.5" font-weight="700">router</text><text x="14" y="40" fill="var(--ink)" font-size="13">Менеджеры пройдены. Теперь вложенные роутеры.</text></g>
+  <g class="in out" style="--in: 2900ms; --out: 4100ms"><text x="14" y="20" fill="var(--ink)" class="code" font-size="13.5" font-weight="700">chat_router</text><text x="14" y="40" fill="var(--ink)" font-size="13">Первый вложенный. Опять сначала менеджеры.</text></g>
+  <g class="in out" style="--in: 4200ms; --out: 5600ms"><text x="14" y="20" fill="var(--ink)" class="code" font-size="13.5" font-weight="700">chat_router: on_new_message</text><text x="14" y="40" fill="var(--ink)" font-size="13">Подходит. Сработали save_message, count_message.</text></g>
+  <g class="in out" style="--in: 5700ms; --out: 6200ms"><text x="14" y="20" fill="var(--ink)" class="code" font-size="13.5" font-weight="700">chat_router: on_new_review</text><text x="14" y="40" fill="var(--ink)" font-size="13">Ждёт отзывы. Событие не подходит, пропускаем.</text></g>
+  <g class="in out" style="--in: 6300ms; --out: 6800ms"><text x="14" y="20" fill="var(--ink)" class="code" font-size="13.5" font-weight="700">chat_router</text><text x="14" y="40" fill="var(--ink)" font-size="13">Теперь роутеры, вложенные в chat_router.</text></g>
+  <g class="in out" style="--in: 6900ms; --out: 8000ms"><text x="14" y="20" fill="var(--ink)" class="code" font-size="13.5" font-weight="700">commands_router</text><text x="14" y="40" fill="var(--ink)" font-size="13">Первый из вложенных в chat_router.</text></g>
+  <g class="in out" style="--in: 8100ms; --out: 9000ms"><text x="14" y="20" fill="var(--ink)" class="code" font-size="13.5" font-weight="700">commands_router: on_new_message</text><text x="14" y="40" fill="var(--ink)" font-size="13">Событие подходит. Сработал send_help.</text></g>
+  <g class="in out" style="--in: 9100ms; --out: 9600ms"><text x="14" y="20" fill="var(--ink)" class="code" font-size="13.5" font-weight="700">commands_router: on_new_sale</text><text x="14" y="40" fill="var(--ink)" font-size="13">Ждёт продажи. Событие не подходит, пропускаем.</text></g>
+  <g class="in out" style="--in: 9700ms; --out: 10800ms"><text x="14" y="20" fill="var(--ink)" class="code" font-size="13.5" font-weight="700">spam_router</text><text x="14" y="40" fill="var(--ink)" font-size="13">commands_router закончил. Теперь этот роутер.</text></g>
+  <g class="in out" style="--in: 10900ms; --out: 11800ms"><text x="14" y="20" fill="var(--ink)" class="code" font-size="13.5" font-weight="700">spam_router: on_new_message</text><text x="14" y="40" fill="var(--ink)" font-size="13">Событие подходит. Сработал check_links.</text></g>
+  <g class="in out" style="--in: 11900ms; --out: 12400ms"><text x="14" y="20" fill="var(--ink)" class="code" font-size="13.5" font-weight="700">spam_router: on_new_review</text><text x="14" y="40" fill="var(--ink)" font-size="13">Ждёт отзывы. Событие не подходит, пропускаем.</text></g>
+  <g class="in out" style="--in: 12500ms; --out: 14300ms"><text x="14" y="20" fill="var(--ink)" class="code" font-size="13.5" font-weight="700">orders_router</text><text x="14" y="40" fill="var(--ink)" font-size="13">chat_router закончил вместе с вложенными.</text></g>
+  <g class="in out" style="--in: 14400ms; --out: 14900ms"><text x="14" y="20" fill="var(--ink)" class="code" font-size="13.5" font-weight="700">orders_router: on_new_message</text><text x="14" y="40" fill="var(--ink)" font-size="13">Событие подходит, но хендлеров здесь нет.</text></g>
+  <g class="in out" style="--in: 15000ms; --out: 15500ms"><text x="14" y="20" fill="var(--ink)" class="code" font-size="13.5" font-weight="700">orders_router: on_new_sale</text><text x="14" y="40" fill="var(--ink)" font-size="13">Не подходит, поэтому thank_buyer не сработает.</text></g>
+  <g class="in" style="--in: 15650ms"><text x="14" y="20" fill="var(--ink)" class="code" font-size="13.5" font-weight="700">Событие прошло все роутеры</text><text x="14" y="40" fill="var(--ink)" font-size="13">Цифры - порядок, в котором сработали хендлеры.</text></g>
+  <path d="M14 92V124M190 257L207.5 257L207.5 83L225 83M190 257L207.5 257L207.5 294L225 294M414 225L431.5 225L431.5 83L449 83M414 225L431.5 225L431.5 236L449 236" fill="none" stroke="var(--muted)" stroke-width="1.5" stroke-linejoin="round"/>
+  <rect x="1" y="66" width="158" height="26" rx="13" fill="var(--event)" stroke="var(--accent)" stroke-width="1.5"/><text x="80" y="83.5" fill="var(--ink)" font-size="12" text-anchor="middle">сообщение «Привет!»</text>
+  <rect x="1" y="124" width="189" height="151" rx="8" fill="var(--page)" stroke="var(--line-soft)" stroke-width="1.5"/><path d="M1 158H190" stroke="var(--line-soft)" stroke-width="1"/><text x="27" y="145.5" fill="var(--muted)" class="code" font-size="12.5" font-weight="700">router</text><text x="181" y="145" fill="var(--muted)" font-size="9" text-anchor="end">роутер</text>
+  <text x="27" y="176.5" fill="var(--muted)" class="code" font-size="11.5">on_new_message</text><text x="181" y="176" fill="var(--muted)" font-size="9" text-anchor="end">менеджер</text>
+  <rect x="27" y="185" width="158" height="22" rx="5" fill="var(--page)" stroke="var(--line-soft)" stroke-width="1.3"/><text x="40" y="200" fill="var(--muted)" class="code" font-size="11.5"><tspan fill="var(--muted)">def</tspan> log_message</text>
+  <text x="27" y="231.5" fill="var(--muted)" class="code" font-size="11.5">on_new_sale</text><text x="181" y="231" fill="var(--muted)" font-size="9" text-anchor="end">менеджер</text>
+  <path d="M9 243H182" stroke="var(--line-soft)"/><text x="27" y="261.5" fill="var(--muted)" font-size="11.5">вложенные роутеры</text>
+  <rect x="225" y="66" width="189" height="177" rx="8" fill="var(--page)" stroke="var(--line-soft)" stroke-width="1.5"/><path d="M225 100H414" stroke="var(--line-soft)" stroke-width="1"/><text x="251" y="87.5" fill="var(--muted)" class="code" font-size="12.5" font-weight="700">chat_router</text><text x="405" y="87" fill="var(--muted)" font-size="9" text-anchor="end">роутер</text>
+  <text x="251" y="118.5" fill="var(--muted)" class="code" font-size="11.5">on_new_message</text><text x="405" y="118" fill="var(--muted)" font-size="9" text-anchor="end">менеджер</text>
+  <rect x="251" y="127" width="158" height="22" rx="5" fill="var(--page)" stroke="var(--line-soft)" stroke-width="1.3"/><text x="264" y="142" fill="var(--muted)" class="code" font-size="11.5"><tspan fill="var(--muted)">def</tspan> save_message</text>
+  <rect x="251" y="153" width="158" height="22" rx="5" fill="var(--page)" stroke="var(--line-soft)" stroke-width="1.3"/><text x="264" y="168" fill="var(--muted)" class="code" font-size="11.5"><tspan fill="var(--muted)">def</tspan> count_message</text>
+  <text x="251" y="199.5" fill="var(--muted)" class="code" font-size="11.5">on_new_review</text><text x="405" y="199" fill="var(--muted)" font-size="9" text-anchor="end">менеджер</text>
+  <path d="M233 211H406" stroke="var(--line-soft)"/><text x="251" y="229.5" fill="var(--muted)" font-size="11.5">вложенные роутеры</text>
+  <rect x="449" y="66" width="189" height="123" rx="8" fill="var(--page)" stroke="var(--line-soft)" stroke-width="1.5"/><path d="M449 100H638" stroke="var(--line-soft)" stroke-width="1"/><text x="475" y="87.5" fill="var(--muted)" class="code" font-size="12.5" font-weight="700">commands_router</text><text x="629" y="87" fill="var(--muted)" font-size="9" text-anchor="end">роутер</text>
+  <text x="475" y="118.5" fill="var(--muted)" class="code" font-size="11.5">on_new_message</text><text x="629" y="118" fill="var(--muted)" font-size="9" text-anchor="end">менеджер</text>
+  <rect x="475" y="127" width="158" height="22" rx="5" fill="var(--page)" stroke="var(--line-soft)" stroke-width="1.3"/><text x="488" y="142" fill="var(--muted)" class="code" font-size="11.5"><tspan fill="var(--muted)">def</tspan> send_help</text>
+  <text x="475" y="173.5" fill="var(--muted)" class="code" font-size="11.5">on_new_sale</text><text x="629" y="173" fill="var(--muted)" font-size="9" text-anchor="end">менеджер</text>
+  <rect x="449" y="219" width="189" height="123" rx="8" fill="var(--page)" stroke="var(--line-soft)" stroke-width="1.5"/><path d="M449 253H638" stroke="var(--line-soft)" stroke-width="1"/><text x="475" y="240.5" fill="var(--muted)" class="code" font-size="12.5" font-weight="700">spam_router</text><text x="629" y="240" fill="var(--muted)" font-size="9" text-anchor="end">роутер</text>
+  <text x="475" y="271.5" fill="var(--muted)" class="code" font-size="11.5">on_new_message</text><text x="629" y="271" fill="var(--muted)" font-size="9" text-anchor="end">менеджер</text>
+  <rect x="475" y="280" width="158" height="22" rx="5" fill="var(--page)" stroke="var(--line-soft)" stroke-width="1.3"/><text x="488" y="295" fill="var(--muted)" class="code" font-size="11.5"><tspan fill="var(--muted)">def</tspan> check_links</text>
+  <text x="475" y="326.5" fill="var(--muted)" class="code" font-size="11.5">on_new_review</text><text x="629" y="326" fill="var(--muted)" font-size="9" text-anchor="end">менеджер</text>
+  <rect x="225" y="277" width="189" height="123" rx="8" fill="var(--page)" stroke="var(--line-soft)" stroke-width="1.5"/><path d="M225 311H414" stroke="var(--line-soft)" stroke-width="1"/><text x="251" y="298.5" fill="var(--muted)" class="code" font-size="12.5" font-weight="700">orders_router</text><text x="405" y="298" fill="var(--muted)" font-size="9" text-anchor="end">роутер</text>
+  <text x="251" y="329.5" fill="var(--muted)" class="code" font-size="11.5">on_new_message</text><text x="405" y="329" fill="var(--muted)" font-size="9" text-anchor="end">менеджер</text>
+  <text x="251" y="358.5" fill="var(--muted)" class="code" font-size="11.5">on_new_sale</text><text x="405" y="358" fill="var(--muted)" font-size="9" text-anchor="end">менеджер</text>
+  <rect x="251" y="367" width="158" height="22" rx="5" fill="var(--page)" stroke="var(--line-soft)" stroke-width="1.3"/><text x="264" y="382" fill="var(--muted)" class="code" font-size="11.5"><tspan fill="var(--muted)">def</tspan> thank_buyer</text>
+  <g class="in" style="--in: 350ms"><rect x="1" y="124" width="189" height="151" rx="8" fill="var(--page)" stroke="var(--blue)" stroke-width="1.5"/><path d="M1.75 158V132a7.25 7.25 0 0 1 7.25 -7.25H182a7.25 7.25 0 0 1 7.25 7.25V158z" fill="var(--blue-pale)"/><path d="M1 158H190" stroke="var(--blue)" stroke-width="1"/><text x="27" y="145.5" fill="var(--ink)" class="code" font-size="12.5" font-weight="700">router</text><text x="181" y="145" fill="var(--muted)" font-size="9" text-anchor="end">роутер</text><text x="27" y="176.5" fill="var(--muted)" class="code" font-size="11.5">on_new_message</text><text x="181" y="176" fill="var(--muted)" font-size="9" text-anchor="end">менеджер</text><rect x="27" y="185" width="158" height="22" rx="5" fill="var(--page)" stroke="var(--line-soft)" stroke-width="1.3"/><text x="40" y="200" fill="var(--muted)" class="code" font-size="11.5"><tspan fill="var(--muted)">def</tspan> log_message</text><text x="27" y="231.5" fill="var(--muted)" class="code" font-size="11.5">on_new_sale</text><text x="181" y="231" fill="var(--muted)" font-size="9" text-anchor="end">менеджер</text><path d="M9 243H182" stroke="var(--line-soft)"/><text x="27" y="261.5" fill="var(--muted)" font-size="11.5">вложенные роутеры</text></g>
+  <g class="in" style="--in: 1000ms"><rect x="5" y="161" width="181" height="23" rx="5" fill="var(--blue-pale)"/><text x="27" y="176.5" fill="var(--ink)" class="code" font-size="11.5">on_new_message</text><text x="181" y="176" fill="var(--muted)" font-size="9" text-anchor="end">менеджер</text></g>
+  <g class="in" style="--in: 2000ms"><rect x="5" y="216" width="181" height="23" rx="5" fill="var(--page)" stroke="var(--line-soft)" stroke-width="1.2" stroke-dasharray="4 3"/><path d="M10.5 224l7 7m0 -7l-7 7" stroke="var(--muted)" stroke-width="1.7"/><text x="27" y="231.5" fill="var(--muted)" class="code" font-size="11.5">on_new_sale</text><text x="181" y="231" fill="var(--muted)" font-size="9" text-anchor="end">менеджер</text></g>
+  <g class="in" style="--in: 2550ms"><path d="M9 243H182" stroke="var(--line-soft)"/><rect x="5" y="246" width="181" height="23" rx="5" fill="var(--blue-pale)"/><text x="27" y="261.5" fill="var(--ink)" font-size="11.5">вложенные роутеры</text></g>
+  <g class="in" style="--in: 3850ms"><rect x="225" y="66" width="189" height="177" rx="8" fill="var(--page)" stroke="var(--blue)" stroke-width="1.5"/><path d="M225.75 100V74a7.25 7.25 0 0 1 7.25 -7.25H406a7.25 7.25 0 0 1 7.25 7.25V100z" fill="var(--blue-pale)"/><path d="M225 100H414" stroke="var(--blue)" stroke-width="1"/><text x="251" y="87.5" fill="var(--ink)" class="code" font-size="12.5" font-weight="700">chat_router</text><text x="405" y="87" fill="var(--muted)" font-size="9" text-anchor="end">роутер</text><text x="251" y="118.5" fill="var(--muted)" class="code" font-size="11.5">on_new_message</text><text x="405" y="118" fill="var(--muted)" font-size="9" text-anchor="end">менеджер</text><rect x="251" y="127" width="158" height="22" rx="5" fill="var(--page)" stroke="var(--line-soft)" stroke-width="1.3"/><text x="264" y="142" fill="var(--muted)" class="code" font-size="11.5"><tspan fill="var(--muted)">def</tspan> save_message</text><rect x="251" y="153" width="158" height="22" rx="5" fill="var(--page)" stroke="var(--line-soft)" stroke-width="1.3"/><text x="264" y="168" fill="var(--muted)" class="code" font-size="11.5"><tspan fill="var(--muted)">def</tspan> count_message</text><text x="251" y="199.5" fill="var(--muted)" class="code" font-size="11.5">on_new_review</text><text x="405" y="199" fill="var(--muted)" font-size="9" text-anchor="end">менеджер</text><path d="M233 211H406" stroke="var(--line-soft)"/><text x="251" y="229.5" fill="var(--muted)" font-size="11.5">вложенные роутеры</text></g>
+  <g class="in" style="--in: 4500ms"><rect x="229" y="103" width="181" height="23" rx="5" fill="var(--blue-pale)"/><text x="251" y="118.5" fill="var(--ink)" class="code" font-size="11.5">on_new_message</text><text x="405" y="118" fill="var(--muted)" font-size="9" text-anchor="end">менеджер</text></g>
+  <g class="in" style="--in: 6000ms"><rect x="229" y="184" width="181" height="23" rx="5" fill="var(--page)" stroke="var(--line-soft)" stroke-width="1.2" stroke-dasharray="4 3"/><path d="M234.5 192l7 7m0 -7l-7 7" stroke="var(--muted)" stroke-width="1.7"/><text x="251" y="199.5" fill="var(--muted)" class="code" font-size="11.5">on_new_review</text><text x="405" y="199" fill="var(--muted)" font-size="9" text-anchor="end">менеджер</text></g>
+  <g class="in" style="--in: 6550ms"><path d="M233 211H406" stroke="var(--line-soft)"/><rect x="229" y="214" width="181" height="23" rx="5" fill="var(--blue-pale)"/><text x="251" y="229.5" fill="var(--ink)" font-size="11.5">вложенные роутеры</text></g>
+  <g class="in" style="--in: 7750ms"><rect x="449" y="66" width="189" height="123" rx="8" fill="var(--page)" stroke="var(--blue)" stroke-width="1.5"/><path d="M449.75 100V74a7.25 7.25 0 0 1 7.25 -7.25H630a7.25 7.25 0 0 1 7.25 7.25V100z" fill="var(--blue-pale)"/><path d="M449 100H638" stroke="var(--blue)" stroke-width="1"/><text x="475" y="87.5" fill="var(--ink)" class="code" font-size="12.5" font-weight="700">commands_router</text><text x="629" y="87" fill="var(--muted)" font-size="9" text-anchor="end">роутер</text><text x="475" y="118.5" fill="var(--muted)" class="code" font-size="11.5">on_new_message</text><text x="629" y="118" fill="var(--muted)" font-size="9" text-anchor="end">менеджер</text><rect x="475" y="127" width="158" height="22" rx="5" fill="var(--page)" stroke="var(--line-soft)" stroke-width="1.3"/><text x="488" y="142" fill="var(--muted)" class="code" font-size="11.5"><tspan fill="var(--muted)">def</tspan> send_help</text><text x="475" y="173.5" fill="var(--muted)" class="code" font-size="11.5">on_new_sale</text><text x="629" y="173" fill="var(--muted)" font-size="9" text-anchor="end">менеджер</text></g>
+  <g class="in" style="--in: 8400ms"><rect x="453" y="103" width="181" height="23" rx="5" fill="var(--blue-pale)"/><text x="475" y="118.5" fill="var(--ink)" class="code" font-size="11.5">on_new_message</text><text x="629" y="118" fill="var(--muted)" font-size="9" text-anchor="end">менеджер</text></g>
+  <g class="in" style="--in: 9400ms"><rect x="453" y="158" width="181" height="23" rx="5" fill="var(--page)" stroke="var(--line-soft)" stroke-width="1.2" stroke-dasharray="4 3"/><path d="M458.5 166l7 7m0 -7l-7 7" stroke="var(--muted)" stroke-width="1.7"/><text x="475" y="173.5" fill="var(--muted)" class="code" font-size="11.5">on_new_sale</text><text x="629" y="173" fill="var(--muted)" font-size="9" text-anchor="end">менеджер</text></g>
+  <g class="in" style="--in: 10500ms"><rect x="449" y="219" width="189" height="123" rx="8" fill="var(--page)" stroke="var(--blue)" stroke-width="1.5"/><path d="M449.75 253V227a7.25 7.25 0 0 1 7.25 -7.25H630a7.25 7.25 0 0 1 7.25 7.25V253z" fill="var(--blue-pale)"/><path d="M449 253H638" stroke="var(--blue)" stroke-width="1"/><text x="475" y="240.5" fill="var(--ink)" class="code" font-size="12.5" font-weight="700">spam_router</text><text x="629" y="240" fill="var(--muted)" font-size="9" text-anchor="end">роутер</text><text x="475" y="271.5" fill="var(--muted)" class="code" font-size="11.5">on_new_message</text><text x="629" y="271" fill="var(--muted)" font-size="9" text-anchor="end">менеджер</text><rect x="475" y="280" width="158" height="22" rx="5" fill="var(--page)" stroke="var(--line-soft)" stroke-width="1.3"/><text x="488" y="295" fill="var(--muted)" class="code" font-size="11.5"><tspan fill="var(--muted)">def</tspan> check_links</text><text x="475" y="326.5" fill="var(--muted)" class="code" font-size="11.5">on_new_review</text><text x="629" y="326" fill="var(--muted)" font-size="9" text-anchor="end">менеджер</text></g>
+  <g class="in" style="--in: 11200ms"><rect x="453" y="256" width="181" height="23" rx="5" fill="var(--blue-pale)"/><text x="475" y="271.5" fill="var(--ink)" class="code" font-size="11.5">on_new_message</text><text x="629" y="271" fill="var(--muted)" font-size="9" text-anchor="end">менеджер</text></g>
+  <g class="in" style="--in: 12200ms"><rect x="453" y="311" width="181" height="23" rx="5" fill="var(--page)" stroke="var(--line-soft)" stroke-width="1.2" stroke-dasharray="4 3"/><path d="M458.5 319l7 7m0 -7l-7 7" stroke="var(--muted)" stroke-width="1.7"/><text x="475" y="326.5" fill="var(--muted)" class="code" font-size="11.5">on_new_review</text><text x="629" y="326" fill="var(--muted)" font-size="9" text-anchor="end">менеджер</text></g>
+  <g class="in" style="--in: 14050ms"><rect x="225" y="277" width="189" height="123" rx="8" fill="var(--page)" stroke="var(--blue)" stroke-width="1.5"/><path d="M225.75 311V285a7.25 7.25 0 0 1 7.25 -7.25H406a7.25 7.25 0 0 1 7.25 7.25V311z" fill="var(--blue-pale)"/><path d="M225 311H414" stroke="var(--blue)" stroke-width="1"/><text x="251" y="298.5" fill="var(--ink)" class="code" font-size="12.5" font-weight="700">orders_router</text><text x="405" y="298" fill="var(--muted)" font-size="9" text-anchor="end">роутер</text><text x="251" y="329.5" fill="var(--muted)" class="code" font-size="11.5">on_new_message</text><text x="405" y="329" fill="var(--muted)" font-size="9" text-anchor="end">менеджер</text><text x="251" y="358.5" fill="var(--muted)" class="code" font-size="11.5">on_new_sale</text><text x="405" y="358" fill="var(--muted)" font-size="9" text-anchor="end">менеджер</text><rect x="251" y="367" width="158" height="22" rx="5" fill="var(--page)" stroke="var(--line-soft)" stroke-width="1.3"/><text x="264" y="382" fill="var(--muted)" class="code" font-size="11.5"><tspan fill="var(--muted)">def</tspan> thank_buyer</text></g>
+  <g class="in" style="--in: 14700ms"><rect x="229" y="314" width="181" height="23" rx="5" fill="var(--blue-pale)"/><text x="251" y="329.5" fill="var(--ink)" class="code" font-size="11.5">on_new_message</text><text x="405" y="329" fill="var(--muted)" font-size="9" text-anchor="end">менеджер</text></g>
+  <g class="in" style="--in: 15300ms"><rect x="229" y="343" width="181" height="23" rx="5" fill="var(--page)" stroke="var(--line-soft)" stroke-width="1.2" stroke-dasharray="4 3"/><path d="M234.5 351l7 7m0 -7l-7 7" stroke="var(--muted)" stroke-width="1.7"/><text x="251" y="358.5" fill="var(--muted)" class="code" font-size="11.5">on_new_sale</text><text x="405" y="358" fill="var(--muted)" font-size="9" text-anchor="end">менеджер</text><rect x="251" y="367" width="158" height="22" rx="5" fill="var(--page)" stroke="var(--line-soft)" stroke-width="1.3" stroke-dasharray="4 3"/><text x="264" y="382" fill="var(--muted)" class="code" font-size="11.5"><tspan fill="var(--muted)">def</tspan> thank_buyer</text></g>
+  <g class="in out" style="--in: 9900ms; --out: 15600ms"><rect x="447.5" y="64.5" width="192" height="126" rx="9" fill="var(--page)" opacity=".45"/></g>
+  <g class="in out" style="--in: 12650ms; --out: 15600ms"><rect x="447.5" y="217.5" width="192" height="126" rx="9" fill="var(--page)" opacity=".45"/></g>
+  <g class="in out" style="--in: 12650ms; --out: 15600ms"><rect x="223.5" y="64.5" width="192" height="180" rx="9" fill="var(--page)" opacity=".45"/></g>
+  <g class="in out" style="--in: 450ms; --out: 700ms"><rect x="4" y="127" width="183" height="29" rx="6" fill="none" stroke="var(--accent)" stroke-width="2"/></g>
+  <g class="in out" style="--in: 1050ms; --out: 1700ms"><rect x="4" y="159.5" width="183" height="52" rx="6" fill="none" stroke="var(--accent)" stroke-width="2"/></g>
+  <g class="in out" style="--in: 2050ms; --out: 2300ms"><rect x="5" y="216" width="181" height="23" rx="5" fill="none" stroke="var(--accent)" stroke-width="2.5"/></g>
+  <g class="in out" style="--in: 2650ms; --out: 2900ms"><rect x="5" y="246" width="181" height="23" rx="5" fill="none" stroke="var(--accent)" stroke-width="2.5"/></g>
+  <g class="in out" style="--in: 3950ms; --out: 4200ms"><rect x="228" y="69" width="183" height="29" rx="6" fill="none" stroke="var(--accent)" stroke-width="2"/></g>
+  <g class="in out" style="--in: 4550ms; --out: 5700ms"><rect x="228" y="101.5" width="183" height="78" rx="6" fill="none" stroke="var(--accent)" stroke-width="2"/></g>
+  <g class="in out" style="--in: 6050ms; --out: 6300ms"><rect x="229" y="184" width="181" height="23" rx="5" fill="none" stroke="var(--accent)" stroke-width="2.5"/></g>
+  <g class="in out" style="--in: 6650ms; --out: 6900ms"><rect x="229" y="214" width="181" height="23" rx="5" fill="none" stroke="var(--accent)" stroke-width="2.5"/></g>
+  <g class="in out" style="--in: 7850ms; --out: 8100ms"><rect x="452" y="69" width="183" height="29" rx="6" fill="none" stroke="var(--accent)" stroke-width="2"/></g>
+  <g class="in out" style="--in: 8450ms; --out: 9100ms"><rect x="452" y="101.5" width="183" height="52" rx="6" fill="none" stroke="var(--accent)" stroke-width="2"/></g>
+  <g class="in out" style="--in: 9450ms; --out: 9700ms"><rect x="453" y="158" width="181" height="23" rx="5" fill="none" stroke="var(--accent)" stroke-width="2.5"/></g>
+  <g class="in out" style="--in: 10600ms; --out: 10900ms"><rect x="452" y="222" width="183" height="29" rx="6" fill="none" stroke="var(--accent)" stroke-width="2"/></g>
+  <g class="in out" style="--in: 11250ms; --out: 11900ms"><rect x="452" y="254.5" width="183" height="52" rx="6" fill="none" stroke="var(--accent)" stroke-width="2"/></g>
+  <g class="in out" style="--in: 12250ms; --out: 12500ms"><rect x="453" y="311" width="181" height="23" rx="5" fill="none" stroke="var(--accent)" stroke-width="2.5"/></g>
+  <g class="in out" style="--in: 14150ms; --out: 14400ms"><rect x="228" y="280" width="183" height="29" rx="6" fill="none" stroke="var(--accent)" stroke-width="2"/></g>
+  <g class="in out" style="--in: 14750ms; --out: 15000ms"><rect x="229" y="314" width="181" height="23" rx="5" fill="none" stroke="var(--accent)" stroke-width="2.5"/></g>
+  <g class="in out" style="--in: 15350ms; --out: 15600ms"><rect x="228" y="341.5" width="183" height="52" rx="6" fill="none" stroke="var(--accent)" stroke-width="2"/></g>
+  <g class="in" style="--in: 1450ms"><rect x="27" y="185" width="158" height="22" rx="5" fill="var(--green-pale)" stroke="var(--green)" stroke-width="1.3"/><text x="40" y="200" fill="var(--ink)" class="code" font-size="11.5"><tspan fill="var(--green)">def</tspan> log_message</text><circle cx="27" cy="196" r="8" fill="var(--green)"/><text x="27" y="199.8" fill="#ffffff" font-size="11" text-anchor="middle" font-weight="700">1</text></g>
+  <g class="in" style="--in: 4900ms"><rect x="251" y="127" width="158" height="22" rx="5" fill="var(--green-pale)" stroke="var(--green)" stroke-width="1.3"/><text x="264" y="142" fill="var(--ink)" class="code" font-size="11.5"><tspan fill="var(--green)">def</tspan> save_message</text><circle cx="251" cy="138" r="8" fill="var(--green)"/><text x="251" y="141.8" fill="#ffffff" font-size="11" text-anchor="middle" font-weight="700">2</text></g>
+  <g class="in" style="--in: 5450ms"><rect x="251" y="153" width="158" height="22" rx="5" fill="var(--green-pale)" stroke="var(--green)" stroke-width="1.3"/><text x="264" y="168" fill="var(--ink)" class="code" font-size="11.5"><tspan fill="var(--green)">def</tspan> count_message</text><circle cx="251" cy="164" r="8" fill="var(--green)"/><text x="251" y="167.8" fill="#ffffff" font-size="11" text-anchor="middle" font-weight="700">3</text></g>
+  <g class="in" style="--in: 8850ms"><rect x="475" y="127" width="158" height="22" rx="5" fill="var(--green-pale)" stroke="var(--green)" stroke-width="1.3"/><text x="488" y="142" fill="var(--ink)" class="code" font-size="11.5"><tspan fill="var(--green)">def</tspan> send_help</text><circle cx="475" cy="138" r="8" fill="var(--green)"/><text x="475" y="141.8" fill="#ffffff" font-size="11" text-anchor="middle" font-weight="700">4</text></g>
+  <g class="in" style="--in: 11650ms"><rect x="475" y="280" width="158" height="22" rx="5" fill="var(--green-pale)" stroke="var(--green)" stroke-width="1.3"/><text x="488" y="295" fill="var(--ink)" class="code" font-size="11.5"><tspan fill="var(--green)">def</tspan> check_links</text><circle cx="475" cy="291" r="8" fill="var(--green)"/><text x="475" y="294.8" fill="#ffffff" font-size="11" text-anchor="middle" font-weight="700">5</text></g>
+  <g class="out" style="--out: 15600ms"><g class="dot"><circle r="7.5" fill="var(--accent)" stroke="var(--page)" stroke-width="2"/></g></g>
+</svg>

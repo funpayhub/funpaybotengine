@@ -44,16 +44,7 @@
 
 Фильтр хендлера влияет только на хэндлер, к которому он привязан. Остальные хендлеры получат событие как обычно.
 
-.. image:: _static/filter-handler-dark.svg
-   :class: dark-only
-   :align: center
-   :width: 420px
-   :alt: Анимация: фильтр стоит между менеджером on_new_message и хендлером print_help. Сообщение «Привет!» не доходит до print_help, но доходит до print_message.
-
-.. image:: _static/filter-handler-light.svg
-   :class: light-only
-   :align: center
-   :width: 420px
+.. animation:: /_static/svg/filter-handler.svg
    :alt: Анимация: фильтр стоит между менеджером on_new_message и хендлером print_help. Сообщение «Привет!» не доходит до print_help, но доходит до print_message.
 
 .. _manager_filters:
@@ -94,16 +85,7 @@
 О :doc:`новом отзыве <api/routing/events/reviews>` FunPay сообщает системным сообщением, поэтому до хендлеров :attr:`~funpaybotengine.Router.on_new_message` он теперь не доходит. На другие
 менеджеры этот фильтр не влияет.
 
-.. image:: _static/filter-manager-dark.svg
-   :class: dark-only
-   :align: center
-   :width: 420px
-   :alt: Анимация: фильтр стоит между роутером и менеджером on_new_message. Новый отзыв не доходит до всех хендлеров этого менеджера.
-
-.. image:: _static/filter-manager-light.svg
-   :class: light-only
-   :align: center
-   :width: 420px
+.. animation:: /_static/svg/filter-manager.svg
    :alt: Анимация: фильтр стоит между роутером и менеджером on_new_message. Новый отзыв не доходит до всех хендлеров этого менеджера.
 
 .. warning::
@@ -156,16 +138,7 @@
    Сообщение: Привет!
    Сообщение от админа: Привет!
 
-.. image:: _static/filter-router-dark.svg
-   :class: dark-only
-   :align: center
-   :width: 420px
-   :alt: Анимация: фильтр стоит перед вложенным роутером admin_router. Сообщение от Ivan не доходит до всего, что находится внутри этого роутера, но доходит до print_message.
-
-.. image:: _static/filter-router-light.svg
-   :class: light-only
-   :align: center
-   :width: 420px
+.. animation:: /_static/svg/filter-router.svg
    :alt: Анимация: фильтр стоит перед вложенным роутером admin_router. Сообщение от Ivan не доходит до всего, что находится внутри этого роутера, но доходит до print_message.
 
 .. warning::

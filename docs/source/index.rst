@@ -1,13 +1,13 @@
 .. title:: funpaybotengine
 
-.. image:: _static/title-dark.svg
+.. image:: _static/svg/title-dark.svg
    :class: dark-only
    :align: center
    :width: 50%
    :alt: funpaybotengine
 
 
-.. image:: _static/title-light.svg
+.. image:: _static/svg/title-light.svg
    :class: light-only
    :align: center
    :width: 50%
@@ -113,6 +113,7 @@
    handlers
    routers
    filters
+   middlewares
 
 
 .. toctree::

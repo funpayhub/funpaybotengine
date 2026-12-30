@@ -186,28 +186,8 @@
    commands_router: send_help
    spam_router: check_links
 
-.. image:: _static/router-event-dark.svg
-   :class: dark-only wide-only
-   :align: center
-   :width: 640px
-   :alt: Анимация: сообщение проходит через менеджеры router, затем через chat_router и вложенные в него commands_router и spam_router, и только потом через orders_router.
-
-.. image:: _static/router-event-light.svg
-   :class: light-only wide-only
-   :align: center
-   :width: 640px
-   :alt: Анимация: сообщение проходит через менеджеры router, затем через chat_router и вложенные в него commands_router и spam_router, и только потом через orders_router.
-
-.. image:: _static/router-event-narrow-dark.svg
-   :class: dark-only narrow-only
-   :align: center
-   :width: 360px
-   :alt: Анимация: сообщение проходит через менеджеры router, затем через chat_router и вложенные в него commands_router и spam_router, и только потом через orders_router.
-
-.. image:: _static/router-event-narrow-light.svg
-   :class: light-only narrow-only
-   :align: center
-   :width: 360px
+.. animation:: /_static/svg/router-event.svg
+   :narrow: /_static/svg/router-event-narrow.svg
    :alt: Анимация: сообщение проходит через менеджеры router, затем через chat_router и вложенные в него commands_router и spam_router, и только потом через orders_router.
 
 На схеме у каждого роутера показаны только два менеджера, на самом деле у него есть все. Менеджер, который ждёт другое

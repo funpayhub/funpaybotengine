@@ -1,0 +1,92 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 360 518" width="420" data-step-time="1500">
+  <!-- Where the player stops: "at" is a moment of the animation, "time" is how long to stay there, both in milliseconds.
+       A step without "time" uses data-step-time. -->
+  <metadata>
+    <step at="0" time="600"/>
+    <step at="600"/>
+    <step at="1200"/>
+    <step at="1800" time="1300"/>
+    <step at="2100"/>
+    <step at="2700"/>
+    <step at="3300"/>
+    <step at="3900"/>
+    <step at="4500"/>
+    <step at="4900" time="2300"/>
+  </metadata>
+
+  <style>
+    svg { display: block; margin: 0 auto; max-width: 100%; font-family: var(--sy-f-text); }
+    .code { font-family: var(--sy-f-mono); }
+
+    /* A shape that changes is drawn twice: its new look appears over the old one.
+       --in is the moment when a shape appears, --out is the moment when it disappears. */
+    @keyframes appear { from { opacity: 0; } }
+    @keyframes disappear { to { opacity: 0; } }
+    .in { animation: appear 100ms var(--in) both; }
+    .out { animation: disappear 100ms var(--out) forwards; }
+    .in.out { animation: appear 100ms var(--in) both, disappear 100ms var(--out) forwards; }
+
+    /* The way of the dot. 1% is 50 ms. */
+    @keyframes travel {
+      0% { transform: translate(180px, 28px); }
+      9% { transform: translate(180px, 58px); }
+      15% { transform: translate(180px, 58px); }
+      21% { transform: translate(180px, 124px); }
+      27% { transform: translate(180px, 124px); }
+      33% { transform: translate(180px, 180px); }
+      45% { transform: translate(180px, 180px); }
+      51% { transform: translate(180px, 220px); }
+      57% { transform: translate(180px, 220px); }
+      63% { transform: translate(180px, 278px); }
+      69% { transform: translate(180px, 278px); }
+      75% { transform: translate(180px, 328px); }
+      81% { transform: translate(180px, 328px); }
+      87%, 100% { transform: translate(180px, 369px); }
+    }
+    .dot { animation: travel 5000ms linear both; }
+  </style>
+
+  <rect x="0" y="0" width="360" height="46" rx="8" fill="var(--panel)"/>
+  <g transform="translate(0 56)">
+    <g class="out" style="--out: 0ms"><text x="14" y="-37" fill="var(--ink)" class="code" font-size="12.5" text-anchor="start" font-weight="700">Событие</text><text x="14" y="-19" fill="var(--ink)" font-size="11.5" text-anchor="start">Новое сообщение: «!help».</text></g>
+    <g class="in out" style="--in: 100ms; --out: 600ms"><text x="14" y="-37" fill="var(--ink)" class="code" font-size="12.5" text-anchor="start" font-weight="700">on_new_message</text><text x="14" y="-19" fill="var(--ink)" font-size="11.5" text-anchor="start">Событие подходит. Теперь его хендлер.</text></g>
+    <g class="in out" style="--in: 700ms; --out: 1200ms"><text x="14" y="-37" fill="var(--ink)" class="code" font-size="12.5" text-anchor="start" font-weight="700">outer: до next_call</text><text x="14" y="-19" fill="var(--ink)" font-size="11.5" text-anchor="start">Внешняя мидлварь хендлера, до фильтра.</text></g>
+    <g class="in out" style="--in: 1300ms; --out: 1800ms"><text x="14" y="-37" fill="var(--ink)" class="code" font-size="12.5" text-anchor="start" font-weight="700">Фильтр</text><text x="14" y="-19" fill="var(--ink)" font-size="11.5" text-anchor="start">Проверяем: текст сообщения - «!help»?</text></g>
+    <g class="in out" style="--in: 1900ms; --out: 2100ms"><text x="14" y="-37" fill="var(--ink)" class="code" font-size="12.5" text-anchor="start" font-weight="700">Фильтр</text><text x="14" y="-19" fill="var(--ink)" font-size="11.5" text-anchor="start">Да. Событие проходит дальше.</text></g>
+    <g class="in out" style="--in: 2200ms; --out: 2700ms"><text x="14" y="-37" fill="var(--ink)" class="code" font-size="12.5" text-anchor="start" font-weight="700">inner: до next_call</text><text x="14" y="-19" fill="var(--ink)" font-size="11.5" text-anchor="start">Внутренняя мидлварь хендлера, после фильтра.</text></g>
+    <g class="in out" style="--in: 2800ms; --out: 3300ms"><text x="14" y="-37" fill="var(--ink)" class="code" font-size="12.5" text-anchor="start" font-weight="700">print_help</text><text x="14" y="-19" fill="var(--ink)" font-size="11.5" text-anchor="start">Хендлер сработал.</text></g>
+    <g class="in out" style="--in: 3400ms; --out: 3900ms"><text x="14" y="-37" fill="var(--ink)" class="code" font-size="12.5" text-anchor="start" font-weight="700">inner: после next_call</text><text x="14" y="-19" fill="var(--ink)" font-size="11.5" text-anchor="start">Внутренняя мидлварь хендлера закончила.</text></g>
+    <g class="in out" style="--in: 4000ms; --out: 4500ms"><text x="14" y="-37" fill="var(--ink)" class="code" font-size="12.5" text-anchor="start" font-weight="700">outer: после next_call</text><text x="14" y="-19" fill="var(--ink)" font-size="11.5" text-anchor="start">Внешняя мидлварь хендлера закончила.</text></g>
+    <g class="in" style="--in: 4600ms"><text x="14" y="-37" fill="var(--ink)" class="code" font-size="12.5" text-anchor="start" font-weight="700">Сработали обе мидлвари хендлера</text><text x="14" y="-19" fill="var(--ink)" font-size="11.5" text-anchor="start">Каждая - и до next_call, и после.</text></g>
+    <rect x="76" y="2" width="208" height="28" rx="14" fill="var(--event)" stroke="var(--accent)" stroke-width="1.5"/><text x="180" y="20.5" fill="var(--ink)" font-size="12" text-anchor="middle">новое сообщение: «!help»</text>
+    <path d="M180 31V51" stroke="var(--line)" stroke-width="1.5" fill="none"/><path d="M176 50.5L180 57L184 50.5Z" fill="var(--line)"/>
+    <path d="M180 97V117" stroke="var(--line)" stroke-width="1.5" fill="none"/><path d="M176 116.5L180 123L184 116.5Z" fill="var(--line)"/>
+    <rect x="4" y="58" width="352" height="38" rx="7" fill="none" stroke="var(--line)" stroke-width="1.5"/><text x="180" y="72.5" fill="var(--muted)" font-size="11" text-anchor="middle">менеджер</text><text x="180" y="88" fill="var(--muted)" class="code" font-size="12" text-anchor="middle">on_new_message</text><rect x="4" y="124" width="352" height="268" rx="9" fill="none" stroke="var(--line)" stroke-width="1.5"/><text x="180" y="138.5" fill="var(--muted)" font-size="11" text-anchor="middle">внешняя мидлварь хендлера</text><text x="180" y="154" fill="var(--muted)" class="code" font-size="12" text-anchor="middle">outer</text><path d="M12 369H348" stroke="var(--line)" stroke-width="1" stroke-dasharray="2 3"/><text x="180" y="384.5" fill="var(--muted)" font-size="11" text-anchor="middle">код после next_call</text>
+    <g class="in" style="--in: 450ms"><path d="M180 31V51" stroke="var(--muted)" stroke-width="1.5" fill="none"/><path d="M176 50.5L180 57L184 50.5Z" fill="var(--muted)"/><rect x="4" y="58" width="352" height="38" rx="7" fill="var(--blue-pale)" stroke="var(--blue)" stroke-width="1.5"/><text x="180" y="72.5" fill="var(--muted)" font-size="11" text-anchor="middle">менеджер</text><text x="180" y="88" fill="var(--ink)" class="code" font-size="12" text-anchor="middle">on_new_message</text></g>
+    <g class="in" style="--in: 1050ms"><path d="M180 97V117" stroke="var(--muted)" stroke-width="1.5" fill="none"/><path d="M176 116.5L180 123L184 116.5Z" fill="var(--muted)"/><rect x="4" y="124" width="352" height="268" rx="9" fill="var(--blue-pale)" stroke="var(--blue)" stroke-width="1.5"/><text x="180" y="138.5" fill="var(--muted)" font-size="11" text-anchor="middle">внешняя мидлварь хендлера</text><text x="180" y="154" fill="var(--ink)" class="code" font-size="12" text-anchor="middle">outer</text><path d="M12 369H348" stroke="var(--line)" stroke-width="1" stroke-dasharray="2 3"/><text x="180" y="384.5" fill="var(--muted)" font-size="11" text-anchor="middle">код после next_call</text></g>
+    <path d="M180 163V175" stroke="var(--line)" stroke-width="1.5" fill="none"/><path d="M176 174.5L180 181L184 174.5Z" fill="var(--line)"/><text x="191" y="175" fill="var(--muted)" class="code" font-size="9.5" text-anchor="start">next_call(ctx)</text><path d="M180 207V213" stroke="var(--line)" stroke-width="1.5" fill="none"/><path d="M176 212.5L180 219L184 212.5Z" fill="var(--line)"/><rect x="36" y="220" width="288" height="131" rx="9" fill="none" stroke="var(--line)" stroke-width="1.5"/><text x="180" y="234.5" fill="var(--muted)" font-size="11" text-anchor="middle">внутренняя мидлварь хендлера</text><text x="180" y="250" fill="var(--muted)" class="code" font-size="12" text-anchor="middle">inner</text><path d="M44 328H316" stroke="var(--line)" stroke-width="1" stroke-dasharray="2 3"/><text x="180" y="343.5" fill="var(--muted)" font-size="11" text-anchor="middle">код после next_call</text>
+    <g class="in" style="--in: 1650ms"><path d="M180 163V175" stroke="var(--muted)" stroke-width="1.5" fill="none"/><path d="M176 174.5L180 181L184 174.5Z" fill="var(--muted)"/><text x="191" y="175" fill="var(--ink)" class="code" font-size="9.5" text-anchor="start">next_call(ctx)</text></g>
+    <g class="in" style="--in: 2550ms"><path d="M180 207V213" stroke="var(--muted)" stroke-width="1.5" fill="none"/><path d="M176 212.5L180 219L184 212.5Z" fill="var(--muted)"/><rect x="36" y="220" width="288" height="131" rx="9" fill="var(--blue-soft)" stroke="var(--blue)" stroke-width="1.5"/><text x="180" y="234.5" fill="var(--muted)" font-size="11" text-anchor="middle">внутренняя мидлварь хендлера</text><text x="180" y="250" fill="var(--ink)" class="code" font-size="12" text-anchor="middle">inner</text><path d="M44 328H316" stroke="var(--line)" stroke-width="1" stroke-dasharray="2 3"/><text x="180" y="343.5" fill="var(--muted)" font-size="11" text-anchor="middle">код после next_call</text></g>
+    <rect x="60" y="278" width="240" height="38" rx="7" fill="none" stroke="var(--line)" stroke-width="1.5"/><text x="180" y="292.5" fill="var(--muted)" font-size="11" text-anchor="middle">хендлер</text><text x="180" y="308" fill="var(--muted)" class="code" font-size="12" text-anchor="middle"><tspan fill="var(--muted)">def</tspan> print_help</text><path d="M180 259V271" stroke="var(--line)" stroke-width="1.5" fill="none"/><path d="M176 270.5L180 277L184 270.5Z" fill="var(--line)"/><text x="191" y="271" fill="var(--muted)" class="code" font-size="9.5" text-anchor="start">next_call(ctx)</text>
+    <g class="in" style="--in: 3150ms"><path d="M180 259V271" stroke="var(--muted)" stroke-width="1.5" fill="none"/><path d="M176 270.5L180 277L184 270.5Z" fill="var(--muted)"/><text x="191" y="271" fill="var(--ink)" class="code" font-size="9.5" text-anchor="start">next_call(ctx)</text><rect x="60" y="278" width="240" height="38" rx="7" fill="var(--green-pale)" stroke="var(--green)" stroke-width="1.5"/><text x="180" y="292.5" fill="var(--muted)" font-size="11" text-anchor="middle">хендлер</text><text x="180" y="308" fill="var(--ink)" class="code" font-size="12" text-anchor="middle"><tspan fill="var(--green)">def</tspan> print_help</text></g>
+    <g class="in" style="--in: 3750ms"><path d="M180 317V321" stroke="var(--muted)" stroke-width="1.5" fill="none"/><path d="M176 320.5L180 327L184 320.5Z" fill="var(--muted)"/><path d="M44 328H316" stroke="var(--blue)" stroke-width="1" stroke-dasharray="2 3"/><text x="180" y="343.5" fill="var(--ink)" font-size="11" text-anchor="middle">код после next_call</text></g>
+    <g class="in" style="--in: 4350ms"><path d="M180 352V362" stroke="var(--muted)" stroke-width="1.5" fill="none"/><path d="M176 361.5L180 368L184 361.5Z" fill="var(--muted)"/><path d="M12 369H348" stroke="var(--blue)" stroke-width="1" stroke-dasharray="2 3"/><text x="180" y="384.5" fill="var(--ink)" font-size="11" text-anchor="middle">код после next_call</text></g>
+    <rect x="135" y="182" width="90" height="24" rx="12" fill="var(--ink)"/><path d="M149 189h12l-4.6 5.4v5l-2.8 -1.6v-3.4z" fill="var(--page)"/><text x="190" y="198.5" fill="var(--page)" font-size="12" text-anchor="middle" font-weight="600">фильтр</text>
+    <g class="in out" style="--in: 450ms; --out: 700ms"><rect x="4" y="58" width="352" height="38" rx="7" fill="none" stroke="var(--accent)" stroke-width="2.5"/></g>
+    <g class="in out" style="--in: 1050ms; --out: 1300ms"><rect x="4" y="124" width="352" height="268" rx="9" fill="none" stroke="var(--accent)" stroke-width="2.5"/></g>
+    <g class="in out" style="--in: 1650ms; --out: 1900ms"><rect x="135" y="182" width="90" height="24" rx="12" fill="none" stroke="var(--accent)" stroke-width="2.5"/></g>
+    <g class="in out" style="--in: 1900ms; --out: 2200ms"><rect x="135" y="182" width="90" height="24" rx="12" fill="none" stroke="var(--accent)" stroke-width="2.5"/></g>
+    <g class="in out" style="--in: 2550ms; --out: 2800ms"><rect x="36" y="220" width="288" height="131" rx="9" fill="none" stroke="var(--accent)" stroke-width="2.5"/></g>
+    <g class="in out" style="--in: 3150ms; --out: 3400ms"><rect x="60" y="278" width="240" height="38" rx="7" fill="none" stroke="var(--accent)" stroke-width="2.5"/></g>
+    <g class="in out" style="--in: 3750ms; --out: 4000ms"><rect x="36" y="220" width="288" height="131" rx="9" fill="none" stroke="var(--accent)" stroke-width="2.5"/></g>
+    <g class="in out" style="--in: 4350ms; --out: 4600ms"><rect x="4" y="124" width="352" height="268" rx="9" fill="none" stroke="var(--accent)" stroke-width="2.5"/></g>
+    <g class="in" style="--in: 1900ms"><circle cx="231" cy="194" r="8.5" fill="var(--green)" stroke="var(--page)" stroke-width="2"/><path d="M227.2 194.3l2.7 2.8l5 -5.6" stroke="#ffffff" stroke-width="1.8" fill="none"/></g>
+    <g class="out" style="--out: 4600ms"><g class="dot"><circle r="7.5" fill="var(--accent)" stroke="var(--page)" stroke-width="2"/></g></g>
+    <path d="M4 406H356" stroke="var(--line)" opacity=".6"/>
+    <text x="4" y="427" font-size="11.5" fill="var(--muted)">Фильтр:<tspan dx="7" class="code" fill="var(--ink)">MessageTextFilter('!help')</tspan></text>
+    <rect x="5" y="439" width="20" height="13" rx="3" fill="var(--green-pale)" stroke="var(--green)" stroke-width="1.5"/>
+    <text x="32" y="450" fill="var(--ink)" font-size="11.5" text-anchor="start">получит событие</text>
+    <rect x="165" y="439" width="20" height="13" rx="3" fill="none" stroke="var(--line)" stroke-width="1.5" stroke-dasharray="4 3"/>
+    <text x="192" y="450" fill="var(--ink)" font-size="11.5" text-anchor="start">событие сюда не дойдёт</text>
+  </g>
+</svg>
