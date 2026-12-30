@@ -14,7 +14,7 @@ release = '0.11.0'
 # -- General configuration ---------------------------------------------------
 # https://www.sphinx-doc.org/en/master/usage/configuration.html#general-configuration
 
-extensions = ['sphinx.ext.autodoc', 'sphinx_design']
+extensions = ['sphinx.ext.autodoc', 'sphinx_design', 'sphinx_iconify']
 
 templates_path = ['_templates']
 exclude_patterns = []
@@ -25,7 +25,9 @@ language = 'ru'
 # https://www.sphinx-doc.org/en/master/usage/configuration.html#options-for-html-output
 
 html_static_path = ['_static']
-html_css_files = ['signatures.css', 'colors.css', 'sphinx_iconify']
+html_css_files = ['signatures.css', 'colors.css']
+html_title = f'{project} {release}'
+html_js_files = ['/titlebar.js']
 
 
 # --- Theme ---

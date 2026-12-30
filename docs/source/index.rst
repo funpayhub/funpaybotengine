@@ -91,6 +91,8 @@ funpaybotengine
    :hidden:
 
    installation
+   getting_started
+   handlers
 
 
 .. toctree::
