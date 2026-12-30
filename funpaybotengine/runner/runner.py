@@ -18,6 +18,7 @@ from funpaybotengine.storage.base import Storage
 from funpaybotengine.dispatching.events import BotAuthenticatedEvent, BotUnauthenticatedEvent
 
 from .config import Backoff, RunnerConfig
+from ..storage import InMemoryStorage
 from ..dispatching import NewEventsPack
 from .event_collector import EventCollector
 
@@ -44,97 +45,72 @@ class EventsPack:
 
 
 class Runner:
-    def __init__(
-        self,
-        bot: Bot,
-        *,
-        config: RunnerConfig | None = None,
-        session_storage: Storage | None = None,
-    ) -> None:
+    def __init__(self, bot: Bot) -> None:
         self._bot = bot
-        self._config = config
-        self._session_storage = session_storage or None
 
     @property
     def bot(self) -> Bot:
         return self._bot
-
-    @property
-    def config(self) -> RunnerConfig | None:
-        return self._config
-
-    @property
-    def session_storage(self) -> Storage | None:
-        return self._session_storage
 
     async def listen(
         self,
         config: RunnerConfig | None = None,
         session_storage: Storage | None = None,
     ) -> AsyncGenerator[tuple[RunnerEvent[Any] | BotEngineEvent[Any], EventsPack], None]:
-        config = (
-            config
-            if config is not None
-            else self.config
-            if self.config is not None
-            else RunnerConfig()
-        )
-        storage = session_storage if session_storage is not None else self._session_storage
+        config = config if config is not None else RunnerConfig()
+        storage = session_storage if session_storage is not None else InMemoryStorage()
         collector = EventCollector(self.bot, config, session_storage=storage)
         backoff = Backoff(config.backoff_config)
 
         initialized = False
+        authenticated = True
 
         while True:
-            sleep_time: float | None = None
             start = time.monotonic()
             pack = EventsPack([])
+            error: Exception | None = None
 
             try:
                 if not initialized:
-                    # Already saved cursor is kept, so that no order events are lost on retry.
                     if collector.feed_cursor is None:
                         await collector.init_feed()
                     await collector.init_chats()
                     initialized = True
 
                 pack.events.extend(await collector.get_events())
-                if backoff.counter:
-                    backoff.reset()
+                if backoff.attempt:
+                    backoff.attempt = 0
                     logger.info('Connection established. Continuing collecting events.')
-                    if config.on_unauthenticated_error_policy == 'event':
-                        pack.events.insert(0, BotAuthenticatedEvent(object=None))
+                if not authenticated:
+                    authenticated = True
+                    pack.events.insert(0, BotAuthenticatedEvent(object=None))
+                pack.events.insert(0, NewEventsPack(object=pack.id))
 
-            except UnauthenticatedError:
-                logger.warning(
-                    'Bot is unauthenticated. Executing current policy %r.',
-                    config.on_unauthenticated_error_policy,
-                )
+            except UnauthenticatedError as e:
+                error = e
+                backoff.attempt += 1
+                logger.warning('Bot is unauthenticated. Current attempt: %d.', backoff.attempt)
+                if authenticated:
+                    authenticated = False
+                    pack.events = [BotUnauthenticatedEvent(object=e)]
 
-                if config.on_unauthenticated_error_policy in ['event', 'ignore']:
-                    sleep_time = next(backoff)
-                    logger.warning('Current attempt: %d. Delay: %f.', backoff.counter, sleep_time)
-                    if backoff.counter == 1 and config.on_unauthenticated_error_policy == 'event':
-                        pack.events = [BotUnauthenticatedEvent(object=sleep_time)]
-
-                elif config.on_unauthenticated_error_policy == 'stop':
-                    return
-            except Exception:
-                sleep_time = next(backoff)
+            except Exception as e:
+                error = e
+                backoff.attempt += 1
                 logger.error(
-                    'Failed to collect events. Current attempt: %d. Delay: %f.',
-                    backoff.counter,
-                    sleep_time,
+                    'Failed to collect events. Current attempt: %d.',
+                    backoff.attempt,
                     exc_info=True,
                 )
-
-            if not backoff.counter:
-                pack.events.insert(0, NewEventsPack(object=pack.id))
 
             for i in pack.events:
                 yield i, pack
 
-            await _sleep(start, sleep_time if sleep_time else config.interval)
+            if error is not None and not await config.on_error(error, backoff):
+                logger.warning('Listening is stopped by the `on_error` hook.')
+                return
+
+            await _sleep(start, config.interval)
 
 
 async def _sleep(start_time: int | float, interval: int | float) -> None:

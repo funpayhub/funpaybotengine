@@ -1,12 +1,22 @@
 from __future__ import annotations
 
 
-__all__ = ('RunnerConfig', 'BackoffConfig', 'Backoff')
+__all__ = ('RunnerConfig', 'BackoffConfig', 'Backoff', 'OnErrorHookProto', 'always_retry_hook')
 
 
 import asyncio
-from typing import Literal
+from typing import Protocol
 from dataclasses import dataclass
+
+
+class OnErrorHookProto(Protocol):
+    async def __call__(self, error: Exception, backoff: Backoff, /) -> bool:
+        pass
+
+
+async def always_retry_hook(error: Exception, backoff: Backoff, /) -> bool:
+    await backoff.sleep()
+    return True
 
 
 @dataclass(frozen=True)
@@ -52,16 +62,19 @@ class RunnerConfig:
     event for a chat whose only new messages they are.
     """
 
-    on_unauthenticated_error_policy: Literal['ignore', 'event', 'stop'] = 'ignore'
+    on_error: OnErrorHookProto = always_retry_hook
     """
-    What to do when an :class:`~funpaybotengine.exceptions.account_errors.UnauthenticatedError`
-    occurred during fetching updates process?
-    
-    - ``ignore``: ignore the error and continue fetching updates.
-    - ``event``: yield an error event and continue fetching updates.
-    - ``stop``: stop fetching updates, exit a function.
-    
-    Defaults to ``ignore``.
+    Async hook that decides whether to continue after an error while getting updates.
+
+    It gets the error and a :class:`~funpaybotengine.runner.config.Backoff`, and must return
+    ``True`` to try again or ``False`` to stop listening. If the hook raises an exception,
+    listening stops with that exception.
+
+    The hook should wait before returning ``True``, for example with
+    :meth:`Backoff.sleep() <funpaybotengine.runner.config.Backoff.sleep>`. There is always at
+    least :attr:`~funpaybotengine.runner.config.RunnerConfig.interval` between attempts.
+
+    By default, the runner waits and always tries again.
     """
 
     backoff_config: BackoffConfig = BackoffConfig()
@@ -72,52 +85,20 @@ class RunnerConfig:
 
 
 class Backoff:
+    """
+    Delays between attempts to get updates after errors.
+
+    :param config: Settings of the delays.
+    """
+
     def __init__(self, config: BackoffConfig) -> None:
         self.config = config
-        self._next_delay = config.min_delay
-        self._current_delay = 0.0
-        self._counter = 0
+        self.attempt = 0
+        """Number of failed attempts in a row. It is set by the runner."""
 
-    def __iter__(self) -> Backoff:
-        return self
-
-    @property
-    def min_delay(self) -> float:
-        return self.config.min_delay
-
-    @property
-    def max_delay(self) -> float:
-        return self.config.max_delay
-
-    @property
-    def factor(self) -> float:
-        return self.config.factor
-
-    @property
-    def next_delay(self) -> float:
-        return self._next_delay
-
-    @property
-    def current_delay(self) -> float:
-        return self._current_delay
-
-    @property
-    def counter(self) -> int:
-        return self._counter
-
-    async def asleep(self) -> None:
-        await asyncio.sleep(next(self))
-
-    def _calculate_next(self, value: float) -> float:
-        return min(value * self.factor, self.max_delay)
-
-    def __next__(self) -> float:
-        self._current_delay = self._next_delay
-        self._next_delay = self._calculate_next(self._next_delay)
-        self._counter += 1
-        return self._current_delay
-
-    def reset(self) -> None:
-        self._current_delay = 0.0
-        self._counter = 0
-        self._next_delay = self.min_delay
+    async def sleep(self) -> None:
+        """Wait before the next attempt. The more failed attempts, the longer the delay."""
+        delay = self.config.min_delay
+        for _ in range(1, self.attempt):
+            delay = min(delay * self.config.factor, self.config.max_delay)
+        await asyncio.sleep(delay)

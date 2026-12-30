@@ -9,6 +9,7 @@ from funpaybotengine import Bot
 from funpaybotengine.types import OrderType, OrderStatus
 from funpaybotengine.methods import RunnerRequest
 from funpaybotengine.exceptions import (
+    BannedError,
     NetworkError,
     NotFoundError,
     ForbiddenError,
@@ -21,11 +22,16 @@ from funpaybotengine.exceptions import (
 )
 from funpaybotengine.types.chat import PrivateChatPreview
 from funpaybotengine.dispatching import Router, Dispatcher, FinalOrderStatusFilter
-from funpaybotengine.runner.config import RunnerConfig, BackoffConfig
+from funpaybotengine.runner.config import Backoff, RunnerConfig, BackoffConfig
 from funpaybotengine.runner.runner import Runner, EventsPack
 from funpaybotengine.types.new_api import FeedEvent, OrderInfo, FeedEventsBatch
 from funpaybotengine.types.messages import Message, MessageMeta, MessageType
-from funpaybotengine.dispatching.events import builtin_events as e
+from funpaybotengine.dispatching.events import (
+    NewEventsPack,
+    BotAuthenticatedEvent,
+    BotUnauthenticatedEvent,
+    builtin_events as e,
+)
 from funpaybotengine.runner.event_collector import EventCollector
 
 
@@ -445,7 +451,7 @@ def test_runner_retries_after_http_errors(bot: FakeBot, error: type[Exception]) 
             interval=0.01, backoff_config=BackoffConfig(min_delay=0.01, max_delay=0.02)
         )
         events: list[Any] = []
-        listener = Runner(bot, config=config).listen()
+        listener = Runner(bot).listen(config)
 
         async def listen() -> None:
             async for event, _ in listener:
@@ -473,8 +479,10 @@ def test_runner_retries_after_http_errors(bot: FakeBot, error: type[Exception]) 
 def test_order_events_are_not_lost_during_failed_startup(bot: FakeBot) -> None:
     async def inner() -> str:
         bot.runner_errors = [http_error(FunPayServerError)]
-        config = RunnerConfig(backoff_config=BackoffConfig(min_delay=0.01, max_delay=0.02))
-        listener = Runner(bot, config=config).listen()
+        config = RunnerConfig(
+            interval=0.01, backoff_config=BackoffConfig(min_delay=0.01, max_delay=0.02)
+        )
+        listener = Runner(bot).listen(config)
 
         async def update() -> None:
             while not bot.feed_requests:
@@ -494,20 +502,167 @@ def test_order_events_are_not_lost_during_failed_startup(bot: FakeBot) -> None:
     assert asyncio.run(inner()) == 'S1'
 
 
-@pytest.mark.parametrize('source', ['runner', 'status', 'feed'])
-def test_login_errors_follow_the_policy(bot: FakeBot, source: str) -> None:
-    async def inner() -> list[Any]:
-        login_error = UnauthenticatedError(cast(Any, SimpleNamespace(path='api')))
-        if source == 'runner':
-            bot.is_authenticated = False
-        elif source == 'status':
-            bot.runner_errors = [login_error]
-        else:
-            bot.feed_errors = [login_error]
-        config = RunnerConfig(on_unauthenticated_error_policy='stop')
-        return [event async for event, _ in Runner(bot, config=config).listen()]
+def login_error() -> UnauthenticatedError:
+    return UnauthenticatedError(cast(Any, SimpleNamespace(path='api')))
 
-    assert asyncio.run(asyncio.wait_for(inner(), timeout=3)) == []
+
+def listen(bot: FakeBot, on_error: Any = None, until: type | None = None) -> list[Any]:
+    """Collect events until the runner stops or sends an event of the specified type."""
+
+    async def inner() -> list[Any]:
+        config = RunnerConfig(
+            interval=0.01, backoff_config=BackoffConfig(min_delay=0.01, max_delay=0.02)
+        )
+        if on_error is not None:
+            config.on_error = on_error
+        events: list[Any] = []
+        listener = Runner(bot).listen(config)
+        async for event, _ in listener:
+            events.append(event)
+            if until is not None and isinstance(event, until):
+                break
+        await listener.aclose()
+        return events
+
+    return asyncio.run(asyncio.wait_for(inner(), timeout=3))
+
+
+@pytest.mark.parametrize('source', ['runner', 'status', 'feed'])
+def test_hook_stops_on_login_error(bot: FakeBot, source: str) -> None:
+    if source == 'runner':
+        bot.is_authenticated = False
+    elif source == 'status':
+        bot.runner_errors = [login_error()]
+    else:
+        bot.feed_errors = [login_error()]
+
+    async def on_error(error: Exception, _: Backoff) -> bool:
+        return not isinstance(error, UnauthenticatedError)
+
+    events = listen(bot, on_error)
+    assert [type(i) for i in events] == [BotUnauthenticatedEvent]
+    assert isinstance(events[0].exception, UnauthenticatedError)
+
+
+def test_hook_gets_every_error(bot: FakeBot) -> None:
+    errors = [http_error(FunPayServerError), login_error(), http_error(NetworkError)]
+    last_error = http_error(NotFoundError)
+    # Startup fails 3 times, then 2 requests succeed: startup and getting events.
+    bot.runner_errors = [*errors, None, None, last_error]
+    calls: list[tuple[Exception, int]] = []
+
+    async def on_error(error: Exception, backoff: Backoff) -> bool:
+        calls.append((error, backoff.attempt))
+        return error is not last_error
+
+    listen(bot, on_error)
+    assert calls == [(errors[0], 1), (errors[1], 2), (errors[2], 3), (last_error, 1)]
+
+
+def test_error_of_hook_stops_listening(bot: FakeBot) -> None:
+    bot.runner_errors = [http_error(FunPayServerError)]
+
+    async def on_error(*_: Any) -> bool:
+        raise LookupError
+
+    with pytest.raises(LookupError):
+        listen(bot, on_error)
+
+
+def test_login_event_is_sent_before_hook(bot: FakeBot) -> None:
+    error = login_error()
+    bot.runner_errors = [error]
+    calls: list[Any] = []
+
+    async def on_error(*_: Any) -> bool:
+        calls.append('hook')
+        raise LookupError
+
+    async def inner() -> None:
+        async for event, _ in Runner(bot).listen(RunnerConfig(on_error=on_error)):
+            calls.append(event.object)
+
+    with pytest.raises(LookupError):
+        asyncio.run(asyncio.wait_for(inner(), timeout=3))
+    assert calls == [error, 'hook']
+
+
+@pytest.mark.parametrize(['hook_delay', 'expected'], [[0, 0.2], [0.3, 0.3]])
+def test_interval_is_minimal_time_between_attempts(
+    bot: FakeBot, hook_delay: float, expected: float
+) -> None:
+    bot.runner_errors = [http_error(FunPayServerError), http_error(FunPayServerError)]
+    calls: list[float] = []
+
+    async def on_error(_: Exception, backoff: Backoff) -> bool:
+        calls.append(asyncio.get_running_loop().time())
+        await asyncio.sleep(hook_delay)
+        return backoff.attempt < 2
+
+    async def inner() -> None:
+        async for _ in Runner(bot).listen(RunnerConfig(interval=0.2, on_error=on_error)):
+            pass
+
+    asyncio.run(asyncio.wait_for(inner(), timeout=3))
+    assert expected - 0.05 < calls[1] - calls[0] < expected + 0.15
+
+
+def test_listening_is_stopped_during_backoff(bot: FakeBot) -> None:
+    async def inner() -> None:
+        bot.runner_errors = [http_error(FunPayServerError)]
+        sleeping = asyncio.Event()
+
+        async def on_error(_: Exception, backoff: Backoff) -> bool:
+            sleeping.set()
+            await backoff.sleep()
+            return True
+
+        listening = asyncio.create_task(
+            bot.listen_events(Dispatcher(), config=RunnerConfig(on_error=on_error))
+        )
+        await sleeping.wait()
+        await bot.stop_listening()
+        await listening
+
+    asyncio.run(asyncio.wait_for(inner(), timeout=1))
+
+
+def test_backoff_delays(monkeypatch: pytest.MonkeyPatch) -> None:
+    delays: list[float] = []
+
+    async def sleep(delay: float) -> None:
+        delays.append(delay)
+
+    monkeypatch.setattr(asyncio, 'sleep', sleep)
+    backoff = Backoff(BackoffConfig())
+    for attempt in (1, 2, 3, 4, 5, 6, 10_000, 1):
+        backoff.attempt = attempt
+        asyncio.run(backoff.sleep())
+    assert delays == pytest.approx([6, 7.8, 10.14, 13.182, 17.1366, 18, 18, 6])
+
+
+def test_login_events_are_sent_once(bot: FakeBot) -> None:
+    server_error = http_error(FunPayServerError)
+    bot.runner_errors = [server_error, login_error(), server_error, login_error()]
+
+    events = listen(bot, until=BotAuthenticatedEvent)
+    assert [type(i) for i in events] == [
+        BotUnauthenticatedEvent,
+        NewEventsPack,
+        BotAuthenticatedEvent,
+    ]
+    assert isinstance(events[0].exception, UnauthenticatedError)
+
+
+def test_no_login_events_for_other_errors(bot: FakeBot) -> None:
+    bot.runner_errors = [http_error(FunPayServerError), http_error(NetworkError)]
+    assert [type(i) for i in listen(bot, until=NewEventsPack)] == [NewEventsPack]
+
+    async def stop(*_: Any) -> bool:
+        return False
+
+    bot.runner_errors = [None, None, http_error(BannedError)]
+    assert [type(i) for i in listen(bot, stop)] == [NewEventsPack]
 
 
 def test_order_info_is_fetched_lazily_if_missing(bot: FakeBot) -> None:

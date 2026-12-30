@@ -20,6 +20,7 @@ from eventry.asyncio import (
 )
 
 from funpaybotengine.base import BindableObject
+from funpaybotengine.exceptions import UnauthenticatedError
 
 
 EventObject = TypeVar('EventObject')
@@ -99,13 +100,13 @@ class ExceptionEvent(BotEngineEvent[Exception], event_name='error'):
         }
 
 
-class BotUnauthenticatedEvent(BotEngineEvent[float], event_name='unauthorized'):
+class BotUnauthenticatedEvent(BotEngineEvent[UnauthenticatedError], event_name='unauthorized'):
     @property
-    def delay(self) -> float:
+    def exception(self) -> UnauthenticatedError:
         return self.object
 
     def context_injection(self) -> dict[str, Any]:
-        return super().context_injection() | {'delay': self.delay}
+        return super().context_injection() | {'exception': self.object}
 
 
 class BotAuthenticatedEvent(BotEngineEvent[None], event_name='authorized'): ...
