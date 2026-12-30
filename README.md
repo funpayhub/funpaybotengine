@@ -1,3 +1,9 @@
+<p align="right">
+  <picture><source media="all" srcset="https://raw.githubusercontent.com/funpayhub/.github/master/assets/mascot/svg/mascot-star-text.svg#svgView(viewBox(1000%2C0%2C420%2C684))"><img align="left" width="90" alt=""></picture>
+  <a href="https://github.com/funpayhub/funpaybotengine"><picture><source media="all" srcset="https://raw.githubusercontent.com/funpayhub/.github/master/assets/mascot/svg/mascot-star-text.svg"><img align="right" width="90" alt=""></picture></a>
+  <a href="https://github.com/funpayhub/funpaybotengine"><b>Понравился проект? А как же  ⭐</b></a>
+</p>
+
 <p align="center">
   <a href="https://docs.conclave.bot/funpaybotengine/latest/">
     <picture>
@@ -65,8 +71,6 @@
     </td>
   </tr>
 </table>
-
-<img src="https://raw.githubusercontent.com/funpayhub/.github/master/assets/mascot/svg/mascot-2-lantern-text.svg" align="right" width="110" alt="Маскот с фонарём">
 
 <h2 align="center">Ваш бот начинается здесь</h2>
 
