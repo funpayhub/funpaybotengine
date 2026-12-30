@@ -3,16 +3,16 @@ from __future__ import annotations
 
 __all__ = ['GetCatalog']
 
-from funpaybotengine.methods.base import FunPayJsonMethod
-from funpaybotengine.types.new_api import GetCatalogAPIResponse
+from funpaybotengine.types.new_api import Catalog
 from funpaybotengine.client.session import HTTPMethod
+from funpaybotengine.methods.new_api.base import FunPayNewApiMethod
 
 
-class GetCatalog(FunPayJsonMethod[GetCatalogAPIResponse]):
+class GetCatalog(FunPayNewApiMethod[Catalog]):
     """
     Get the catalog of all games and their sections.
 
-    :return: :class:`~funpaybotengine.types.new_api.catalog.GetCatalogAPIResponse` object.
+    :return: :class:`~funpaybotengine.types.new_api.catalog.Catalog` object.
     """
 
     path = 'api/catalog/get'
@@ -20,4 +20,4 @@ class GetCatalog(FunPayJsonMethod[GetCatalogAPIResponse]):
     headers = {'Content-Type': 'application/json'}
     allow_anonymous = True
     allow_uninitialized = True
-    model_to_build = GetCatalogAPIResponse
+    model_to_build = Catalog

@@ -9,7 +9,7 @@ from funpaybotengine import Bot
 from funpaybotengine.types import OrderType
 from funpaybotengine.types.chat import PrivateChatPreview
 from funpaybotengine.runner.config import RunnerConfig
-from funpaybotengine.types.new_api import OrderInfo, GetOrdersAPIResponse
+from funpaybotengine.types.new_api import OrderInfo
 from funpaybotengine.types.messages import Message, MessageMeta, MessageType
 from funpaybotengine.dispatching.events import builtin_events as e
 from funpaybotengine.runner.event_collector import EventCollector
@@ -68,14 +68,17 @@ class FakeBot(Bot):
         node = SimpleNamespace(node=SimpleNamespace(id=CHAT), messages=self.messages)
         return SimpleNamespace(nodes=[SimpleNamespace(data=node)])
 
-    async def new_api_get_orders(self, *order_ids: str) -> GetOrdersAPIResponse:
+    async def new_api_get_orders(self, *order_ids: str) -> dict[str, OrderInfo]:
         self.order_requests.append(order_ids)
         if self.orders_error is not None:
             raise self.orders_error
 
         roles = {'S': 'seller', 'P': 'buyer'}
-        data = {i: order_data(i, roles[i[0]]) for i in order_ids if i[0] in roles}
-        return GetOrdersAPIResponse.model_validate({'status': 'ok', 'data': data})
+        return {
+            i: OrderInfo.model_validate(order_data(i, roles[i[0]]))
+            for i in order_ids
+            if i[0] in roles
+        }
 
     async def get_sales(self, *_: Any, **__: Any) -> Any:
         raise AssertionError('Sales page must not be requested.')

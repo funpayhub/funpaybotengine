@@ -4,7 +4,6 @@ from __future__ import annotations
 __all__ = [
     'CatalogGame',
     'Catalog',
-    'GetCatalogAPIResponse',
 ]
 
 from typing import Any
@@ -56,13 +55,3 @@ class Catalog(FunPayObject):
         if not isinstance(value, list):
             return value
         return {game['game_id']: game for game in value}
-
-
-class GetCatalogAPIResponse(FunPayObject):
-    """Result of :class:`~funpaybotengine.methods.new_api.GetCatalog`."""
-
-    status: str
-    """Response status."""
-
-    data: Catalog
-    """Catalog data."""

@@ -13,4 +13,5 @@ FunPay начал делать новый API в предверии редиза
    :maxdepth: 1
    :glob:
 
+   base
    *

@@ -3,19 +3,19 @@ from __future__ import annotations
 
 __all__ = ['GetAccount']
 
-from funpaybotengine.methods.base import FunPayJsonMethod
-from funpaybotengine.types.new_api import GetAccountAPIResponse
+from funpaybotengine.types.new_api import Account
 from funpaybotengine.client.session import HTTPMethod
+from funpaybotengine.methods.new_api.base import FunPayNewApiMethod
 
 
-class GetAccount(FunPayJsonMethod[GetAccountAPIResponse]):
+class GetAccount(FunPayNewApiMethod[Account]):
     """
     Get the account data.
 
-    :return: :class:`~funpaybotengine.types.new_api.account.GetAccountAPIResponse` object.
+    :return: :class:`~funpaybotengine.types.new_api.account.Account` object.
     """
 
     path = 'api/account/get'
     method = HTTPMethod.GET
     headers = {'Content-Type': 'application/json'}
-    model_to_build = GetAccountAPIResponse
+    model_to_build = Account

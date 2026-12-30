@@ -4,7 +4,6 @@ from .event import (
     FeedEvent as FeedEvent,
     FeedEventOrder as FeedEventOrder,
     FeedEventsBatch as FeedEventsBatch,
-    GetEventsAPIResponse as GetEventsAPIResponse,
 )
 from .order import (
     OrderInfo as OrderInfo,
@@ -18,7 +17,6 @@ from .order import (
     OrderInfoServer as OrderInfoServer,
     OrderInfoSection as OrderInfoSection,
     OrderInfoTypeData as OrderInfoTypeData,
-    GetOrdersAPIResponse as GetOrdersAPIResponse,
     OrderInfoCounterparty as OrderInfoCounterparty,
 )
 from .account import (
@@ -28,10 +26,8 @@ from .account import (
     AccountAvatar as AccountAvatar,
     AccountBalance as AccountBalance,
     AccountSession as AccountSession,
-    GetAccountAPIResponse as GetAccountAPIResponse,
 )
 from .catalog import (
     Catalog as Catalog,
     CatalogGame as CatalogGame,
-    GetCatalogAPIResponse as GetCatalogAPIResponse,
 )

@@ -5,7 +5,6 @@ __all__ = [
     'FeedEventOrder',
     'FeedEvent',
     'FeedEventsBatch',
-    'GetEventsAPIResponse',
 ]
 
 from typing import Literal, Annotated
@@ -63,13 +62,3 @@ class FeedEventsBatch(FunPayObject):
 
     cursor_expired: bool
     """Whether the cursor of the request is too old to read from."""
-
-
-class GetEventsAPIResponse(FunPayObject):
-    """Result of :class:`~funpaybotengine.methods.new_api.GetEvents`."""
-
-    status: str
-    """Response status."""
-
-    data: FeedEventsBatch
-    """Batch of events from the event feed."""

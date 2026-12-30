@@ -11,6 +11,7 @@ __all__ = (
     'NotFoundError',
     'FunPayServerError',
     'BannedError',
+    'NewApiRequestError',
 )
 
 from typing import TYPE_CHECKING, Any
@@ -35,6 +36,24 @@ class FunPayRequestError(FunPayBotEngineError):
 
 
 class BannedError(FunPayRequestError): ...
+
+
+class NewApiRequestError(FunPayRequestError):
+    """
+    New FunPay API returned a response that is not successful or has no data.
+
+    :param method: Method that was executed.
+    :param status: Response status. ``None`` if the response does not have it.
+    :param response: Decoded JSON response.
+    """
+
+    def __init__(self, method: FunPayMethod[Any], status: Any, response: Any) -> None:
+        super().__init__(method=method)
+        self.status = status
+        self.response = response
+
+    def __str__(self) -> str:
+        return f'Unexpected response for {self.method.path!r} (status: {self.status!r}).'
 
 
 class UnexpectedHTTPStatusError(FunPayRequestError):

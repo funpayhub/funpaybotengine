@@ -105,7 +105,8 @@ def link_generic_bases(
             continue
         meta = base.__pydantic_generic_metadata__
         origin = meta['origin'] or base
-        link = f':class:`~funpaybotengine.methods.{origin.__name__}`'
+        package = origin.__module__.rpartition('.')[0]
+        link = f':class:`~{package}.{origin.__name__}`'
         args = ', '.join(restify(arg, 'smart') for arg in meta['args'])
         bases[i] = rf'{link}\ [{args}]' if args else link
 

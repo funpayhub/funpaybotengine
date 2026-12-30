@@ -102,10 +102,10 @@ from funpaybotengine.types.pages import (
 from funpaybotengine.storage.base import Storage
 from funpaybotengine.runner.config import RunnerConfig
 from funpaybotengine.types.new_api import (
-    GetEventsAPIResponse,
-    GetOrdersAPIResponse,
-    GetAccountAPIResponse,
-    GetCatalogAPIResponse,
+    Account,
+    Catalog,
+    OrderInfo,
+    FeedEventsBatch,
 )
 from funpaybotengine.types.requests import (
     Action,
@@ -1320,38 +1320,38 @@ class Bot:
         return (await CheckBanned().execute(self)).response_obj
 
     # ------- New API -------
-    async def new_api_get_orders(self, *order_ids: str) -> GetOrdersAPIResponse:
+    async def new_api_get_orders(self, *order_ids: str) -> dict[str, OrderInfo]:
         """
         Get the specified orders.
 
         Uses :class:`~funpaybotengine.methods.new_api.GetOrders`.
 
         :param order_ids: Order IDs. There must be no more than 100 IDs.
-        :return: :class:`~funpaybotengine.types.new_api.order.GetOrdersAPIResponse` object.
+        :return: :class:`~funpaybotengine.types.new_api.order.OrderInfo` objects by order ID.
         """
         return (await GetOrders(order_ids=order_ids).execute(self)).response_obj
 
-    async def new_api_get_account(self) -> GetAccountAPIResponse:
+    async def new_api_get_account(self) -> Account:
         """
         Get the account data.
 
         Uses :class:`~funpaybotengine.methods.new_api.GetAccount`.
 
-        :return: :class:`~funpaybotengine.types.new_api.account.GetAccountAPIResponse` object.
+        :return: :class:`~funpaybotengine.types.new_api.account.Account` object.
         """
         return (await GetAccount().execute(self)).response_obj
 
-    async def new_api_get_catalog(self) -> GetCatalogAPIResponse:
+    async def new_api_get_catalog(self) -> Catalog:
         """
         Get the catalog of all games and their sections.
 
         Uses :class:`~funpaybotengine.methods.new_api.GetCatalog`.
 
-        :return: :class:`~funpaybotengine.types.new_api.catalog.GetCatalogAPIResponse` object.
+        :return: :class:`~funpaybotengine.types.new_api.catalog.Catalog` object.
         """
         return (await GetCatalog().execute(self)).response_obj
 
-    async def new_api_get_events(self, after: str | None = None) -> GetEventsAPIResponse:
+    async def new_api_get_events(self, after: str | None = None) -> FeedEventsBatch:
         """
         Get a batch of events from the event feed of the account.
 
@@ -1360,7 +1360,7 @@ class Bot:
         :param after: Cursor to get the events after. If ``None``, the batch has no events and its
             :attr:`~funpaybotengine.types.new_api.event.FeedEventsBatch.next_cursor` is the newest
             cursor. Defaults to ``None``.
-        :return: :class:`~funpaybotengine.types.new_api.event.GetEventsAPIResponse` object.
+        :return: :class:`~funpaybotengine.types.new_api.event.FeedEventsBatch` object.
         """
         return (await GetEvents(after=after).execute(self)).response_obj
 

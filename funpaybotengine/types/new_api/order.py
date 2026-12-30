@@ -14,7 +14,6 @@ __all__ = [
     'OrderInfoSecret',
     'OrderInfoTypeData',
     'OrderInfo',
-    'GetOrdersAPIResponse',
 ]
 
 from typing import Literal, Annotated
@@ -261,13 +260,3 @@ class OrderInfo(FunPayObject):
     def order_type(self) -> OrderType:
         """Order type as a :class:`~funpaybotengine.types.enums.OrderType` object."""
         return OrderType.SALE if self.role == 'seller' else OrderType.PURCHASE
-
-
-class GetOrdersAPIResponse(FunPayObject):
-    """Result of :class:`~funpaybotengine.methods.new_api.GetOrders`."""
-
-    status: str
-    """Response status."""
-
-    data: dict[str, OrderInfo]
-    """Orders by order ID."""

@@ -103,6 +103,8 @@ msgstr "Использует :class:`~funpaybotengine.methods.RunnerRequest`."
 #: ../../source/api/methods/get_subcategory_page.rst
 #: ../../source/api/methods/get_transactions.rst
 #: ../../source/api/methods/logout.rst ../../source/api/methods/mute_chat.rst
+#: ../../source/api/methods/new_api/base.rst
+#: ../../source/api/methods/new_api/get_events.rst
 #: ../../source/api/methods/new_api/get_orders.rst
 #: ../../source/api/methods/raise_offers.rst
 #: ../../source/api/methods/refund.rst ../../source/api/methods/review.rst
@@ -167,6 +169,7 @@ msgstr ""
 #: ../../source/api/methods/get_transactions.rst
 #: ../../source/api/methods/get_transactions_page.rst
 #: ../../source/api/methods/logout.rst ../../source/api/methods/mute_chat.rst
+#: ../../source/api/methods/new_api/base.rst
 #: ../../source/api/methods/new_api/get_account.rst
 #: ../../source/api/methods/new_api/get_catalog.rst
 #: ../../source/api/methods/new_api/get_events.rst
@@ -191,6 +194,7 @@ msgstr "Объект :class:`~funpaybotengine.types.updates.RunnerResponse`."
 
 #: ../../source/api/bot.rst ../../source/api/methods/base.rst
 #: ../../source/api/methods/base_json.rst ../../source/api/methods/refund.rst
+#: ../../source/api/methods/new_api/base.rst
 #: ../../source/api/methods/runner_request.rst
 #: ../../source/api/methods/save_offer_fields.rst
 #: ../../source/api/methods/withdraw_calc.rst
@@ -1247,9 +1251,9 @@ msgstr "ID заказов. Их должно быть не больше 100."
 #: funpaybotengine.client.bot.Bot.new_api_get_orders:6
 #: funpaybotengine.methods.new_api.get_orders.GetOrders:4 of
 msgid ""
-":class:`~funpaybotengine.types.new_api.order.GetOrdersAPIResponse` object."
+":class:`~funpaybotengine.types.new_api.order.OrderInfo` objects by order ID."
 msgstr ""
-"Объект :class:`~funpaybotengine.types.new_api.order.GetOrdersAPIResponse`."
+"Объекты :class:`~funpaybotengine.types.new_api.order.OrderInfo` по ID заказов."
 
 #: funpaybotengine.client.bot.Bot.new_api_get_account:1
 #: funpaybotengine.methods.new_api.get_account.GetAccount:1 of
@@ -1262,12 +1266,8 @@ msgstr "Использует :class:`~funpaybotengine.methods.new_api.GetAccount
 
 #: funpaybotengine.client.bot.Bot.new_api_get_account:5
 #: funpaybotengine.methods.new_api.get_account.GetAccount:3 of
-msgid ""
-":class:`~funpaybotengine.types.new_api.account.GetAccountAPIResponse` "
-"object."
-msgstr ""
-"Объект "
-":class:`~funpaybotengine.types.new_api.account.GetAccountAPIResponse`."
+msgid ":class:`~funpaybotengine.types.new_api.account.Account` object."
+msgstr "Объект :class:`~funpaybotengine.types.new_api.account.Account`."
 
 #: funpaybotengine.client.bot.Bot.new_api_get_catalog:1
 #: funpaybotengine.methods.new_api.get_catalog.GetCatalog:1 of
@@ -1280,12 +1280,8 @@ msgstr "Использует :class:`~funpaybotengine.methods.new_api.GetCatalog
 
 #: funpaybotengine.client.bot.Bot.new_api_get_catalog:5
 #: funpaybotengine.methods.new_api.get_catalog.GetCatalog:3 of
-msgid ""
-":class:`~funpaybotengine.types.new_api.catalog.GetCatalogAPIResponse` "
-"object."
-msgstr ""
-"Объект "
-":class:`~funpaybotengine.types.new_api.catalog.GetCatalogAPIResponse`."
+msgid ":class:`~funpaybotengine.types.new_api.catalog.Catalog` object."
+msgstr "Объект :class:`~funpaybotengine.types.new_api.catalog.Catalog`."
 
 #: funpaybotengine.client.bot.Bot.new_api_get_events:1
 #: funpaybotengine.methods.new_api.get_events.GetEvents:1 of
@@ -1311,10 +1307,8 @@ msgstr ""
 
 #: funpaybotengine.client.bot.Bot.new_api_get_events:8
 #: funpaybotengine.methods.new_api.get_events.GetEvents:6 of
-msgid ""
-":class:`~funpaybotengine.types.new_api.event.GetEventsAPIResponse` object."
-msgstr ""
-"Объект :class:`~funpaybotengine.types.new_api.event.GetEventsAPIResponse`."
+msgid ":class:`~funpaybotengine.types.new_api.event.FeedEventsBatch` object."
+msgstr "Объект :class:`~funpaybotengine.types.new_api.event.FeedEventsBatch`."
 
 #: ../../source/api/index.rst:2
 msgid "API"
@@ -1561,7 +1555,8 @@ msgstr ""
 #: funpaybotengine.methods.base.FunPayMethod.get_full_context:6
 #: funpaybotengine.methods.base.FunPayMethod.parse_result:6
 #: funpaybotengine.methods.base.FunPayMethod.to_obj:3
-#: funpaybotengine.methods.base.FunPayMethod.transform_result:9 of
+#: funpaybotengine.methods.base.FunPayMethod.transform_result:9
+#: funpaybotengine.methods.new_api.base.FunPayNewApiMethod.parse_result:3 of
 msgid ":class:`~funpaybotengine.client.session.base.RawResponse` object."
 msgstr "Объект :class:`~funpaybotengine.client.session.base.RawResponse`."
 
@@ -1723,6 +1718,7 @@ msgstr ""
 #: ../../source/api/methods/get_transactions_page.rst:8
 #: ../../source/api/methods/logout.rst:8
 #: ../../source/api/methods/mute_chat.rst:8
+#: ../../source/api/methods/new_api/base.rst:11
 #: ../../source/api/methods/new_api/get_account.rst:8
 #: ../../source/api/methods/new_api/get_catalog.rst:8
 #: ../../source/api/methods/new_api/get_events.rst:8
@@ -1770,7 +1766,8 @@ msgstr "Декодирует JSON-ответ."
 msgid "Decoded JSON."
 msgstr "Декодированный JSON."
 
-#: funpaybotengine.methods.base.FunPayJsonMethod.parse_result:5 of
+#: funpaybotengine.methods.base.FunPayJsonMethod.parse_result:5
+#: funpaybotengine.methods.new_api.base.FunPayNewApiMethod.parse_result:5 of
 msgid "If the response is not valid JSON."
 msgstr "Если ответ не является корректным JSON."
 
@@ -2026,14 +2023,53 @@ msgstr ""
 msgid "MuteChat"
 msgstr ""
 
+#: ../../source/api/methods/new_api/base.rst:2
+msgid "FunPayNewApiMethod"
+msgstr ""
+
+#: funpaybotengine.methods.new_api.base.FunPayNewApiMethod:1 of
+msgid ""
+"Базовые классы: :class:`~funpaybotengine.methods.FunPayJsonMethod`, "
+":py:class:`~typing.Generic`\\ "
+"[:py:obj:`~funpaybotengine.methods.base.MethodR`], :py:class:`~abc.ABC`"
+msgstr ""
+
+#: funpaybotengine.methods.new_api.base.FunPayNewApiMethod:1 of
+msgid "Base class for methods of the new FunPay API."
+msgstr "Базовый класс для методов нового API FunPay."
+
+#: funpaybotengine.methods.new_api.base.FunPayNewApiMethod:3 of
+msgid ""
+"It raises "
+":class:`~funpaybotengine.exceptions.session_exceptions.NewApiRequestError` "
+"if the response status is not ``SUCCESS`` or the response has no data."
+msgstr ""
+"Вызывает "
+":class:`~funpaybotengine.exceptions.session_exceptions.NewApiRequestError`, "
+"если статус ответа не ``SUCCESS`` или в ответе нет данных."
+
+#: funpaybotengine.methods.new_api.base.FunPayNewApiMethod.parse_result:1 of
+msgid "Decode the JSON response, check its status and get its data."
+msgstr "Декодирует JSON-ответ, проверяет его статус и возвращает его данные."
+
+#: funpaybotengine.methods.new_api.base.FunPayNewApiMethod.parse_result:4 of
+msgid "Decoded data of the response."
+msgstr "Декодированные данные ответа."
+
+#: funpaybotengine.methods.new_api.base.FunPayNewApiMethod.parse_result:6 of
+msgid ""
+"If the response status is not ``SUCCESS`` or the response has no data."
+msgstr "Если статус ответа не ``SUCCESS`` или в ответе нет данных."
+
 #: ../../source/api/methods/new_api/get_account.rst:2
 msgid "GetAccount"
 msgstr ""
 
 #: funpaybotengine.methods.new_api.get_account.GetAccount:1 of
 msgid ""
-"Базовые классы: :class:`~funpaybotengine.methods.FunPayJsonMethod`\\ "
-"[:py:class:`~funpaybotengine.types.new_api.account.GetAccountAPIResponse`]"
+"Базовые классы: "
+":class:`~funpaybotengine.methods.new_api.FunPayNewApiMethod`\\ "
+"[:py:class:`~funpaybotengine.types.new_api.account.Account`]"
 msgstr ""
 
 #: ../../source/api/methods/new_api/get_catalog.rst:2
@@ -2042,8 +2078,9 @@ msgstr ""
 
 #: funpaybotengine.methods.new_api.get_catalog.GetCatalog:1 of
 msgid ""
-"Базовые классы: :class:`~funpaybotengine.methods.FunPayJsonMethod`\\ "
-"[:py:class:`~funpaybotengine.types.new_api.catalog.GetCatalogAPIResponse`]"
+"Базовые классы: "
+":class:`~funpaybotengine.methods.new_api.FunPayNewApiMethod`\\ "
+"[:py:class:`~funpaybotengine.types.new_api.catalog.Catalog`]"
 msgstr ""
 
 #: ../../source/api/methods/new_api/get_events.rst:2
@@ -2052,8 +2089,9 @@ msgstr ""
 
 #: funpaybotengine.methods.new_api.get_events.GetEvents:1 of
 msgid ""
-"Базовые классы: :class:`~funpaybotengine.methods.FunPayJsonMethod`\\ "
-"[:py:class:`~funpaybotengine.types.new_api.event.GetEventsAPIResponse`]"
+"Базовые классы: "
+":class:`~funpaybotengine.methods.new_api.FunPayNewApiMethod`\\ "
+"[:py:class:`~funpaybotengine.types.new_api.event.FeedEventsBatch`]"
 msgstr ""
 
 #: ../../source/api/methods/new_api/get_orders.rst:2
@@ -2062,8 +2100,10 @@ msgstr ""
 
 #: funpaybotengine.methods.new_api.get_orders.GetOrders:1 of
 msgid ""
-"Базовые классы: :class:`~funpaybotengine.methods.FunPayJsonMethod`\\ "
-"[:py:class:`~funpaybotengine.types.new_api.order.GetOrdersAPIResponse`]"
+"Базовые классы: "
+":class:`~funpaybotengine.methods.new_api.FunPayNewApiMethod`\\ "
+"[:py:class:`dict`\\ [:py:class:`str`, "
+":py:class:`~funpaybotengine.types.new_api.order.OrderInfo`]]"
 msgstr ""
 
 #: ../../source/api/methods/new_api/index.rst:2
@@ -2629,15 +2669,11 @@ msgstr ""
 #: funpaybotengine.types.new_api.account.AccountBan:1
 #: funpaybotengine.types.new_api.account.AccountDeal:1
 #: funpaybotengine.types.new_api.account.AccountSession:1
-#: funpaybotengine.types.new_api.account.GetAccountAPIResponse:1
 #: funpaybotengine.types.new_api.catalog.Catalog:1
 #: funpaybotengine.types.new_api.catalog.CatalogGame:1
-#: funpaybotengine.types.new_api.catalog.GetCatalogAPIResponse:1
 #: funpaybotengine.types.new_api.event.FeedEvent:1
 #: funpaybotengine.types.new_api.event.FeedEventOrder:1
 #: funpaybotengine.types.new_api.event.FeedEventsBatch:1
-#: funpaybotengine.types.new_api.event.GetEventsAPIResponse:1
-#: funpaybotengine.types.new_api.order.GetOrdersAPIResponse:1
 #: funpaybotengine.types.new_api.order.OrderInfo:1
 #: funpaybotengine.types.new_api.order.OrderInfoChat:1
 #: funpaybotengine.types.new_api.order.OrderInfoChip:1
@@ -3474,18 +3510,6 @@ msgstr "Имя упомянутого администратора."
 msgid "Аккаунт"
 msgstr ""
 
-#: funpaybotengine.types.new_api.account.GetAccountAPIResponse:1 of
-msgid "Result of :class:`~funpaybotengine.methods.new_api.GetAccount`."
-msgstr "Результат :class:`~funpaybotengine.methods.new_api.GetAccount`."
-
-#: funpaybotengine.types.new_api.account.GetAccountAPIResponse.status:1
-#: funpaybotengine.types.new_api.catalog.GetCatalogAPIResponse.status:1
-#: funpaybotengine.types.new_api.event.GetEventsAPIResponse.status:1
-#: funpaybotengine.types.new_api.order.GetOrdersAPIResponse.status:1 of
-msgid "Response status."
-msgstr "Статус ответа."
-
-#: funpaybotengine.types.new_api.account.GetAccountAPIResponse.data:1
 #: funpaybotengine.types.new_api.account.Account:1 of
 msgid "Account data."
 msgstr "Данные аккаунта."
@@ -3597,14 +3621,6 @@ msgstr "Ссылка для выхода из аккаунта."
 msgid "Каталог"
 msgstr ""
 
-#: funpaybotengine.types.new_api.catalog.GetCatalogAPIResponse:1 of
-msgid "Result of :class:`~funpaybotengine.methods.new_api.GetCatalog`."
-msgstr "Результат :class:`~funpaybotengine.methods.new_api.GetCatalog`."
-
-#: funpaybotengine.types.new_api.catalog.GetCatalogAPIResponse.data:1 of
-msgid "Catalog data."
-msgstr "Данные каталога."
-
 #: funpaybotengine.types.new_api.catalog.Catalog:1 of
 msgid "Catalog of all games and their sections."
 msgstr "Каталог всех игр и их разделов."
@@ -3629,12 +3645,7 @@ msgstr "Названия разделов по типу и ID раздела."
 msgid "Лента событий"
 msgstr ""
 
-#: funpaybotengine.types.new_api.event.GetEventsAPIResponse:1 of
-msgid "Result of :class:`~funpaybotengine.methods.new_api.GetEvents`."
-msgstr "Результат :class:`~funpaybotengine.methods.new_api.GetEvents`."
-
-#: funpaybotengine.types.new_api.event.FeedEventsBatch:1
-#: funpaybotengine.types.new_api.event.GetEventsAPIResponse.data:1 of
+#: funpaybotengine.types.new_api.event.FeedEventsBatch:1 of
 msgid "Batch of events from the event feed."
 msgstr "Набор событий из ленты событий."
 
@@ -3689,14 +3700,6 @@ msgstr ""
 #: ../../source/api/types/orders.rst:2
 msgid "Заказы"
 msgstr ""
-
-#: funpaybotengine.types.new_api.order.GetOrdersAPIResponse:1 of
-msgid "Result of :class:`~funpaybotengine.methods.new_api.GetOrders`."
-msgstr "Результат :class:`~funpaybotengine.methods.new_api.GetOrders`."
-
-#: funpaybotengine.types.new_api.order.GetOrdersAPIResponse.data:1 of
-msgid "Orders by order ID."
-msgstr "Заказы по их ID."
 
 #: funpaybotengine.types.new_api.order.OrderInfo:1 of
 msgid "Order."

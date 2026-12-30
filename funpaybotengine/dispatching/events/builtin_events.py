@@ -77,8 +77,8 @@ class OrderRelatedEvent(NewMessage, event_name='__order_related_event__'):
         """
         if self._order_info is None or update:
             order_id = self.object.meta.order_id or ''
-            response = await self.get_bound_bot().new_api_get_orders(order_id)
-            self._order_info = response.data[order_id]
+            orders = await self.get_bound_bot().new_api_get_orders(order_id)
+            self._order_info = orders[order_id]
 
         return self._order_info
 

@@ -1,12 +1,6 @@
 Заказы
 ======
 
-.. autoclass:: funpaybotengine.types.new_api.order.GetOrdersAPIResponse
-   :members:
-   :show-inheritance:
-   :exclude-members: model_config, model_post_init
-   :member-order: bysource
-
 .. autoclass:: funpaybotengine.types.new_api.order.OrderInfo
    :members:
    :show-inheritance:
@@ -81,8 +75,6 @@
 
 Исходный код
 ------------
-
-.. pysource:: funpaybotengine.types.new_api.order.GetOrdersAPIResponse
 
 .. pysource:: funpaybotengine.types.new_api.order.OrderInfo
 

@@ -24,6 +24,7 @@ from funpaybotengine.types.requests.runner import (
 from funpaybotengine.exceptions.session_exceptions import (
     NotFoundError,
     BadRequestError,
+    NewApiRequestError,
     UnexpectedHTTPStatusError,
 )
 
@@ -269,8 +270,8 @@ class EventCollector:
             batch = to_fetch[i : i + MAX_ORDERS_PER_REQUEST]
             debug('Fetching orders %s.', batch)
             try:
-                result |= (await self.bot.new_api_get_orders(*batch)).data
-            except (BadRequestError, NotFoundError, ValidationError):
+                result |= await self.bot.new_api_get_orders(*batch)
+            except (BadRequestError, NotFoundError, NewApiRequestError, ValidationError):
                 # Retrying won't help, and raising would block all further events.
                 logger.error('Unable to fetch orders %s.', batch, exc_info=True)
 

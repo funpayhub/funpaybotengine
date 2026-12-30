@@ -8,7 +8,6 @@ __all__ = [
     'AccountBalance',
     'AccountDeal',
     'Account',
-    'GetAccountAPIResponse',
 ]
 
 
@@ -125,13 +124,3 @@ class Account(FunPayObject):
             return Currency[self.currency.upper()]
         except KeyError:
             return Currency.UNKNOWN
-
-
-class GetAccountAPIResponse(FunPayObject):
-    """Result of :class:`~funpaybotengine.methods.new_api.GetAccount`."""
-
-    status: str
-    """Response status."""
-
-    data: Account
-    """Account data."""
