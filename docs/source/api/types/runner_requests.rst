@@ -25,6 +25,12 @@
    :exclude-members: model_config, model_post_init
    :member-order: bysource
 
+.. autoclass:: funpaybotengine.types.requests.runner.EventsRequestObject(*, runner_tag: str = '')
+   :members:
+   :show-inheritance:
+   :exclude-members: model_config, model_post_init
+   :member-order: bysource
+
 .. autoclass:: funpaybotengine.types.requests.runner.CPURequestObject(*, id: int, runner_tag: str = ...)
    :members:
    :show-inheritance:
@@ -71,6 +77,8 @@
 .. pysource:: funpaybotengine.types.requests.runner.ChatCounterRequestObject
 
 .. pysource:: funpaybotengine.types.requests.runner.ChatBookmarksRequestObject
+
+.. pysource:: funpaybotengine.types.requests.runner.EventsRequestObject
 
 .. pysource:: funpaybotengine.types.requests.runner.CPURequestObject
 

@@ -169,6 +169,7 @@ msgstr ""
 #: ../../source/api/methods/logout.rst ../../source/api/methods/mute_chat.rst
 #: ../../source/api/methods/new_api/get_account.rst
 #: ../../source/api/methods/new_api/get_catalog.rst
+#: ../../source/api/methods/new_api/get_events.rst
 #: ../../source/api/methods/new_api/get_orders.rst
 #: ../../source/api/methods/raise_offers.rst
 #: ../../source/api/methods/refund.rst ../../source/api/methods/review.rst
@@ -1286,6 +1287,35 @@ msgstr ""
 "Объект "
 ":class:`~funpaybotengine.types.new_api.catalog.GetCatalogAPIResponse`."
 
+#: funpaybotengine.client.bot.Bot.new_api_get_events:1
+#: funpaybotengine.methods.new_api.get_events.GetEvents:1 of
+msgid "Get a batch of events from the event feed of the account."
+msgstr "Возвращает набор событий из ленты событий аккаунта."
+
+#: funpaybotengine.client.bot.Bot.new_api_get_events:3 of
+msgid "Uses :class:`~funpaybotengine.methods.new_api.GetEvents`."
+msgstr "Использует :class:`~funpaybotengine.methods.new_api.GetEvents`."
+
+#: funpaybotengine.client.bot.Bot.new_api_get_events:5
+#: funpaybotengine.methods.new_api.get_events.GetEvents:3 of
+msgid ""
+"Cursor to get the events after. If ``None``, the batch has no events and "
+"its "
+":attr:`~funpaybotengine.types.new_api.event.FeedEventsBatch.next_cursor` is "
+"the newest cursor. Defaults to ``None``."
+msgstr ""
+"Курсор, после которого нужно получить события. Если ``None``, в наборе нет "
+"событий, а его "
+":attr:`~funpaybotengine.types.new_api.event.FeedEventsBatch.next_cursor` "
+"содержит самый новый курсор. По умолчанию ``None``."
+
+#: funpaybotengine.client.bot.Bot.new_api_get_events:8
+#: funpaybotengine.methods.new_api.get_events.GetEvents:6 of
+msgid ""
+":class:`~funpaybotengine.types.new_api.event.GetEventsAPIResponse` object."
+msgstr ""
+"Объект :class:`~funpaybotengine.types.new_api.event.GetEventsAPIResponse`."
+
 #: ../../source/api/index.rst:2
 msgid "API"
 msgstr ""
@@ -1695,6 +1725,7 @@ msgstr ""
 #: ../../source/api/methods/mute_chat.rst:8
 #: ../../source/api/methods/new_api/get_account.rst:8
 #: ../../source/api/methods/new_api/get_catalog.rst:8
+#: ../../source/api/methods/new_api/get_events.rst:8
 #: ../../source/api/methods/new_api/get_orders.rst:8
 #: ../../source/api/methods/raise_offers.rst:8
 #: ../../source/api/methods/refund.rst:8 ../../source/api/methods/review.rst:8
@@ -2013,6 +2044,16 @@ msgstr ""
 msgid ""
 "Базовые классы: :class:`~funpaybotengine.methods.FunPayJsonMethod`\\ "
 "[:py:class:`~funpaybotengine.types.new_api.catalog.GetCatalogAPIResponse`]"
+msgstr ""
+
+#: ../../source/api/methods/new_api/get_events.rst:2
+msgid "GetEvents"
+msgstr ""
+
+#: funpaybotengine.methods.new_api.get_events.GetEvents:1 of
+msgid ""
+"Базовые классы: :class:`~funpaybotengine.methods.FunPayJsonMethod`\\ "
+"[:py:class:`~funpaybotengine.types.new_api.event.GetEventsAPIResponse`]"
 msgstr ""
 
 #: ../../source/api/methods/new_api/get_orders.rst:2
@@ -2592,6 +2633,10 @@ msgstr ""
 #: funpaybotengine.types.new_api.catalog.Catalog:1
 #: funpaybotengine.types.new_api.catalog.CatalogGame:1
 #: funpaybotengine.types.new_api.catalog.GetCatalogAPIResponse:1
+#: funpaybotengine.types.new_api.event.FeedEvent:1
+#: funpaybotengine.types.new_api.event.FeedEventOrder:1
+#: funpaybotengine.types.new_api.event.FeedEventsBatch:1
+#: funpaybotengine.types.new_api.event.GetEventsAPIResponse:1
 #: funpaybotengine.types.new_api.order.GetOrdersAPIResponse:1
 #: funpaybotengine.types.new_api.order.OrderInfo:1
 #: funpaybotengine.types.new_api.order.OrderInfoChat:1
@@ -3435,6 +3480,7 @@ msgstr "Результат :class:`~funpaybotengine.methods.new_api.GetAccount`.
 
 #: funpaybotengine.types.new_api.account.GetAccountAPIResponse.status:1
 #: funpaybotengine.types.new_api.catalog.GetCatalogAPIResponse.status:1
+#: funpaybotengine.types.new_api.event.GetEventsAPIResponse.status:1
 #: funpaybotengine.types.new_api.order.GetOrdersAPIResponse.status:1 of
 msgid "Response status."
 msgstr "Статус ответа."
@@ -3578,6 +3624,66 @@ msgstr "Игра из каталога."
 #: funpaybotengine.types.new_api.catalog.CatalogGame.sections:1 of
 msgid "Section names by section type and section ID."
 msgstr "Названия разделов по типу и ID раздела."
+
+#: ../../source/api/types/new_api/event.rst:2
+msgid "Лента событий"
+msgstr ""
+
+#: funpaybotengine.types.new_api.event.GetEventsAPIResponse:1 of
+msgid "Result of :class:`~funpaybotengine.methods.new_api.GetEvents`."
+msgstr "Результат :class:`~funpaybotengine.methods.new_api.GetEvents`."
+
+#: funpaybotengine.types.new_api.event.FeedEventsBatch:1
+#: funpaybotengine.types.new_api.event.GetEventsAPIResponse.data:1 of
+msgid "Batch of events from the event feed."
+msgstr "Набор событий из ленты событий."
+
+#: funpaybotengine.types.new_api.event.FeedEventsBatch.events:1 of
+msgid "Events of the batch, from the oldest to the newest."
+msgstr "События, от старых к новым."
+
+#: funpaybotengine.types.new_api.event.FeedEventsBatch.next_cursor:1 of
+msgid "Cursor to get the next batch with."
+msgstr "Курсор для получения следующего набора."
+
+#: funpaybotengine.types.new_api.event.FeedEventsBatch.has_more:1 of
+msgid "Whether there are more events after this batch."
+msgstr "Есть ли ещё события после этого набора."
+
+#: funpaybotengine.types.new_api.event.FeedEventsBatch.cursor_expired:1 of
+msgid "Whether the cursor of the request is too old to read from."
+msgstr "Устарел ли курсор из запроса настолько, что читать с него уже нельзя."
+
+#: funpaybotengine.types.new_api.event.FeedEvent:1 of
+msgid "Event of the event feed."
+msgstr "Событие из ленты событий."
+
+#: funpaybotengine.types.new_api.event.FeedEvent.cursor:1 of
+msgid "Position of the event in the feed."
+msgstr "Позиция события в ленте."
+
+#: funpaybotengine.types.new_api.event.FeedEvent.type:1 of
+msgid ""
+"Event type. Known values are ``'order.paid'``, ``'order.closed'``, "
+"``'order.refunded'``, ``'order.partially_refunded'`` and "
+"``'order.reopened'``."
+msgstr ""
+"Тип события. Известные значения: ``'order.paid'``, ``'order.closed'``, "
+"``'order.refunded'``, ``'order.partially_refunded'`` и ``'order.reopened'``."
+
+#: funpaybotengine.types.new_api.event.FeedEvent.created_at:1 of
+msgid "Time when the event was created."
+msgstr "Время создания события."
+
+#: funpaybotengine.types.new_api.event.FeedEvent.order:1 of
+msgid "Order of the event, if any."
+msgstr "Заказ, к которому относится событие, если есть."
+
+#: funpaybotengine.types.new_api.event.FeedEventOrder:1 of
+msgid "Order of a :class:`~funpaybotengine.types.new_api.event.FeedEvent`."
+msgstr ""
+"Заказ, к которому относится событие "
+":class:`~funpaybotengine.types.new_api.event.FeedEvent`."
 
 #: ../../source/api/types/new_api/order.rst:2
 #: ../../source/api/types/orders.rst:2
@@ -4768,6 +4874,7 @@ msgstr ""
 #: funpaybotengine.types.requests.runner.CPURequestObject.type:1
 #: funpaybotengine.types.requests.runner.ChatBookmarksRequestObject.type:1
 #: funpaybotengine.types.requests.runner.ChatCounterRequestObject.type:1
+#: funpaybotengine.types.requests.runner.EventsRequestObject.type:1
 #: funpaybotengine.types.requests.runner.NodeRequestObject.type:1
 #: funpaybotengine.types.requests.runner.OrdersCountersRequestObject.type:1
 #: funpaybotengine.types.requests.runner.RequestableObject.type:1
@@ -4777,6 +4884,7 @@ msgstr "Тип объекта."
 
 #: funpaybotengine.types.requests.runner.ChatBookmarksRequestObject.as_data_dict:1
 #: funpaybotengine.types.requests.runner.ChatCounterRequestObject.as_data_dict:1
+#: funpaybotengine.types.requests.runner.EventsRequestObject.as_data_dict:1
 #: funpaybotengine.types.requests.runner.OrdersCountersRequestObject.as_data_dict:1
 #: funpaybotengine.types.requests.runner.RequestableObject.as_data_dict:1 of
 msgid "Get the request data for FunPay."
@@ -4784,6 +4892,7 @@ msgstr "Возвращает данные запроса для FunPay."
 
 #: funpaybotengine.types.requests.runner.ChatBookmarksRequestObject.as_data_dict:3
 #: funpaybotengine.types.requests.runner.ChatCounterRequestObject.as_data_dict:3
+#: funpaybotengine.types.requests.runner.EventsRequestObject.as_data_dict:3
 #: funpaybotengine.types.requests.runner.OrdersCountersRequestObject.as_data_dict:3
 #: funpaybotengine.types.requests.runner.RequestableObject.as_data_dict:3 of
 msgid "Bot that makes the request."
@@ -4791,6 +4900,7 @@ msgstr "Бот, который выполняет запрос."
 
 #: funpaybotengine.types.requests.runner.ChatBookmarksRequestObject.as_data_dict:4
 #: funpaybotengine.types.requests.runner.ChatCounterRequestObject.as_data_dict:4
+#: funpaybotengine.types.requests.runner.EventsRequestObject.as_data_dict:4
 #: funpaybotengine.types.requests.runner.OrdersCountersRequestObject.as_data_dict:4
 #: funpaybotengine.types.requests.runner.RequestableObject.as_data_dict:4 of
 msgid "Dictionary with the request data."
@@ -4799,6 +4909,7 @@ msgstr "Словарь с данными запроса."
 #: funpaybotengine.types.requests.runner.CPURequestObject:1
 #: funpaybotengine.types.requests.runner.ChatBookmarksRequestObject:1
 #: funpaybotengine.types.requests.runner.ChatCounterRequestObject:1
+#: funpaybotengine.types.requests.runner.EventsRequestObject:1
 #: funpaybotengine.types.requests.runner.NodeRequestObject:1
 #: funpaybotengine.types.requests.runner.OrdersCountersRequestObject:1 of
 msgid ""
@@ -4834,6 +4945,18 @@ msgid ""
 msgstr ""
 "Пары из ID чата и ID его последнего сообщения. Следует использовать "
 "``False``."
+
+#: funpaybotengine.types.requests.runner.EventsRequestObject:1 of
+msgid "Request for the state of the event feed of the account."
+msgstr "Запрос состояния ленты событий аккаунта."
+
+#: funpaybotengine.types.requests.runner.EventsRequestObject.runner_tag:1 of
+msgid ""
+"Runner tag from the previous response. It should be empty in the first "
+"request."
+msgstr ""
+"Тег раннера из предыдущего ответа. В первом запросе его следует оставить "
+"пустым."
 
 #: funpaybotengine.types.requests.runner.CPURequestObject:1 of
 msgid "Request for the offer that the specified user is currently viewing."

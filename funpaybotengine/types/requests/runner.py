@@ -6,6 +6,7 @@ __all__ = (
     'OrdersCountersRequestObject',
     'ChatCounterRequestObject',
     'ChatBookmarksRequestObject',
+    'EventsRequestObject',
     'CPURequestObject',
     'RequestNodeInfo',
     'NodeRequestObject',
@@ -134,6 +135,25 @@ class ChatBookmarksRequestObject(RequestableObject, BaseModel):
     @computed_field
     def type(self) -> str:
         return 'chat_bookmarks'
+
+    async def as_data_dict(self, bot: Bot) -> dict[str, Any]:
+        result = await super().as_data_dict(bot)
+        return result | {'id': bot.userid}
+
+
+class EventsRequestObject(RequestableObject, BaseModel):
+    """Request for the state of the event feed of the account."""
+
+    runner_tag: str = Field(
+        serialization_alias='tag',
+        validation_alias=AliasChoices('runner_tag', 'tag'),
+        default='',
+    )
+    """Runner tag from the previous response. It should be empty in the first request."""
+
+    @computed_field
+    def type(self) -> str:
+        return 'events'
 
     async def as_data_dict(self, bot: Bot) -> dict[str, Any]:
         result = await super().as_data_dict(bot)

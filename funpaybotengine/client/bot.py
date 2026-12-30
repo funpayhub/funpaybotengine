@@ -102,6 +102,7 @@ from funpaybotengine.types.pages import (
 from funpaybotengine.storage.base import Storage
 from funpaybotengine.runner.config import RunnerConfig
 from funpaybotengine.types.new_api import (
+    GetEventsAPIResponse,
     GetOrdersAPIResponse,
     GetAccountAPIResponse,
     GetCatalogAPIResponse,
@@ -118,7 +119,7 @@ from funpaybotengine.types.requests import (
     ChatBookmarksRequestObject,
     OrdersCountersRequestObject,
 )
-from funpaybotengine.methods.new_api import GetOrders, GetAccount, GetCatalog
+from funpaybotengine.methods.new_api import GetEvents, GetOrders, GetAccount, GetCatalog
 from funpaybotengine.storage.inmemory import InMemoryStorage
 from funpaybotengine.client.session.base import Response
 from funpaybotengine.client.default_hooks import force_locale_hook
@@ -1349,6 +1350,19 @@ class Bot:
         :return: :class:`~funpaybotengine.types.new_api.catalog.GetCatalogAPIResponse` object.
         """
         return (await GetCatalog().execute(self)).response_obj
+
+    async def new_api_get_events(self, after: str | None = None) -> GetEventsAPIResponse:
+        """
+        Get a batch of events from the event feed of the account.
+
+        Uses :class:`~funpaybotengine.methods.new_api.GetEvents`.
+
+        :param after: Cursor to get the events after. If ``None``, the batch has no events and its
+            :attr:`~funpaybotengine.types.new_api.event.FeedEventsBatch.next_cursor` is the newest
+            cursor. Defaults to ``None``.
+        :return: :class:`~funpaybotengine.types.new_api.event.GetEventsAPIResponse` object.
+        """
+        return (await GetEvents(after=after).execute(self)).response_obj
 
     async def make_request(
         self,

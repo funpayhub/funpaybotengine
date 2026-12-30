@@ -1,5 +1,11 @@
 from __future__ import annotations
 
+from .event import (
+    FeedEvent as FeedEvent,
+    FeedEventOrder as FeedEventOrder,
+    FeedEventsBatch as FeedEventsBatch,
+    GetEventsAPIResponse as GetEventsAPIResponse,
+)
 from .order import (
     OrderInfo as OrderInfo,
     OrderInfoChat as OrderInfoChat,
