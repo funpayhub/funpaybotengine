@@ -11,13 +11,15 @@
 
       .. code-block:: shell
 
-         pip install "funpaybotengine>=0.11.0rc5"
+         pip install "funpaybotengine>=0.11.0rc7"
 
    .. tab-item:: :iconify:`material-icon-theme:uv` uv
 
       .. code-block:: shell
 
-         uv add "funpaybotengine>=0.11.0rc5"
+         uv add "funpaybotengine>=0.11.0rc7"
 
-Не опускайте версию: 0.11 пока выходит только как release candidate, поэтому без неё установится
-0.7.1, где ещё нет нового API.
+
+.. warning::
+   Указывайте версию при установке. 0.11 пока выходит только как release candidate, поэтому без
+   указания версии будет установлена старая версия 0.7.1.
