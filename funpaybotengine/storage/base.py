@@ -14,23 +14,23 @@ from funpaybotengine.types.orders import OrderPreview
 
 class Storage(ABC):
     @abstractmethod
-    async def get_chat_preview(self, chat_id: int) -> PrivateChatPreview | None:
+    async def get_chat_preview(self, chat_name: str) -> PrivateChatPreview | None:
         """
         Retrieve a single chat preview.
 
-        :param chat_id: Chat ID.
+        :param chat_name: Chat name.
         :returns: Chat preview, or ``None`` if not found.
         """
         ...
 
     @abstractmethod
-    async def get_chat_previews(self, *chat_ids: int) -> list[PrivateChatPreview | None]:
+    async def get_chat_previews(self, *chat_names: str) -> list[PrivateChatPreview | None]:
         """
         Retrieve multiple chat previews.
 
-        If no ``chat_ids`` are provided, all saved chat previews are returned.
+        If no ``chat_names`` are provided, all saved chat previews are returned.
 
-        :param chat_ids: Chat IDs.
+        :param chat_names: Chat names.
         :returns: List of chat previews or ``None`` for missing entries.
         """
         ...
@@ -38,19 +38,20 @@ class Storage(ABC):
     @abstractmethod
     async def save_chat_previews(self, *chats: PrivateChatPreview) -> None:
         """
-        Save provided chat previews.
+        Save provided chat previews by chat name.
 
         :param chats: Chat previews to save.
         """
         ...
 
     @abstractmethod
-    async def remove_chat_previews(self, *chat_ids: int) -> None:
+    async def remove_chat_previews(self, *chat_names: str) -> None:
         """
-        Removes chat previews with provided chat IDs. If no chat IDs are provided,
+        Removes chat previews with provided chat names. If no chat names are provided,
         removes all chat previews.
 
-        :param chat_ids: Chat IDs to remove. If not provided, all saved chat previews are removed.
+        :param chat_names: Names of the chats to remove. If not provided, all saved chat previews
+            are removed.
         """
 
     @abstractmethod

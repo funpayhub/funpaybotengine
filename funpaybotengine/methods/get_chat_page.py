@@ -15,16 +15,16 @@ class GetChatPage(FunPayMethod[ChatPage]):
     """
     Get the chat page.
 
-    :param chat_id: Chat ID or name.
+    :param chat_name: Chat name, such as ``users-1-2``.
     :return: :class:`~funpaybotengine.types.pages.chat_page.ChatPage` object.
     """
 
     path = 'chat/'
     method = HTTPMethod.GET
-    data = lambda m, *_: {'node': str(m.chat_id)}
+    data = lambda m, *_: {'node': m.chat_name}
     allow_anonymous = True
     allow_uninitialized = True
     parser_cls = ChatPageParser
     model_to_build = ChatPage
 
-    chat_id: int | str
+    chat_name: str

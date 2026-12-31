@@ -11,7 +11,7 @@ from funpaybotengine.types.pages.base import FunPayPage
 
 
 class ChatPage(FunPayPage, BaseModel):
-    """Chat page (``https://funpay.com/chat/?node=<chat_id>``)."""
+    """Chat page (``https://funpay.com/chat/?node=<chat_name>``)."""
 
     chat_previews: tuple[PrivateChatPreview, ...] | None
     """Previews of private chats."""

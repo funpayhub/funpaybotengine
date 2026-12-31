@@ -165,7 +165,7 @@ or an error happened after sending) is still recognized by ``Bot.is_message_sent
 class _PendingSend:
     """A message ``Bot.send_message`` is sending, so it is recognized before it is marked."""
 
-    chat_id: int | str
+    chat_name: str
     text: str | None
     """The text as FunPay stores it, ``None`` for an image."""
 
@@ -367,17 +367,17 @@ class Bot:
         ).response_obj
 
     # ----- Actions -----
-    async def mute_chat(self, chat_id: int, mute: bool) -> bool:
+    async def mute_chat(self, chat_name: str, mute: bool) -> bool:
         """
         Mute or unmute a chat.
 
         Uses :class:`~funpaybotengine.methods.MuteChat`.
 
-        :param chat_id: Chat ID.
+        :param chat_name: Chat name, such as ``users-1-2``.
         :param mute: ``True`` mutes the chat, ``False`` unmutes it.
         :return: ``True``.
         """
-        return (await MuteChat(chat_id=chat_id, mute=mute).execute(self)).response_obj
+        return (await MuteChat(chat_name=chat_name, mute=mute).execute(self)).response_obj
 
     async def raise_offers(self, category_id: int, *subcategory_ids: int) -> RaiseOffersResponse:
         """
@@ -432,7 +432,7 @@ class Bot:
     @overload
     async def send_message(
         self,
-        chat_id: int | str,
+        chat_name: str,
         text: str | None = None,
         image: str | BytesIO | int | None = None,
         enforce_whitespaces: bool = True,
@@ -442,7 +442,7 @@ class Bot:
     @overload
     async def send_message(
         self,
-        chat_id: int | str,
+        chat_name: str,
         text: str | None = None,
         image: str | BytesIO | int | None = None,
         enforce_whitespaces: bool = True,
@@ -451,7 +451,7 @@ class Bot:
 
     async def send_message(
         self,
-        chat_id: int | str,
+        chat_name: str,
         text: str | None = None,
         image: str | BytesIO | int | None = None,
         enforce_whitespaces: bool = True,
@@ -479,7 +479,7 @@ class Bot:
             account for an image. If another session (e.g. a browser) sent the same text
             or an image to the chat at the same moment, it may be that session's message.
 
-        :param chat_id: Target chat ID.
+        :param chat_name: Name of the target chat, such as ``users-1-2``.
         :param text: Text content of the message.
         :param image: Image to send: file path, file-like object, or existing image ID.
         :param enforce_whitespaces: whether to keep the whitespaces FunPay would remove
@@ -501,10 +501,10 @@ class Bot:
             text = enforce_message_text_whitespaces(text) if enforce_whitespaces else text
             check_message_text(text)
 
-        msg_data = SendingMessageData(chat_id=chat_id, message_text=text or '', image_id=image)
+        msg_data = SendingMessageData(chat_name=chat_name, message_text=text or '', image_id=image)
         action = SendMessageAction(message_data=msg_data)
-        obj = False if keep_chat_unread else [NodeRequestObject(chat_id=chat_id)]
-        pending = _PendingSend(chat_id, simulate_text(text or '') if image is None else None)
+        obj = False if keep_chat_unread else [NodeRequestObject(chat_name=chat_name)]
+        pending = _PendingSend(chat_name, simulate_text(text or '') if image is None else None)
         self._pending_sends.append(pending)
 
         try:
@@ -542,7 +542,7 @@ class Bot:
         else:
             msg = messages[-1]
             logger.warning(
-                "Can't find the sent message in chat %s, taking message %d.", chat_id, msg.id
+                "Can't find the sent message in chat %s, taking message %d.", chat_name, msg.id
             )
         await self.storage.mark_message_as_sent_by_bot(message_id=msg.id)
         with suppress(ValueError):
@@ -570,13 +570,12 @@ class Bot:
             i for i in self._pending_sends if i.expires_at is None or i.expires_at > now
         ]
         for pending in self._pending_sends:
-            same_chat = str(pending.chat_id) in (str(message.chat_id), message.chat_name)
             same_content = (
                 message.image_url is not None
                 if pending.text is None
                 else message.text == pending.text
             )
-            if same_chat and same_content:
+            if pending.chat_name == message.chat_name and same_content:
                 self._pending_sends.remove(pending)
                 await self.storage.mark_message_as_sent_by_bot(message_id=message.id)
                 return True
@@ -859,54 +858,56 @@ class Bot:
     async def get_chat_messages(
         self,
         *,
-        chat_id: int | str,
+        chat_name: str,
         after_message_id: int | None = None,
     ) -> list[Message]: ...
 
     @overload
     async def get_chat_messages(
         self,
-        *args: tuple[int | str, int | None],
-        chat_id: None = None,
+        *args: tuple[str, int | None],
+        chat_name: None = None,
         after_message_id: None = None,
-    ) -> dict[int, list[Message]]: ...
+    ) -> dict[str, list[Message]]: ...
 
     async def get_chat_messages(
         self,
-        *args: tuple[int | str, int | None],
-        chat_id: int | str | None = None,
+        *args: tuple[str, int | None],
+        chat_name: str | None = None,
         after_message_id: int | None = None,
-    ) -> list[Message] | dict[int, list[Message]]:
+    ) -> list[Message] | dict[str, list[Message]]:
         """
         Retrieves the 100 most recent messages in a chat,
         sent after the specified message ID.
 
-        :param chat_id: Chat ID.
+        :param chat_name: Chat name, such as ``users-1-2``.
         :param after_message_id: Message ID to paginate history **forwards from** (exclusive).
             Messages with IDs **greater than** this one will be returned,
             i.e. history will be fetched in forward order *after* this message.
 
-        :param args: Tuple of (chat_id, after_message_id)
+        :param args: Tuple of (chat_name, after_message_id)
 
-        :returns: A dictionary [chat_id, list] or a list of up to 100 ``Message`` objects,
+        :returns: A dictionary [chat_name, list] or a list of up to 100 ``Message`` objects,
             sorted from oldest to newest.
         """
-        if not args and chat_id is None:
-            raise ValueError('Either `chat_id` or `args` must be provided.')
+        if not args and chat_name is None:
+            raise ValueError('Either `chat_name` or `args` must be provided.')
 
         if args:
             objects = [
                 NodeRequestObject(
-                    chat_id=arg[0],
-                    data=RequestNodeInfo(chat_id=arg[0], after_message_id=arg[1] or 0),
+                    chat_name=arg[0],
+                    data=RequestNodeInfo(chat_name=arg[0], after_message_id=arg[1] or 0),
                 )
                 for arg in args
             ]
         else:
             objects = [
                 NodeRequestObject(
-                    chat_id=chat_id,
-                    data=RequestNodeInfo(chat_id=chat_id, after_message_id=after_message_id or 0),
+                    chat_name=chat_name,
+                    data=RequestNodeInfo(
+                        chat_name=chat_name, after_message_id=after_message_id or 0
+                    ),
                 ),
             ]
 
@@ -915,7 +916,7 @@ class Bot:
             return {} if args else []
 
         if args:
-            return {obj.data.node.id: obj.data.messages for obj in response.nodes}  # type: ignore # todo
+            return {obj.data.node.name: obj.data.messages for obj in response.nodes}  # type: ignore # todo
         return response.nodes[0].data.messages  # type: ignore # todo
 
     # ----- Getters -----
@@ -931,7 +932,7 @@ class Bot:
 
     async def get_chat_history(
         self,
-        chat_id: int | str,
+        chat_name: str,
         before_message_id: int = 999999999999999999,
     ) -> list[Message]:
         """
@@ -939,15 +940,15 @@ class Bot:
 
         Uses :class:`~funpaybotengine.methods.GetChatHistory`.
 
-        :param chat_id: Chat ID or name.
+        :param chat_name: Chat name, such as ``users-1-2``.
         :param before_message_id: Only messages with an ID lower than this one are returned.
             Defaults to ``999999999999999999``, which returns the latest messages.
         :return: List of :class:`~funpaybotengine.types.messages.Message` objects, from the
             oldest to the newest.
         """
         return (
-            await GetChatHistory(chat_id=chat_id, before_message_id=before_message_id).execute(
-                self,
+            await GetChatHistory(chat_name=chat_name, before_message_id=before_message_id).execute(
+                self
             )
         ).response_obj
 
@@ -1171,16 +1172,16 @@ class Bot:
         """
         return (await GetMainPage().execute(self)).response_obj
 
-    async def get_chat_page(self, chat_id: int | str) -> ChatPage:
+    async def get_chat_page(self, chat_name: str) -> ChatPage:
         """
         Get the chat page.
 
         Uses :class:`~funpaybotengine.methods.GetChatPage`.
 
-        :param chat_id: Chat ID or name.
+        :param chat_name: Chat name, such as ``users-1-2``.
         :return: :class:`~funpaybotengine.types.pages.chat_page.ChatPage` object.
         """
-        return (await GetChatPage(chat_id=chat_id).execute(self)).response_obj
+        return (await GetChatPage(chat_name=chat_name).execute(self)).response_obj
 
     async def get_profile_page(self, id: int) -> ProfilePage:
         """

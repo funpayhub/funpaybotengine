@@ -18,11 +18,14 @@ class PrivateChatPreview(FunPayObject, BaseModel):
     id: int
     """Chat ID."""
 
+    name: str
+    """Chat name."""
+
     is_unread: bool
     """Whether the chat has unread messages."""
 
     username: str
-    """Username of the interlocutor (chat name)."""
+    """Username of the interlocutor."""
 
     avatar_url: str
     """URL of the interlocutor avatar."""
@@ -61,7 +64,7 @@ class Chat(FunPayObject, BaseModel):
     """Chat ID. ``None`` if the request was anonymous."""
 
     name: str | None
-    """Chat name. ``None`` if the request was anonymous."""
+    """Chat name. ``None`` only if the request was anonymous."""
 
     interlocutor: UserPreview | None
     """Interlocutor preview. Available only in private chats."""

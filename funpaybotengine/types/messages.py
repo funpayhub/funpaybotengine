@@ -88,8 +88,8 @@ class Message(FunPayObject, BaseModel):
     chat_id: int | str | None
     """ID of the chat the message was sent to, if known."""
 
-    chat_name: str | None
-    """Name of the chat the message was sent to, if known."""
+    chat_name: str
+    """Name of the chat the message was sent to."""
 
     meta: MessageMeta
     """Message type and mentioned data."""
@@ -98,9 +98,9 @@ class Message(FunPayObject, BaseModel):
     _sender_profile: ProfilePage | None = PrivateAttr(default=None)
 
     @property
-    def chat_identifier(self) -> int | str | None:
-        """Chat ID or, if it is unknown, the chat name."""
-        return self.chat_id or self.chat_name
+    def chat_identifier(self) -> str:
+        """Same as :attr:`~funpaybotengine.types.messages.Message.chat_name`."""
+        return self.chat_name
 
     @property
     def from_me(self) -> bool:
@@ -160,10 +160,8 @@ class Message(FunPayObject, BaseModel):
         :return: Sent message as a :class:`~funpaybotengine.types.messages.Message` object.
             ``None`` if ``keep_chat_unread`` is ``True``.
         """
-        assert self.chat_identifier is not None, 'Unable to resolve chat identifier.'
-
         return await self.get_bound_bot().send_message(
-            chat_id=self.chat_identifier,
+            chat_name=self.chat_name,
             text=text,
             image=image,
             enforce_whitespaces=enforce_whitespaces,
@@ -188,14 +186,10 @@ class Message(FunPayObject, BaseModel):
             ``False``.
         :return: :class:`~funpaybotengine.types.pages.chat_page.ChatPage` object.
         """
-        assert self.chat_identifier is not None, 'Unable to resolve chat identifier.'
-
         if self._chat_page is not None and not update:
             return self._chat_page
 
-        return await self.get_bound_bot().get_chat_page(
-            chat_id=self.chat_identifier,
-        )
+        return await self.get_bound_bot().get_chat_page(chat_name=self.chat_name)
 
     async def sender_profile_page(self, update: bool = False) -> ProfilePage:
         """

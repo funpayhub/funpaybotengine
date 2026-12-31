@@ -15,7 +15,7 @@ __all__ = ('InMemoryStorage',)
 
 class InMemoryStorage(Storage):
     def __init__(self) -> None:
-        self._chats: dict[int, PrivateChatPreview] = {}
+        self._chats: dict[str, PrivateChatPreview] = {}
         self._orders: dict[str, OrderPreview] = {}
         self._sent_by_bot: set[int] = set()
 
@@ -24,21 +24,21 @@ class InMemoryStorage(Storage):
             defaultdict(dict)
         )
 
-    async def get_chat_preview(self, chat_id: int) -> PrivateChatPreview | None:
-        return self._chats.get(chat_id)
+    async def get_chat_preview(self, chat_name: str) -> PrivateChatPreview | None:
+        return self._chats.get(chat_name)
 
-    async def get_chat_previews(self, *chat_ids: int) -> list[PrivateChatPreview | None]:
-        if chat_ids:
-            return [self._chats.get(i) for i in chat_ids]
+    async def get_chat_previews(self, *chat_names: str) -> list[PrivateChatPreview | None]:
+        if chat_names:
+            return [self._chats.get(i) for i in chat_names]
         return list(self._chats.values())
 
     async def save_chat_previews(self, *chats: PrivateChatPreview) -> None:
         for i in chats:
-            self._chats[i.id] = i
+            self._chats[i.name] = i
 
-    async def remove_chat_previews(self, *chat_ids: int) -> None:
-        if chat_ids:
-            for i in chat_ids:
+    async def remove_chat_previews(self, *chat_names: str) -> None:
+        if chat_names:
+            for i in chat_names:
                 self._chats.pop(i, None)
         else:
             self._chats = {}

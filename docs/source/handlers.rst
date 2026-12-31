@@ -266,7 +266,7 @@
    async def thank_buyer(event: NewSale, bot: Bot, shop_name: str) -> None:
        order = await event.get_order_info()
        await bot.send_message(
-           chat_id=order.chat.node_name,
+           chat_name=order.chat.node_name,
            text=f'{order.buyer.name}, {shop_name} благодарит вас за покупку!',
        )
 

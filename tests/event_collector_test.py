@@ -35,7 +35,7 @@ from funpaybotengine.dispatching.events import (
 from funpaybotengine.runner.event_collector import EventCollector
 
 
-ME, OTHER, CHAT = 1, 2, 5
+ME, OTHER, CHAT_ID, CHAT = 1, 2, 5, 'users-1-2'
 
 
 def order_data(order_id: str, role: str) -> dict[str, Any]:
@@ -53,7 +53,7 @@ def order_data(order_id: str, role: str) -> dict[str, Any]:
         'closed_at': None,
         'status': 'paid',
         'role': role,
-        'chat': {'node_name': 'users-1-2'},
+        'chat': {'node_name': CHAT},
         'review': None,
         'description': '',
         'type_data': {'amount': '1', 'player': ''},
@@ -102,7 +102,7 @@ class FakeBot(Bot):
                 unknown_objects=(feed,) if feed_tag != self.runner_tags[-1] else None,
             )
 
-        node = SimpleNamespace(node=SimpleNamespace(id=CHAT), messages=self.messages)
+        node = SimpleNamespace(node=SimpleNamespace(id=CHAT_ID, name=CHAT), messages=self.messages)
         return SimpleNamespace(nodes=[SimpleNamespace(data=node)])
 
     async def new_api_get_orders(self, *order_ids: str) -> dict[str, OrderInfo]:
@@ -141,7 +141,7 @@ class FakeBot(Bot):
 
 def chat_preview(last_message_id: int) -> PrivateChatPreview:
     return PrivateChatPreview.model_construct(
-        id=CHAT, username='other', last_message_id=last_message_id
+        id=CHAT_ID, name=CHAT, username='other', last_message_id=last_message_id
     )
 
 
@@ -155,8 +155,8 @@ def message(id: int, type: MessageType, order_id: str | None = None, **meta: Any
         send_date_text='',
         text='',
         image_url=None,
-        chat_id=CHAT,
-        chat_name=None,
+        chat_id=CHAT_ID,
+        chat_name=CHAT,
         meta=MessageMeta(type=type, order_id=order_id, **meta),
     )
 

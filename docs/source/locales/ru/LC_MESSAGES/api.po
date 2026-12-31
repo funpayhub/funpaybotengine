@@ -215,11 +215,15 @@ msgstr "Включает или отключает беззвучный режи
 msgid "Uses :class:`~funpaybotengine.methods.MuteChat`."
 msgstr "Использует :class:`~funpaybotengine.methods.MuteChat`."
 
+#: funpaybotengine.client.bot.Bot.get_chat_history:5
 #: funpaybotengine.client.bot.Bot.get_chat_messages:4
+#: funpaybotengine.client.bot.Bot.get_chat_page:5
 #: funpaybotengine.client.bot.Bot.mute_chat:5
+#: funpaybotengine.methods.get_chat_history.GetChatHistory:3
+#: funpaybotengine.methods.get_chat_page.GetChatPage:3
 #: funpaybotengine.methods.mute_chat.MuteChat:3 of
-msgid "Chat ID."
-msgstr "ID чата."
+msgid "Chat name, such as ``users-1-2``."
+msgstr "Название чата, например ``users-1-2``."
 
 #: funpaybotengine.client.bot.Bot.mute_chat:6
 #: funpaybotengine.methods.mute_chat.MuteChat:4 of
@@ -370,8 +374,9 @@ msgstr ""
 "сообщение."
 
 #: funpaybotengine.client.bot.Bot.send_message:22 of
-msgid "Target chat ID."
-msgstr "ID чата, в который нужно отправить сообщение."
+msgid "Name of the target chat, such as ``users-1-2``."
+msgstr ""
+"Название чата, в который нужно отправить сообщение, например ``users-1-2``."
 
 #: funpaybotengine.client.bot.Bot.send_message:23 of
 msgid "Text content of the message."
@@ -707,14 +712,15 @@ msgstr ""
 "есть история загружается в прямом порядке, *после* этого сообщения."
 
 #: funpaybotengine.client.bot.Bot.get_chat_messages:9 of
-msgid "Tuple of (chat_id, after_message_id)"
-msgstr "Кортеж (chat_id, after_message_id)."
+msgid "Tuple of (chat_name, after_message_id)"
+msgstr "Кортеж (chat_name, after_message_id)."
 
 #: funpaybotengine.client.bot.Bot.get_chat_messages:11 of
 msgid ""
-"A dictionary [chat_id, list] or a list of up to 100 ``Message`` objects,"
+"A dictionary [chat_name, list] or a list of up to 100 ``Message`` objects,"
 msgstr ""
-"Словарь [chat_id, list] или список, содержащий до 100 объектов ``Message``,"
+"Словарь [chat_name, list] или список, содержащий до 100 объектов "
+"``Message``,"
 
 #: funpaybotengine.client.bot.Bot.get_chat_messages:12 of
 msgid "sorted from oldest to newest."
@@ -745,13 +751,6 @@ msgstr "Возвращает до 100 сообщений из истории ч�
 #: funpaybotengine.client.bot.Bot.get_chat_history:3 of
 msgid "Uses :class:`~funpaybotengine.methods.GetChatHistory`."
 msgstr "Использует :class:`~funpaybotengine.methods.GetChatHistory`."
-
-#: funpaybotengine.client.bot.Bot.get_chat_history:5
-#: funpaybotengine.client.bot.Bot.get_chat_page:5
-#: funpaybotengine.methods.get_chat_history.GetChatHistory:3
-#: funpaybotengine.methods.get_chat_page.GetChatPage:3 of
-msgid "Chat ID or name."
-msgstr "ID или имя чата."
 
 #: funpaybotengine.client.bot.Bot.get_chat_history:6
 #: funpaybotengine.methods.get_chat_history.GetChatHistory:4 of
@@ -2407,8 +2406,8 @@ msgid "Chat ID. ``None`` if the request was anonymous."
 msgstr "ID чата. ``None``, если запрос был анонимным."
 
 #: funpaybotengine.types.chat.Chat.name:1 of
-msgid "Chat name. ``None`` if the request was anonymous."
-msgstr "Название чата. ``None``, если запрос был анонимным."
+msgid "Chat name. ``None`` only if the request was anonymous."
+msgstr "Название чата. ``None``, только если запрос был анонимным."
 
 #: funpaybotengine.types.chat.Chat.interlocutor:1 of
 msgid "Interlocutor preview. Available only in private chats."
@@ -2432,13 +2431,18 @@ msgstr "Последние сообщения чата: до 50 в личном 
 msgid "Private chat preview."
 msgstr "Превью личного чата."
 
+#: funpaybotengine.types.chat.PrivateChatPreview.id:1
+#: funpaybotengine.types.updates.NodeInfo.id:1 of
+msgid "Chat ID."
+msgstr "ID чата."
+
 #: funpaybotengine.types.chat.PrivateChatPreview.is_unread:1 of
 msgid "Whether the chat has unread messages."
 msgstr "Есть ли в чате непрочитанные сообщения."
 
 #: funpaybotengine.types.chat.PrivateChatPreview.username:1 of
-msgid "Username of the interlocutor (chat name)."
-msgstr "Имя собеседника (название чата)."
+msgid "Username of the interlocutor."
+msgstr "Имя пользователя собеседника."
 
 #: funpaybotengine.types.chat.PrivateChatPreview.avatar_url:1 of
 msgid "URL of the interlocutor avatar."
@@ -3345,16 +3349,18 @@ msgid "ID of the chat the message was sent to, if known."
 msgstr "ID чата, в который отправлено сообщение, если он известен."
 
 #: funpaybotengine.types.messages.Message.chat_name:1 of
-msgid "Name of the chat the message was sent to, if known."
-msgstr "Название чата, в который отправлено сообщение, если оно известно."
+msgid "Name of the chat the message was sent to."
+msgstr "Название чата, в который отправлено сообщение."
 
 #: funpaybotengine.types.messages.Message.meta:1 of
 msgid "Message type and mentioned data."
 msgstr "Тип сообщения и упомянутые данные."
 
 #: funpaybotengine.types.messages.Message.chat_identifier:1 of
-msgid "Chat ID or, if it is unknown, the chat name."
-msgstr "ID чата или, если он неизвестен, название чата."
+msgid ""
+"Same as :attr:`~funpaybotengine.types.messages.Message.chat_name`."
+msgstr ""
+"То же, что :attr:`~funpaybotengine.types.messages.Message.chat_name`."
 
 #: funpaybotengine.types.messages.Message.from_me:1 of
 msgid "Whether the message was sent from the account of the bound bot."
@@ -3836,7 +3842,10 @@ msgstr "Покупатель или продавец заказа."
 msgid "Chat of an order."
 msgstr "Чат заказа."
 
+#: funpaybotengine.types.chat.PrivateChatPreview.name:1
 #: funpaybotengine.types.new_api.order.OrderInfoChat.node_name:1
+#: funpaybotengine.types.requests.runner.NodeRequestObject.chat_name:1
+#: funpaybotengine.types.requests.runner.RequestNodeInfo.chat_name:1
 #: funpaybotengine.types.updates.NodeInfo.name:1 of
 msgid "Chat name."
 msgstr "Название чата."
@@ -4480,8 +4489,8 @@ msgid ""
 msgstr ""
 
 #: funpaybotengine.types.pages.chat_page.ChatPage:1 of
-msgid "Chat page (``https://funpay.com/chat/?node=<chat_id>``)."
-msgstr "Страница чата (``https://funpay.com/chat/?node=<chat_id>``)."
+msgid "Chat page (``https://funpay.com/chat/?node=<chat_name>``)."
+msgstr "Страница чата (``https://funpay.com/chat/?node=<chat_name>``)."
 
 #: funpaybotengine.types.pages.chat_page.ChatPage.chat_previews:1 of
 msgid "Previews of private chats."
@@ -5049,9 +5058,9 @@ msgstr ""
 "Сообщение для "
 ":class:`~funpaybotengine.types.requests.runner.SendMessageAction`."
 
-#: funpaybotengine.types.requests.runner.SendingMessageData.chat_id:1 of
-msgid "ID or name of the chat to send the message to."
-msgstr "ID или название чата, в который отправляется сообщение."
+#: funpaybotengine.types.requests.runner.SendingMessageData.chat_name:1 of
+msgid "Name of the chat to send the message to."
+msgstr "Название чата, в который отправляется сообщение."
 
 #: funpaybotengine.types.requests.runner.SendingMessageData.after_message_id:1
 #: of

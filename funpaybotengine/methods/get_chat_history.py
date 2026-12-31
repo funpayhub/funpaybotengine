@@ -21,7 +21,7 @@ class GetChatHistory(FunPayJsonMethod[list[Message]]):
     """
     Get up to 100 messages from the chat history.
 
-    :param chat_id: Chat ID or name.
+    :param chat_name: Chat name, such as ``users-1-2``.
     :param before_message_id: Only messages with an ID lower than this one are returned.
         Defaults to ``999999999999999999``, which returns the latest messages.
     :return: List of :class:`~funpaybotengine.types.messages.Message` objects, from the
@@ -30,18 +30,22 @@ class GetChatHistory(FunPayJsonMethod[list[Message]]):
 
     path = 'chat/history'
     method = HTTPMethod.GET
-    data = lambda m, *_: {'node': str(m.chat_id), 'last_message': str(m.before_message_id)}
+    data = lambda m, *_: {'node': m.chat_name, 'last_message': str(m.before_message_id)}
     headers = {'X-Requested-With': 'XMLHttpRequest'}
-    context = lambda m, *_: {'chat_id' if isinstance(m.chat_id, int) else 'chat_name': m.chat_id}
+    context = lambda m, *_: {'chat_name': m.chat_name}
     allow_anonymous = True
     allow_uninitialized = True
 
-    chat_id: int | str
+    chat_name: str
     before_message_id: int = 999999999999999999
 
     async def parse_result(self, response: RawResponse[Any]) -> list[ParserMessage]:
-        data = await super().parse_result(response)
-        return MessagesParser('\n'.join(i['html'] for i in data['chat']['messages'])).parse()
+        chat = (await super().parse_result(response))['chat']
+        node = chat.get('node') or {}
+        return MessagesParser(
+            '\n'.join(i['html'] for i in chat['messages']),
+            context={'chat_id': node.get('id'), 'chat_name': node.get('name')},
+        ).parse()
 
     async def transform_result(
         self, parsing_result: list[ParserMessage], response: RawResponse[Any]

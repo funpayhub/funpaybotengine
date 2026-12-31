@@ -144,11 +144,11 @@ class RequestNodeInfo(BaseModel):
     :class:`~funpaybotengine.types.requests.runner.NodeRequestObject`.
     """
 
-    chat_id: int | str = Field(
+    chat_name: str = Field(
         serialization_alias='node',
-        validation_alias=AliasChoices('chat_id', 'node'),
+        validation_alias=AliasChoices('chat_name', 'node'),
     )
-    """Chat ID or name."""
+    """Chat name."""
 
     after_message_id: int = Field(
         default=0,
@@ -172,11 +172,11 @@ class RequestNodeInfo(BaseModel):
 class NodeRequestObject(RequestableObject, BaseModel):
     """Request for the messages of the specified chat."""
 
-    chat_id: int | str = Field(
+    chat_name: str = Field(
         serialization_alias='id',
-        validation_alias=AliasChoices('chat_id', 'id'),
+        validation_alias=AliasChoices('chat_name', 'id'),
     )
-    """Chat ID or name."""
+    """Chat name."""
 
     tag: str = ''
     """Runner tag. Defaults to a random one."""
@@ -205,11 +205,11 @@ class Action(ABC, BaseModel):
 class SendingMessageData(BaseModel):
     """Message of a :class:`~funpaybotengine.types.requests.runner.SendMessageAction`."""
 
-    chat_id: int | str = Field(
+    chat_name: str = Field(
         serialization_alias='node',
-        validation_alias=AliasChoices('chat_id', 'node'),
+        validation_alias=AliasChoices('chat_name', 'node'),
     )
-    """ID or name of the chat to send the message to."""
+    """Name of the chat to send the message to."""
 
     after_message_id: int = Field(
         default=-1,

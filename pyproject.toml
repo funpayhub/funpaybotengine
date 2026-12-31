@@ -9,7 +9,7 @@ dependencies = [
     "aiohttp~=3.14",
     "aiohttp-socks>=0.12.0",
     "eventry~=0.7.2",
-    "funpayparsers~=0.11.0",
+    "funpayparsers~=0.11.1",
     "pydantic~=2.14",
 ]
 authors = [

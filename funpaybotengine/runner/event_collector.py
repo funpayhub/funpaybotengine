@@ -173,7 +173,7 @@ class EventCollector:
             return []
 
         chats = response.chat_bookmarks.data.chat_previews
-        saved_chats = await self.session_storage.get_chat_previews(*(i.id for i in chats))
+        saved_chats = await self.session_storage.get_chat_previews(*(i.name for i in chats))
         return [
             be.ChatChanged(old=old, object=new, tag=response.chat_bookmarks.tag).as_(self.bot)
             for old, new in zip(reversed(saved_chats), reversed(chats))
@@ -182,18 +182,18 @@ class EventCollector:
 
     async def _get_chat_events(self, chats: list[be.ChatChanged]) -> list[RunnerEvent[Any]]:
         """Get events of the changed chats, each followed by events of its new messages."""
-        histories = await self._get_chat_histories([i.chat_preview.id for i in chats])
+        histories = await self._get_chat_histories([i.chat_preview.name for i in chats])
         events: list[RunnerEvent[Any]] = []
         for chat in chats:
-            chat_id, last_id = chat.chat_preview.id, chat.chat_preview.last_message_id
+            name, last_id = chat.chat_preview.name, chat.chat_preview.last_message_id
             old_last_id = chat.old.last_message_id if chat.old else 0
             messages = [
                 m
-                for m in histories[chat_id]
+                for m in histories[name]
                 if m.id <= last_id  # newer messages will be collected on the next call
                 and (m.id > old_last_id if old_last_id else m.ts >= self.chats_upd_ts)
             ]
-            debug('Chat %d: new messages: %s.', chat_id, [m.id for m in messages])
+            debug('Chat %s: new messages: %s.', name, [m.id for m in messages])
 
             if self.config.skip_bot_messages and messages:
                 messages = [m for m in messages if not await self.bot.is_message_sent_by_bot(m)]
@@ -206,19 +206,19 @@ class EventCollector:
                 events.append(cls(object=m, tag=None).as_(self.bot))
         return events
 
-    async def _get_chat_histories(self, chat_ids: list[int]) -> dict[int, list[Message]]:
+    async def _get_chat_histories(self, chat_names: list[str]) -> dict[str, list[Message]]:
         if self.config.keep_unread:
-            return {i: await self.bot.get_chat_history(chat_id=i) for i in chat_ids}
+            return {i: await self.bot.get_chat_history(chat_name=i) for i in chat_names}
 
-        histories: dict[int, list[Message]] = {}
-        for i in range(0, len(chat_ids), MAX_CHATS_PER_REQUEST):
-            batch = chat_ids[i : i + MAX_CHATS_PER_REQUEST]
+        histories: dict[str, list[Message]] = {}
+        for i in range(0, len(chat_names), MAX_CHATS_PER_REQUEST):
+            batch = chat_names[i : i + MAX_CHATS_PER_REQUEST]
             response = await self.bot.runner_request(
-                [NodeRequestObject(chat_id=chat_id) for chat_id in batch]
+                [NodeRequestObject(chat_name=name) for name in batch]
             )
             for node in response.nodes or ():
                 if node.data:
-                    histories[node.data.node.id] = node.data.messages
+                    histories[node.data.node.name] = node.data.messages
         return histories
 
     async def _add_order_info(self, events: list[RunnerEvent[Any]]) -> None:

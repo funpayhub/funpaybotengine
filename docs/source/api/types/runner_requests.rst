@@ -37,7 +37,7 @@
    :exclude-members: model_config, model_post_init
    :member-order: bysource
 
-.. autoclass:: funpaybotengine.types.requests.runner.NodeRequestObject(*, chat_id: int | str, runner_tag: str = ..., data: RequestNodeInfo | Literal[False] = False)
+.. autoclass:: funpaybotengine.types.requests.runner.NodeRequestObject(*, chat_name: str, runner_tag: str = ..., data: RequestNodeInfo | Literal[False] = False)
    :members:
    :show-inheritance:
    :exclude-members: model_config, model_post_init
