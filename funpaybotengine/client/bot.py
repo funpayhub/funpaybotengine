@@ -34,7 +34,6 @@ from funpaybotengine.types import (
     CurrentlyViewingOfferInfo,
 )
 from funpaybotengine.utils import (
-    tag,
     simulate_text,
     check_message_text,
     enforce_message_text_whitespaces,
@@ -498,7 +497,7 @@ class Bot:
 
         msg_data = SendingMessageData(chat_id=chat_id, message_text=text or '', image_id=image)
         action = SendMessageAction(message_data=msg_data)
-        obj = False if keep_chat_unread else [NodeRequestObject(chat_id=chat_id, runner_tag=tag())]
+        obj = False if keep_chat_unread else [NodeRequestObject(chat_id=chat_id)]
         pending = _PendingSend(chat_id, simulate_text(text or '') if image is None else None)
         self._pending_sends.append(pending)
 

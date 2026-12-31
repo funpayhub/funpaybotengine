@@ -2,15 +2,12 @@ from __future__ import annotations
 
 
 __all__ = (
-    'tag',
     'check_message_text',
     'enforce_message_text_whitespaces',
     'simulate_text',
 )
 
 import re
-import random
-import string
 import unicodedata
 
 from funpaybotengine.exceptions import (
@@ -19,14 +16,6 @@ from funpaybotengine.exceptions import (
     MessageTextTooLongError,
     MessageWordTooLongError,
 )
-
-
-def tag() -> str:
-    """
-    Generate a random lowercase string tag used to identify the first request
-    in a pagination sequence.
-    """
-    return ''.join(random.choice(string.ascii_lowercase) for _ in range(8))
 
 
 def check_message_text(message_text: str, /) -> None:

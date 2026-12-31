@@ -19,8 +19,6 @@ from abc import ABC, abstractmethod
 
 from pydantic import Field, BaseModel, AliasChoices, computed_field
 
-from funpaybotengine.utils import tag
-
 
 if TYPE_CHECKING:
     from funpaybotengine.client.bot import Bot
@@ -52,9 +50,7 @@ class OrdersCountersRequestObject(RequestableObject, BaseModel):
     """Request for the numbers of active orders of the account."""
 
     runner_tag: str = Field(
-        serialization_alias='tag',
-        validation_alias=AliasChoices('runner_tag', 'tag'),
-        default_factory=tag,
+        serialization_alias='tag', validation_alias=AliasChoices('runner_tag', 'tag'), default=''
     )
     """Runner tag. Defaults to a random one."""
 
@@ -78,7 +74,7 @@ class ChatCounterRequestObject(RequestableObject, BaseModel):
     runner_tag: str = Field(
         serialization_alias='tag',
         validation_alias=AliasChoices('runner_tag', 'tag'),
-        default_factory=tag,
+        default='',
     )
     """Runner tag. Defaults to a random one."""
 
@@ -105,7 +101,7 @@ class CPURequestObject(RequestableObject, BaseModel):
     runner_tag: str = Field(
         serialization_alias='tag',
         validation_alias=AliasChoices('runner_tag', 'tag'),
-        default_factory=tag,
+        default='',
     )
     """Runner tag. Defaults to a random one."""
 
@@ -125,7 +121,7 @@ class ChatBookmarksRequestObject(RequestableObject, BaseModel):
     runner_tag: str = Field(
         serialization_alias='tag',
         validation_alias=AliasChoices('runner_tag', 'tag'),
-        default_factory=tag,
+        default='',
     )
     """Runner tag. Defaults to a random one."""
 
@@ -203,7 +199,7 @@ class NodeRequestObject(RequestableObject, BaseModel):
     runner_tag: str = Field(
         serialization_alias='tag',
         validation_alias=AliasChoices('runner_tag', 'tag'),
-        default_factory=tag,
+        default='',
     )
     """Runner tag. Defaults to a random one."""
 

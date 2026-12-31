@@ -4,7 +4,6 @@ import time
 from typing import TYPE_CHECKING, Any
 
 from funpaybotengine.types import Message
-from funpaybotengine.utils import tag
 from funpaybotengine.loggers import runner_logger as logger
 from funpaybotengine.methods import RunnerRequest
 from funpaybotengine.exceptions import (
@@ -215,7 +214,7 @@ class EventCollector:
         for i in range(0, len(chat_ids), MAX_CHATS_PER_REQUEST):
             batch = chat_ids[i : i + MAX_CHATS_PER_REQUEST]
             response = await self.bot.runner_request(
-                [NodeRequestObject(chat_id=chat_id, runner_tag=tag()) for chat_id in batch]
+                [NodeRequestObject(chat_id=chat_id) for chat_id in batch]
             )
             for node in response.nodes or ():
                 if node.data:
