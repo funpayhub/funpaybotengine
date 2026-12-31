@@ -1,6 +1,117 @@
-html[data-accent-color] {
-  --accent-9: #4384d0;
-  --accent-10: #3874bd;
-  --accent-11: #4384d0;
-  --accent-a11: #4384d0;
+/* The colors of the site: the blue, green, ink and cream of the logo and their shades.
+   Change a color here and it changes on the pages and in the animated pictures.
+   The colors of code blocks are in code.css. */
+
+/* Light theme */
+:root {
+  --page: #ffffff;
+  --panel: #f8f5ee;         /* cards, table headers, captions */
+  --divider: #e5e0d5;
+  --ink: #1b1a17;           /* text */
+  --muted: #66635a;         /* secondary text */
+  --line: #b3b1aa;          /* boxes and arrows of the pictures */
+  --line-soft: #c9c7c0;
+
+  --blue: #3a78c0;
+  --blue-text: #2b5f9b;     /* for text on a colored background */
+  --blue-pale: #e9f0f9;
+  --blue-soft: #d9e6f5;
+  --blue-tint: #3a78c01c;   /* transparent, for things that lie on other colors */
+  --green: #1b8567;
+  --green-text: #156b53;
+  --green-pale: #e4f2ee;
+  --green-soft: #cfe8e0;
+  --green-tint: #1b85671c;
+  --sand: #7d745f;          /* darker cream */
+  --sand-pale: #f6f1e7;
+  --sand-soft: #e9dfca;
+  --sand-tint: #7d745f2e;
+
+  --accent: #d9622b;        /* the current step of a picture */
+  --event: #fdeee6;
+  --red: #cf1d2e;
+  --warning-text: #a84300;  /* titles of warnings */
+}
+
+/* Dark theme */
+html.dark {
+  --page: #121210;
+  --panel: #1b1a17;
+  --divider: #33312b;
+  --ink: #f6f1e7;
+  --muted: #a8a498;
+  --line: #5c5b57;
+  --line-soft: #45443f;
+
+  --blue: #4384d0;
+  --blue-text: #7fb0ea;
+  --blue-pale: #16243a;
+  --blue-soft: #1e3353;
+  --blue-tint: #4384d02e;
+  --green: #1e9271;
+  --green-text: #4cc29c;
+  --green-pale: #122a24;
+  --green-soft: #1a3d34;
+  --green-tint: #1e92712e;
+  --sand: #cdbf9f;
+  --sand-pale: #26231b;
+  --sand-soft: #3a3527;
+  --sand-tint: #cdbf9f1c;
+
+  --accent: #f08a4b;
+  --event: #3a2316;
+  --red: #ef4444;
+  --warning-text: #ffa057;
+}
+
+/* The variables of the theme. "html:root" is needed to win over the theme's own values. */
+html:root {
+  --sy-c-background: var(--page);
+  --sy-c-background-dropback: color-mix(in srgb, var(--page) 85%, transparent);  /* the header */
+  --sy-c-surface: var(--panel);
+  --sy-c-text: var(--ink);
+  --sy-c-bold: var(--ink);
+  --sy-c-heading: var(--ink);
+  --sy-c-light: var(--muted);
+  --sy-c-divider: var(--divider);
+  --sy-c-border: var(--divider);
+  --sy-c-foot-background: var(--panel);
+  --sy-c-foot-divider: var(--divider);
+
+  --accent-3: var(--blue-pale);
+  --accent-9: var(--blue);
+  --accent-10: var(--blue-text);
+  --accent-11: var(--blue-text);
+  --accent-a2: var(--blue-tint);
+  --accent-a3: var(--blue-tint);
+  --accent-a4: var(--blue-soft);
+  --accent-a8: var(--blue);
+  --accent-a9: var(--blue);
+  --accent-a11: var(--blue-text);
+  --accent-contrast: var(--page);
+  --color-surface-accent: var(--panel);
+
+  --note-1: var(--blue-pale);
+  --note-2: var(--blue-tint);
+  --note-3: var(--blue);
+  --note-4: var(--blue-text);
+  --tip-1: var(--green-pale);
+  --tip-2: var(--green-tint);
+  --tip-3: var(--green);
+  --tip-4: var(--green-text);
+  --hint-1: var(--green-pale);
+  --hint-2: var(--green-tint);
+  --hint-3: var(--green);
+  --hint-4: var(--green-text);
+  --important-1: var(--sand-pale);
+  --important-2: var(--sand-tint);
+  --important-3: var(--sand);
+  --important-4: var(--ink);
+  --warning-4: var(--warning-text);
+  --versionadded-1: var(--green-pale);
+  --versionadded-2: var(--green);
+}
+
+html .back-to-top {
+  background: var(--panel);
 }

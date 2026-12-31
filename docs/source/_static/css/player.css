@@ -1,50 +1,8 @@
-/* Animated pictures with buttons: the "animation" directive in conf.py and player.js. */
+/* Animated pictures with buttons: the "animation" directive in conf.py and player.js.
+   The colors of the pictures are in colors.css. */
 
 [data-player] {
   margin: 1.25rem 0;
-
-  /* The colours of the pictures. A theme only changes these variables. */
-  --page: #ffffff;
-  --panel: #f4f2ec;
-  --ink: #1b1a17;
-  --muted: #73716b;
-  --label: #73716b;
-  --line: #b3b1aa;
-  --line-soft: #c9c7c0;
-  --accent: #d9622b;
-  --red: #cf1d2e;
-  --event: #fdeee6;
-  --blue: #3a78c0;
-  --blue-pale: #e9f0f9;
-  --blue-soft: #d9e6f5;
-  --violet: #7f5cbf;
-  --violet-pale: #f3eefa;
-  --violet-soft: #e6dcf4;
-  --green: #1b8567;
-  --green-pale: #e4f2ee;
-  --green-soft: #cfe8e0;
-}
-
-.dark [data-player] {
-  --page: #111113;
-  --panel: #1c1c1f;
-  --ink: #f6f1e7;
-  --muted: #96948d;
-  --label: #b0aea6;
-  --line: #5c5b57;
-  --line-soft: #45443f;
-  --accent: #f08a4b;
-  --red: #ef4444;
-  --event: #3a2316;
-  --blue: #4384d0;
-  --blue-pale: #16243a;
-  --blue-soft: #1e3353;
-  --violet: #9877d6;
-  --violet-pale: #211a30;
-  --violet-soft: #30254a;
-  --green: #1e9271;
-  --green-pale: #122a24;
-  --green-soft: #1a3d34;
 }
 
 /* A picture can have a version for places where the text column is too narrow (phones and small tablets).

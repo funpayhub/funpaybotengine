@@ -31,6 +31,7 @@ html_css_files = [
     'css/fonts.css',
     'css/signatures.css',
     'css/colors.css',
+    'css/code.css',
     'css/contributors.css',
     'css/player.css',
 ]
@@ -41,6 +42,7 @@ html_js_files = ['/titlebar.js', 'js/player.js']
 # --- Theme ---
 html_theme = 'shibuya'
 html_theme_options = {
+    'accent_color': 'blue',
     'light_logo': '_static/svg/title-light.svg',
     'dark_logo': '_static/svg/title-dark.svg',
 }

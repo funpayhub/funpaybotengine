@@ -2,7 +2,7 @@
   --sig-property: #0033b3;     /* class, async, property, None, True */
   --sig-name: #00627a;         /* names */
   --sig-param: #000000;        /* parameters */
-  --sig-typehint: #5b5bcb;     /* types */
+  --sig-typehint: var(--blue-text);     /* types */
   --sig-punctuation: #000000;  /* : = | [ ] */
   --sig-default: #067d17;      /* default values */
 }
@@ -11,7 +11,7 @@ html.dark {
   --sig-property: #ed864a;
   --sig-name: #ffcf40;
   --sig-param: #00ffc3;
-  --sig-typehint: #5b5bcb;
+  --sig-typehint: var(--blue-text);
   --sig-punctuation: #ffffff;
   --sig-default: #a5c261;
 }

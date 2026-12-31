@@ -1,0 +1,85 @@
+/* Code blocks in the colors of PyCharm.
+   Dark theme: the "High contrast" scheme.
+   Light theme: the "Light" scheme with darker shades of its pale colors,
+   because PyCharm has no light scheme with high contrast.
+   The values are from the JetBrains/intellij-community repository:
+   highContrastScheme.xml, expUI_lightScheme.xml, PythonDefault.xml and PythonDarcula.xml. */
+
+:root {
+  --code-background: #ffffff;
+  --code-caption: #f7f8fa;
+  --code-line: #f5f8fe;      /* a highlighted line */
+  --code-text: #080808;
+  --code-keyword: #0033b3;
+  --code-string: #056813;    /* PyCharm: #067d17 */
+  --code-escape: #0037a6;    /* "\n" and the braces of f-strings */
+  --code-number: #1750eb;
+  --code-comment: #595959;   /* PyCharm: #8c8c8c */
+  --code-docstring: #595959; /* PyCharm: #8c8c8c */
+  --code-decorator: #665808; /* PyCharm: #9e880d */
+  --code-function: #00627a;  /* the name in "def name" */
+  --code-builtin: #000080;   /* print, str, ValueError */
+  --code-self: #7b4675;      /* PyCharm: #94558d */
+  --code-magic: #9f009f;     /* __init__, __name__. PyCharm: #b200b2 */
+}
+
+html.dark {
+  --code-background: #000000;
+  --code-caption: #151617;
+  --code-line: #000066;
+  --code-text: #ffffff;
+  --code-keyword: #ed864a;
+  --code-string: #54b33e;
+  --code-escape: #ed864a;
+  --code-number: #33ccff;
+  --code-comment: #7ec3e6;
+  --code-docstring: #499936;
+  --code-decorator: #a9b837;
+  --code-function: #ffcf40;
+  --code-builtin: #8888c6;
+  --code-self: #c77dbb;      /* PyCharm: #94558d */
+  --code-magic: #ed94ff;     /* PyCharm: #b200b2 */
+}
+
+/* The variables of the theme */
+html:root,
+html:root .sd-tab-content {
+  --code-block-background: var(--code-background);
+  --code-block-caption-background: var(--code-caption);
+  --code-block-highlight: var(--code-line);
+  --syntax-text: var(--code-text);
+  --syntax-comment: var(--code-comment);
+}
+
+/* The background is close to the color of the page, so the blocks need a border. */
+.highlight > pre {
+  border: 1px solid var(--divider);
+}
+
+.code-block-caption {
+  border: 1px solid var(--divider);
+  border-bottom: 0;
+}
+
+/* Tabs have a border of their own. */
+.sd-tab-content .highlight > pre {
+  border: 0;
+}
+
+/* The classes are the token names of Pygments: https://pygments.org/docs/tokens/ */
+html:root .highlight {
+  /* Everything without a rule below is plain text: operators, names of classes, calls. */
+  [class] { color: inherit; }
+
+  .k, .kc, .kd, .kn, .kp, .kr, .kt, .ow { color: var(--code-keyword); }
+  .s, .sa, .sb, .sc, .dl, .s1, .s2, .sh, .sx, .sr, .ss { color: var(--code-string); }
+  .se, .si { color: var(--code-escape); }
+  .m, .mb, .mf, .mh, .mi, .mo, .il { color: var(--code-number); }
+  .c, .c1, .ch, .cm, .cp, .cpf, .cs { color: var(--code-comment); }
+  .sd { color: var(--code-docstring); }
+  .nd, .nd + .o, .nd + .o + .n, .nd + .o + .n + .o, .nd + .o + .n + .o + .n { color: var(--code-decorator); }  /* @router.on_new_message */
+  .nf { color: var(--code-function); }
+  .nb, .ne { color: var(--code-builtin); }
+  .bp { color: var(--code-self); }
+  .fm, .vm { color: var(--code-magic); }
+}
