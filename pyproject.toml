@@ -25,7 +25,8 @@ keywords = [
     "framework",
     "wrapper",
     "asyncio",
-    "http"
+    "http",
+    "funpayapi",
 ]
 classifiers = [
     "Development Status :: 2 - Pre-Alpha",
