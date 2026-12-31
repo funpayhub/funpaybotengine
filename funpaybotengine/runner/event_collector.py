@@ -127,7 +127,7 @@ class EventCollector:
             objects_to_request=[
                 ChatBookmarksRequestObject(),
                 OrdersCountersRequestObject(),
-                EventsRequestObject(runner_tag=self.feed_tag),
+                EventsRequestObject(tag=self.feed_tag),
             ],
         )
         response = (await method.execute(self.bot)).response_obj

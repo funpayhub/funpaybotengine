@@ -119,7 +119,13 @@ from funpaybotengine.types.requests import (
     ChatBookmarksRequestObject,
     OrdersCountersRequestObject,
 )
-from funpaybotengine.methods.new_api import GetEvents, GetOrders, GetAccount, GetCatalog
+from funpaybotengine.methods.new_api import (
+    GetEvents,
+    GetOrders,
+    GetAccount,
+    GetCatalog,
+    FunPayNewApiMethod,
+)
 from funpaybotengine.storage.inmemory import InMemoryStorage
 from funpaybotengine.client.session.base import Response
 from funpaybotengine.client.default_hooks import force_locale_hook
@@ -1381,6 +1387,8 @@ class Bot:
 
         if (
             not skip_locale_check
+            # TODO: temporary implementation while the new FunPay API is not stable.
+            and not isinstance(method, FunPayNewApiMethod)
             and self._locale
             and self._locale != Language.from_lang_code(result.locale)
         ):

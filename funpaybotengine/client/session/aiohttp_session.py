@@ -12,7 +12,7 @@ from collections.abc import AsyncGenerator
 
 from yarl import URL
 from aiohttp import ClientError, TCPConnector, ClientSession, ClientTimeout
-from aiohttp.hdrs import USER_AGENT
+from aiohttp.hdrs import USER_AGENT, ACCEPT_LANGUAGE
 from aiohttp_socks import ProxyError, ProxyConnector
 from typing_extensions import Self
 
@@ -28,6 +28,12 @@ from funpaybotengine.client.session.http_methods import HTTPMethod
 if TYPE_CHECKING:
     from funpaybotengine.client.bot import Bot
     from funpaybotengine.methods.base import MethodR, FunPayMethod
+
+
+def _is_new_api(method: FunPayMethod[Any]) -> bool:
+    from funpaybotengine.methods.new_api.base import FunPayNewApiMethod  # circular import
+
+    return isinstance(method, FunPayNewApiMethod)
 
 
 class AioHttpSession(BaseSession):
@@ -99,6 +105,10 @@ class AioHttpSession(BaseSession):
         try:
             async with self._session(bot=bot, new_session=new_session) as s:
                 url = await self.resolve_url(method, bot, s)
+                # TODO: temporary implementation while the new FunPay API is not stable.
+                if _is_new_api(method):
+                    headers[ACCEPT_LANGUAGE] = self.resolve_locale(method, bot).appdata_alias
+
                 logger.info('Making %s request to %s', method.method.name, url)
                 start_time = time.monotonic()
 
@@ -142,27 +152,24 @@ class AioHttpSession(BaseSession):
         return result
 
     @staticmethod
-    async def resolve_url(method: FunPayMethod[Any], bot: Bot, session: ClientSession) -> str:
+    def resolve_locale(method: FunPayMethod[Any], bot: Bot) -> Language:
+        if method.ignore_locale:
+            return Language.RU
+        return method.locale or bot._locale or Language.RU
+
+    async def resolve_url(
+        self, method: FunPayMethod[Any], bot: Bot, session: ClientSession
+    ) -> str:
         method_url = await method.get_path(bot)
         if URL(method_url).is_absolute():
             return method_url
 
-        try:
-            locale = bot.locale
-        except BotNotInitializedError:
-            locale = Language.RU
-
-        if method.ignore_locale or bot is None:
-            locale = Language.RU
-        elif method.locale is not None:
-            locale = method.locale
-
-        if locale is None:
-            locale = Language.RU
-
         if method_url.startswith('/'):
             method_url = method_url[1:]
 
+        # TODO: temporary implementation while the new FunPay API is not stable.
+        # It has no language path and takes the locale from the Accept-Language header.
+        locale = Language.RU if _is_new_api(method) else self.resolve_locale(method, bot)
         url = f'{locale.url_alias}/{method_url}'
 
         if not session._base_url:

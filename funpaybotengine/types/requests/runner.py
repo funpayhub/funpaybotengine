@@ -49,9 +49,7 @@ class RequestableObject(ABC, BaseModel):
 class OrdersCountersRequestObject(RequestableObject, BaseModel):
     """Request for the numbers of active orders of the account."""
 
-    runner_tag: str = Field(
-        serialization_alias='tag', validation_alias=AliasChoices('runner_tag', 'tag'), default=''
-    )
+    tag: str = ''
     """Runner tag. Defaults to a random one."""
 
     @computed_field
@@ -71,11 +69,7 @@ class OrdersCountersRequestObject(RequestableObject, BaseModel):
 class ChatCounterRequestObject(RequestableObject, BaseModel):
     """Request for the number of unread chats of the account."""
 
-    runner_tag: str = Field(
-        serialization_alias='tag',
-        validation_alias=AliasChoices('runner_tag', 'tag'),
-        default='',
-    )
+    tag: str = ''
     """Runner tag. Defaults to a random one."""
 
     @computed_field
@@ -98,11 +92,7 @@ class CPURequestObject(RequestableObject, BaseModel):
     id: int
     """User ID."""
 
-    runner_tag: str = Field(
-        serialization_alias='tag',
-        validation_alias=AliasChoices('runner_tag', 'tag'),
-        default='',
-    )
+    tag: str = ''
     """Runner tag. Defaults to a random one."""
 
     @computed_field
@@ -118,11 +108,7 @@ class CPURequestObject(RequestableObject, BaseModel):
 class ChatBookmarksRequestObject(RequestableObject, BaseModel):
     """Request for the list of recent private chats of the account."""
 
-    runner_tag: str = Field(
-        serialization_alias='tag',
-        validation_alias=AliasChoices('runner_tag', 'tag'),
-        default='',
-    )
+    tag: str = ''
     """Runner tag. Defaults to a random one."""
 
     data: list[tuple[int, int]] | Literal[False] = False
@@ -140,11 +126,7 @@ class ChatBookmarksRequestObject(RequestableObject, BaseModel):
 class EventsRequestObject(RequestableObject, BaseModel):
     """Request for the state of the event feed of the account."""
 
-    runner_tag: str = Field(
-        serialization_alias='tag',
-        validation_alias=AliasChoices('runner_tag', 'tag'),
-        default='',
-    )
+    tag: str = ''
     """Runner tag from the previous response. It should be empty in the first request."""
 
     @computed_field
@@ -196,11 +178,7 @@ class NodeRequestObject(RequestableObject, BaseModel):
     )
     """Chat ID or name."""
 
-    runner_tag: str = Field(
-        serialization_alias='tag',
-        validation_alias=AliasChoices('runner_tag', 'tag'),
-        default='',
-    )
+    tag: str = ''
     """Runner tag. Defaults to a random one."""
 
     data: RequestNodeInfo | Literal[False] = False
